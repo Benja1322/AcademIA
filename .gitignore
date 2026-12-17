@@ -26,3 +26,5 @@ __pycache__/
 *.pyc
 # Respaldos de la base de datos (contienen hashes de contrasenas)
 *.backup
+# Excepcion: respaldo de la base de pruebas (repositorio privado)
+!sql/respaldo_academia_pruebas.backup
