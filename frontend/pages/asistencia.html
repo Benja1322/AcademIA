@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademIA - Control de Asistencia</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside id="sidebar" class="sidebar"></aside>
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Control de Asistencia</h1>
+            </header>
+            <section id="contenido-modulo" class="card">
+                <p>Cargando datos de control de asistencia...</p>
+            </section>
+        </main>
+    </div>
+
+    <script type="module">
+        import { renderSidebar } from "../js/sidebar.js";
+        import { apiRequest } from "../js/api.js";
+
+        renderSidebar("asistencia");
+
+        async function cargarModulo() {
+            const contenedor = document.getElementById("contenido-modulo");
+            try {
+                const res = await apiRequest("/asistencia");
+                contenedor.innerHTML = `<pre>${JSON.stringify(res, null, 2)}</pre>`;
+            } catch (err) {
+                contenedor.innerHTML = `<p class="error">Error al conectar con el backend: ${err.message}</p>`;
+            }
+        }
+
+        cargarModulo();
+    </script>
+</body>
+</html>

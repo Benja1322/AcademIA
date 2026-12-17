@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Consulta del historial de cambios de estado de estudiantes de AcademIA."
+    >
+
+    <title>Historial de estudiantes | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==========================================
+         MENÚ LATERAL
+    =========================================== -->
+
+    <aside class="sidebar" aria-label="Menú lateral">
+
+        <a
+            class="brand"
+            href="/index.html"
+            aria-label="Ir al inicio de AcademIA"
+        >
+
+            <span class="brand-icon">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="25"
+                    width="25"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+
+                    <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+
+                    <path d="M22 10v7"></path>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>AcademIA</strong>
+
+                <small>Gestión institucional</small>
+
+            </span>
+
+        </a>
+
+
+        <!-- Menú generado según los permisos. -->
+
+        <div id="sidebar"></div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="environment-note">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="18"
+                    width="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+
+                </svg>
+
+                <div>
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Consultando conexión</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                Integración local
+                <br>
+                C++ + PostgreSQL
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+    =========================================== -->
+
+    <div class="content-shell">
+
+
+        <!-- ======================================
+             BARRA SUPERIOR
+        ======================================= -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="14"
+                    width="14"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                >
+
+                    <path d="m9 18 6-6-6-6"></path>
+
+                </svg>
+
+                <span>Estudiantes</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill"
+                >
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar"
+                    aria-label="Usuario autenticado"
+                >
+                    --
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTENIDO PRINCIPAL
+        ======================================= -->
+
+        <main
+            class="main-content"
+            id="contenido"
+            data-permiso="estudiantes:ver"
+            data-rol="Personal"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        HISTORIAL
+                    </p>
+
+                    <h1>
+                        Consultar historial de estudiantes
+                    </h1>
+
+                    <p class="page-lead">
+
+                        Consulta los cambios de estado
+                        institucional registrados para
+                        un estudiante.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 INFORMACIÓN GENERAL
+            =================================== -->
+
+            <div class="tip-bar">
+
+                Cada cambio de estado registra la fecha,
+                el estado anterior, el nuevo estado,
+                el motivo y el usuario responsable.
+
+            </div>
+
+
+            <!-- ==================================
+                 FORMULARIO DE BÚSQUEDA
+            =================================== -->
+
+            <section class="surface-panel search-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Consultar historial</h2>
+
+                    <p>
+
+                        Ingresa el RUT del estudiante
+                        cuyo historial deseas consultar.
+
+                    </p>
+
+                </div>
+
+                <form
+                    id="form-consultar-historial"
+                    aria-label="Filtro de historial del estudiante"
+                    method="get"
+                >
+
+                    <div class="lookup-group">
+
+                        <div class="field">
+
+                            <label for="rut-historial">
+                                RUT del estudiante
+                            </label>
+
+                            <input
+                                id="rut-historial"
+                                name="rut"
+                                type="text"
+                                maxlength="10"
+                                placeholder="Ej. 44444444-4"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+
+                                <path d="M3 3v5h5"></path>
+
+                                <path d="M12 7v5l3 2"></path>
+
+                            </svg>
+
+                            Consultar historial
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 RESULTADOS DEL HISTORIAL
+            =================================== -->
+
+            <section
+                id="historial-estudiante"
+                class="surface-panel history-container"
+            >
+
+                <div class="results-heading">
+
+                    <div>
+
+                        <h2>
+                            Historial de cambios de estado
+                        </h2>
+
+                        <p aria-live="polite">
+
+                            Ingresa un RUT para consultar
+                            los registros del estudiante.
+
+                        </p>
+
+                    </div>
+
+                    <span class="sample-tag">
+                        Datos en vivo
+                    </span>
+
+                </div>
+
+
+                <!-- Estado inicial de la consulta. -->
+
+                <div class="empty-state">
+
+                    <span class="empty-icon">
+
+                        <svg
+                            aria-hidden="true"
+                            class="icon"
+                            fill="none"
+                            height="37"
+                            width="37"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            viewBox="0 0 24 24"
+                        >
+
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+
+                            <path d="M3 3v5h5"></path>
+
+                            <path d="M12 7v5l3 2"></path>
+
+                        </svg>
+
+                    </span>
+
+                    <h3>
+                        Aún no se ha realizado una consulta
+                    </h3>
+
+                    <p>
+
+                        Los cambios de estado registrados
+                        aparecerán aquí después de consultar
+                        al estudiante.
+
+                    </p>
+
+                </div>
+
+
+                <!--
+                    La tabla del historial se genera
+                    dinámicamente mediante estudiantes.js.
+
+                    Columnas:
+
+                    1. Fecha.
+                    2. Estado anterior.
+                    3. Estado nuevo.
+                    4. Motivo.
+                    5. Responsable.
+                -->
+
+            </section>
+
+
+            <!-- ==================================
+                 INFORMACIÓN DEL HISTORIAL
+            =================================== -->
+
+            <section class="surface-panel note-panel">
+
+                <div class="panel-heading">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="20"
+                        width="20"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <circle cx="12" cy="12" r="10"></circle>
+
+                        <path d="M12 16v-4m0-4h.01"></path>
+
+                    </svg>
+
+                    <h3>
+                        Información del historial
+                    </h3>
+
+                </div>
+
+                <p class="panel-paragraph">
+
+                    Este historial permite consultar las
+                    activaciones y desactivaciones registradas
+                    para cada estudiante.
+
+                    Los datos se recuperan directamente
+                    desde PostgreSQL mediante la API
+                    de AcademIA.
+
+                </p>
+
+                <p class="panel-paragraph">
+
+                    El usuario responsable se identifica
+                    automáticamente al registrar el cambio
+                    de estado.
+
+                    Esta interfaz es exclusivamente de consulta
+                    y no permite modificar ni eliminar
+                    los registros del historial.
+
+                </p>
+
+                <p class="panel-paragraph">
+
+                    Las inscripciones, calificaciones y
+                    trayectorias académicas se consultan
+                    mediante sus respectivos módulos.
+
+                </p>
+
+            </section>
+
+
+            <!-- ==================================
+                 ACCESOS RELACIONADOS
+            =================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Operaciones relacionadas
+                    </h2>
+
+                    <p>
+
+                        Accede a otras funcionalidades
+                        del módulo de estudiantes.
+
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/buscar.html"
+                        data-permiso="estudiantes:ver"
+                    >
+                        Buscar estudiantes
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/estado.html"
+                        data-permiso="estudiantes:editar"
+                    >
+                        Activar / desactivar estudiantes
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 PIE DE PÁGINA
+            =================================== -->
+
+            <footer class="page-footer">
+
+                <span>
+                    Gestión de estudiantes · AcademIA
+                </span>
+
+                <span>
+                    Backend C++ y PostgreSQL local
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     MÓDULO JAVASCRIPT
+=========================================== -->
+
+<script
+    type="module"
+    src="/js/estudiantes.js"
+></script>
+
+</body>
+
+</html>

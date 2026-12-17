@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Actualización de datos de estudiantes de AcademIA."
+    >
+
+    <title>Modificar datos del estudiante | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==========================================
+         MENÚ LATERAL
+    =========================================== -->
+
+    <aside class="sidebar" aria-label="Menú lateral">
+
+        <a
+            class="brand"
+            href="/index.html"
+            aria-label="Ir al inicio de AcademIA"
+        >
+
+            <span class="brand-icon">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="25"
+                    width="25"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+
+                    <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+
+                    <path d="M22 10v7"></path>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>AcademIA</strong>
+
+                <small>Gestión institucional</small>
+
+            </span>
+
+        </a>
+
+
+        <!-- Menú generado según los permisos del usuario. -->
+
+        <div id="sidebar"></div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="environment-note">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="18"
+                    width="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+
+                </svg>
+
+                <div>
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Consultando conexión</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                Integración local
+                <br>
+                C++ + PostgreSQL
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+    =========================================== -->
+
+    <div class="content-shell">
+
+
+        <!-- ======================================
+             BARRA SUPERIOR
+        ======================================= -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="14"
+                    width="14"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                >
+
+                    <path d="m9 18 6-6-6-6"></path>
+
+                </svg>
+
+                <span>Estudiantes</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill"
+                >
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar"
+                    aria-label="Usuario autenticado"
+                >
+                    --
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTENIDO
+        ======================================= -->
+
+        <main
+            class="main-content"
+            id="contenido"
+            data-permiso="estudiantes:editar"
+            data-rol="Personal"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ACTUALIZACIÓN
+                    </p>
+
+                    <h1>
+                        Modificar datos del estudiante
+                    </h1>
+
+                    <p class="page-lead">
+                        Consulta un estudiante y actualiza
+                        su información personal.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 BÚSQUEDA POR RUT
+            =================================== -->
+
+            <section class="surface-panel search-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Localizar estudiante</h2>
+
+                    <p>
+                        Ingresa el RUT del estudiante
+                        que deseas modificar.
+                    </p>
+
+                </div>
+
+                <form
+                    id="form-buscar-modificar"
+                    aria-label="Buscar estudiante a modificar"
+                    method="get"
+                >
+
+                    <div class="lookup-group">
+
+                        <div class="field">
+
+                            <label for="rut-editar">
+                                RUT del estudiante
+                            </label>
+
+                            <input
+                                id="rut-editar"
+                                name="rut"
+                                type="text"
+                                maxlength="10"
+                                placeholder="Ej. 22222222-2"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <circle cx="11" cy="11" r="8"></circle>
+
+                                <path d="m21 21-4.3-4.3"></path>
+
+                            </svg>
+
+                            Cargar datos
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 ACTUALIZACIÓN DE DATOS PERSONALES
+            =================================== -->
+
+            <section class="surface-panel form-card">
+
+                <div class="form-section-heading">
+
+                    <span class="form-section-icon">
+
+                        <svg
+                            aria-hidden="true"
+                            class="icon"
+                            fill="none"
+                            height="20"
+                            width="20"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            viewBox="0 0 24 24"
+                        >
+
+                            <path d="M12 20h9"></path>
+
+                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"></path>
+
+                        </svg>
+
+                    </span>
+
+                    <div>
+
+                        <h2>Actualizar información</h2>
+
+                        <p>
+                            Los datos personales se recuperan
+                            directamente desde PostgreSQL.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="inline-warning">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="18"
+                        width="18"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <circle cx="12" cy="12" r="10"></circle>
+
+                        <path d="M12 16v-4m0-4h.01"></path>
+
+                    </svg>
+
+                    Primero debes cargar un estudiante.
+                    El RUT no puede modificarse.
+
+                </div>
+
+
+                <form
+                    id="form-modificar-estudiante"
+                    aria-label="Formulario para actualizar estudiantes"
+                    method="post"
+                >
+
+                    <div class="form-grid cols-3">
+
+
+                        <!-- RUT -->
+
+                        <div class="field">
+
+                            <label for="mod-rut">
+                                RUT
+                            </label>
+
+                            <input
+                                id="mod-rut"
+                                name="rut"
+                                type="text"
+                                maxlength="10"
+                                placeholder="RUT del estudiante"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- Nombres -->
+
+                        <div class="field">
+
+                            <label for="mod-nombres">
+                                Nombres
+                            </label>
+
+                            <input
+                                id="mod-nombres"
+                                name="nombres"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Nombres actuales"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Apellido paterno -->
+
+                        <div class="field">
+
+                            <label for="mod-apellido-p">
+                                Apellido paterno
+                            </label>
+
+                            <input
+                                id="mod-apellido-p"
+                                name="apellido_paterno"
+                                type="text"
+                                maxlength="50"
+                                placeholder="Apellido paterno"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Apellido materno -->
+
+                        <div class="field">
+
+                            <label for="mod-apellido-m">
+                                Apellido materno
+                            </label>
+
+                            <input
+                                id="mod-apellido-m"
+                                name="apellido_materno"
+                                type="text"
+                                maxlength="50"
+                                placeholder="Apellido materno"
+                            >
+
+                        </div>
+
+
+                        <!-- Fecha de nacimiento -->
+
+                        <div class="field">
+
+                            <label for="mod-nacimiento">
+                                Fecha de nacimiento
+                            </label>
+
+                            <input
+                                id="mod-nacimiento"
+                                name="fecha_nacimiento"
+                                type="date"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Género -->
+
+                        <div class="field">
+
+                            <label for="mod-genero">
+                                Género
+                            </label>
+
+                            <input
+                                id="mod-genero"
+                                name="genero"
+                                type="text"
+                                maxlength="30"
+                                placeholder="Género registrado"
+                            >
+
+                        </div>
+
+
+                        <!-- Correo institucional -->
+
+                        <div class="field">
+
+                            <label for="mod-correo">
+                                Correo institucional
+                            </label>
+
+                            <input
+                                id="mod-correo"
+                                name="correo_institucional"
+                                type="email"
+                                maxlength="254"
+                                placeholder="estudiante@institucion.cl"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Teléfono -->
+
+                        <div class="field">
+
+                            <label for="mod-telefono">
+                                Teléfono
+                            </label>
+
+                            <input
+                                id="mod-telefono"
+                                name="telefono"
+                                type="tel"
+                                maxlength="20"
+                                placeholder="+56912345678"
+                            >
+
+                        </div>
+
+
+                        <!-- Estado actual -->
+
+                        <div class="field">
+
+                            <label for="mod-estado">
+                                Estado actual
+                            </label>
+
+                            <select
+                                id="mod-estado"
+                                name="estado"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Sin consultar
+                                </option>
+
+                                <option value="true">
+                                    Activo
+                                </option>
+
+                                <option value="false">
+                                    Inactivo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Acciones -->
+
+                    <div class="form-actions within-card">
+
+                        <a
+                            class="btn btn-outline"
+                            href="/buscar.html"
+                        >
+                            Volver a búsqueda
+                        </a>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <path d="m20 6-11 11-5-5"></path>
+
+                            </svg>
+
+                            Guardar cambios
+
+                        </button>
+
+                    </div>
+
+                    <p class="form-disclaimer">
+
+                        Este formulario modifica únicamente
+                        los datos personales del estudiante.
+                        La trayectoria académica, las cuentas
+                        de usuario y el estado se gestionan
+                        mediante operaciones independientes.
+
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 CAMBIO DE ESTADO
+            =================================== -->
+
+            <section class="surface-panel form-card">
+
+                <div class="form-section-heading">
+
+                    <div>
+
+                        <h2>Cambiar estado del estudiante</h2>
+
+                        <p>
+                            Los cambios de estado se registran
+                            en el historial del estudiante.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="inline-warning">
+
+                    La desactivación del estudiante también
+                    inhabilita sus cuentas de usuario asociadas.
+
+                </div>
+
+                <form
+                    class="form-layout"
+                    id="form-cambiar-estado"
+                    aria-label="Formulario para cambiar estado del estudiante"
+                    method="post"
+                >
+
+                    <div class="form-grid cols-2">
+
+
+                        <!-- Nuevo estado -->
+
+                        <div class="field">
+
+                            <label for="nuevo-estado">
+                                Nuevo estado
+                            </label>
+
+                            <select
+                                id="nuevo-estado"
+                                name="estado"
+                                required
+                            >
+
+                                <option value="">
+                                    Selecciona un estado
+                                </option>
+
+                                <option value="true">
+                                    Activo
+                                </option>
+
+                                <option value="false">
+                                    Inactivo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Motivo -->
+
+                        <div class="field">
+
+                            <label for="motivo">
+                                Motivo del cambio
+                            </label>
+
+                            <input
+                                id="motivo"
+                                name="motivo"
+                                type="text"
+                                maxlength="500"
+                                placeholder="Indica el motivo del cambio"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Acciones -->
+
+                    <div class="form-actions within-card">
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+                            Registrar cambio de estado
+                        </button>
+
+                    </div>
+
+                    <p class="form-disclaimer">
+
+                        El responsable del cambio se identifica
+                        automáticamente mediante la sesión
+                        autenticada. La reactivación del estudiante
+                        no reactiva automáticamente sus cuentas.
+
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 PIE DE PÁGINA
+            =================================== -->
+
+            <footer class="page-footer">
+
+                <span>
+                    Gestión de estudiantes · AcademIA
+                </span>
+
+                <span>
+                    Backend C++ y PostgreSQL local
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     MÓDULO JAVASCRIPT
+=========================================== -->
+
+<script
+    type="module"
+    src="/js/estudiantes.js"
+></script>
+
+</body>
+
+</html>

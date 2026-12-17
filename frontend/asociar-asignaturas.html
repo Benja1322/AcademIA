@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Gestión de asignaturas asociadas a mallas curriculares de AcademIA.">
+
+    <title>Asociación de asignaturas | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Menú lateral dinámico -->
+    <aside
+        id="sidebar"
+        class="sidebar"
+        aria-label="Menú lateral">
+    </aside>
+
+    <div class="content-shell">
+
+        <!-- Barra superior -->
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <span>›</span>
+
+                <span>Gestión académica</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill">
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline btn-sm"
+                    type="button">
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar">
+                    AC
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Contenido principal -->
+        <main
+            id="contenido"
+            class="main-content"
+            data-permiso="ramos:ver"
+            data-rol="Personal">
+
+            <!-- Encabezado -->
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN ACADÉMICA
+                    </p>
+
+                    <h1>Asociación de asignaturas</h1>
+
+                    <p class="page-lead">
+                        Gestiona las asignaturas que forman parte
+                        de las mallas curriculares institucionales,
+                        definiendo su semestre y tipo de ramo.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="tip-bar">
+
+                Las asignaturas deben existir previamente en el
+                catálogo institucional. Su incorporación a una
+                malla curricular no modifica los datos originales
+                de la asignatura.
+
+            </div>
+
+            <!-- Selección de malla -->
+            <section
+                id="aa-panel-selector"
+                class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Seleccionar malla curricular</h2>
+
+                    <p>
+                        Selecciona una carrera y su correspondiente
+                        malla curricular para consultar las
+                        asignaturas asociadas.
+                    </p>
+
+                </div>
+
+                <form
+                    id="aa-form-selector"
+                    class="form-grid cols-2"
+                    method="post">
+
+                    <div class="field">
+
+                        <label for="aa-carrera">
+                            Carrera *
+                        </label>
+
+                        <select
+                            id="aa-carrera"
+                            name="id_carrera"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Seleccionar carrera
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-plan">
+                            Malla curricular *
+                        </label>
+
+                        <select
+                            id="aa-plan"
+                            name="id_malla"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Seleccionar malla curricular
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-actions span-2">
+
+                        <button
+                            id="aa-cargar"
+                            class="btn btn-primary"
+                            type="submit"
+                            disabled>
+
+                            Consultar asignaturas
+
+                        </button>
+
+                        <button
+                            id="aa-actualizar"
+                            class="btn btn-outline"
+                            type="button"
+                            disabled>
+
+                            Actualizar catálogos
+
+                        </button>
+
+                        <button
+                            id="aa-limpiar"
+                            class="btn btn-outline"
+                            type="button"
+                            disabled>
+
+                            Limpiar selección
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Información de la malla -->
+            <section
+                id="aa-panel-informacion"
+                class="surface-panel academic-panel"
+                hidden>
+
+                <div class="panel-title-block">
+
+                    <h2>Información de la malla seleccionada</h2>
+
+                </div>
+
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="aa-malla-id">
+                            Identificador
+                        </label>
+
+                        <input
+                            id="aa-malla-id"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-malla-nombre">
+                            Nombre de la malla
+                        </label>
+
+                        <input
+                            id="aa-malla-nombre"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-malla-semestres">
+                            Cantidad de semestres
+                        </label>
+
+                        <input
+                            id="aa-malla-semestres"
+                            type="number"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-malla-estado">
+                            Estado
+                        </label>
+
+                        <input
+                            id="aa-malla-estado"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-total-asignaturas">
+                            Total de asignaturas
+                        </label>
+
+                        <input
+                            id="aa-total-asignaturas"
+                            type="number"
+                            value="0"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-total-creditos">
+                            Total de créditos
+                        </label>
+
+                        <input
+                            id="aa-total-creditos"
+                            type="number"
+                            value="0"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Listado de asignaturas asociadas -->
+            <section
+                id="aa-panel-lista"
+                class="surface-panel academic-panel"
+                hidden>
+
+                <div class="panel-title-block">
+
+                    <h2>Asignaturas asociadas</h2>
+
+                    <p>
+                        Consulta las asignaturas incorporadas
+                        a la malla curricular seleccionada.
+                    </p>
+
+                </div>
+
+                <!-- Filtros -->
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="aa-filtro">
+                            Buscar asignatura
+                        </label>
+
+                        <input
+                            id="aa-filtro"
+                            type="search"
+                            maxlength="150"
+                            placeholder="Código o nombre">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-filtro-semestre">
+                            Filtrar por semestre
+                        </label>
+
+                        <select id="aa-filtro-semestre">
+
+                            <option value="">
+                                Todos los semestres
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="aa-filtro-tipo">
+                            Filtrar por tipo de ramo
+                        </label>
+
+                        <select id="aa-filtro-tipo">
+
+                            <option value="">
+                                Todos los tipos
+                            </option>
+
+                            <option value="Obligatorio">
+                                Obligatorio
+                            </option>
+
+                            <option value="Electivo">
+                                Electivo
+                            </option>
+
+                            <option value="Optativo">
+                                Optativo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="aa-resultados"
+                    class="academic-help"
+                    aria-live="polite">
+
+                    Selecciona una malla curricular.
+
+                </p>
+
+                <div class="table-scroll">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">ID asociación</th>
+
+                                <th scope="col">Código</th>
+
+                                <th scope="col">Asignatura</th>
+
+                                <th scope="col">Semestre</th>
+
+                                <th scope="col">Tipo de ramo</th>
+
+                                <th scope="col">Créditos</th>
+
+                                <th scope="col">Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="aa-lista">
+
+                            <tr>
+
+                                <td colspan="7">
+                                    No hay una malla seleccionada.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Formulario de asociación -->
+            <section
+                id="aa-panel-editor"
+                class="surface-panel academic-panel"
+                data-permiso="ramos:gestionar"
+                data-rol="Personal"
+                hidden>
+
+                <div class="panel-title-block">
+
+                    <h2 id="aa-titulo">
+                        Asociar asignatura a la malla
+                    </h2>
+
+                    <p id="aa-descripcion">
+
+                        Selecciona una asignatura existente y
+                        define su ubicación dentro de la
+                        estructura curricular.
+
+                    </p>
+
+                </div>
+
+                <form
+                    id="aa-form"
+                    class="form-grid cols-2"
+                    method="post">
+
+                    <!-- Identificador de asociación -->
+                    <div class="field">
+
+                        <label for="aa-id">
+                            Identificador de asociación
+                        </label>
+
+                        <input
+                            id="aa-id"
+                            type="text"
+                            placeholder="Generado automáticamente"
+                            readonly>
+
+                    </div>
+
+                    <!-- Asignatura -->
+                    <div class="field">
+
+                        <label for="aa-ramo">
+                            Asignatura *
+                        </label>
+
+                        <select
+                            id="aa-ramo"
+                            name="id_asignatura"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Seleccionar asignatura
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Créditos informativos -->
+                    <div class="field">
+
+                        <label for="aa-creditos">
+                            Créditos de la asignatura
+                        </label>
+
+                        <input
+                            id="aa-creditos"
+                            type="number"
+                            readonly>
+
+                    </div>
+
+                    <!-- Semestre -->
+                    <div class="field">
+
+                        <label for="aa-semestre">
+                            Número de semestre *
+                        </label>
+
+                        <input
+                            id="aa-semestre"
+                            name="numero_semestre"
+                            type="number"
+                            min="1"
+                            max="32767"
+                            step="1"
+                            value="1"
+                            required
+                            disabled>
+
+                    </div>
+
+                    <!-- Tipo de ramo -->
+                    <div class="field">
+
+                        <label for="aa-tipo">
+                            Tipo de ramo *
+                        </label>
+
+                        <select
+                            id="aa-tipo"
+                            name="tipo_ramo"
+                            required
+                            disabled>
+
+                            <option value="Obligatorio">
+                                Obligatorio
+                            </option>
+
+                            <option value="Electivo">
+                                Electivo
+                            </option>
+
+                            <option value="Optativo">
+                                Optativo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="form-actions span-2">
+
+                        <button
+                            id="aa-guardar"
+                            class="btn btn-primary"
+                            type="submit"
+                            disabled>
+
+                            Asociar asignatura
+
+                        </button>
+
+                        <button
+                            id="aa-nuevo"
+                            class="btn btn-outline"
+                            type="button"
+                            disabled>
+
+                            Nueva asociación
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p class="academic-help">
+
+                    Una asignatura no debe asociarse más de una
+                    vez a la misma malla curricular. El número
+                    de semestre debe encontrarse dentro de la
+                    duración de la malla seleccionada.
+
+                </p>
+
+                <p class="academic-help">
+
+                    La eliminación o modificación de asociaciones
+                    estará sujeta a las restricciones de integridad
+                    académica establecidas en el backend y en
+                    PostgreSQL.
+
+                </p>
+
+            </section>
+
+            <!-- Información complementaria -->
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Información complementaria</h2>
+
+                    <p>
+                        Accede a los módulos relacionados con
+                        la estructura curricular.
+                    </p>
+
+                </div>
+
+                <div class="form-actions within-card">
+
+                    <a
+                        href="/asignaturas.html"
+                        class="btn btn-outline"
+                        data-permiso="ramos:ver">
+
+                        Gestionar asignaturas
+
+                    </a>
+
+                    <a
+                        href="/planes.html"
+                        class="btn btn-outline"
+                        data-permiso="mallas:ver">
+
+                        Gestionar mallas
+
+                    </a>
+
+                    <a
+                        href="/malla.html"
+                        class="btn btn-outline"
+                        data-permiso="mallas:ver">
+
+                        Visualizar malla curricular
+
+                    </a>
+
+                    <a
+                        href="/prerrequisitos.html"
+                        class="btn btn-outline"
+                        data-permiso="ramos:gestionar">
+
+                        Gestionar prerrequisitos
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Pie de página -->
+            <footer class="page-footer">
+
+                <span>
+                    AcademIA · Gestión académica institucional
+                </span>
+
+                <a href="/index.html">
+                    Volver al panel principal
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script type="module" src="/js/asociaciones.js"></script>
+
+</body>
+</html>

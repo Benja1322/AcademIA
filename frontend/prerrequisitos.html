@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Gestión de prerrequisitos académicos de AcademIA.">
+
+    <title>Prerrequisitos | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Menú lateral dinámico -->
+        <aside
+            id="sidebar"
+            class="sidebar"
+            aria-label="Menú lateral">
+        </aside>
+
+        <div class="content-shell">
+
+            <!-- Barra superior -->
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span>›</span>
+                    <span>Gestión académica</span>
+                    <span>›</span>
+                    <span>Prerrequisitos</span>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span
+                        id="sesion-pill"
+                        class="prototype-pill">
+                        Verificando sesión...
+                    </span>
+
+                    <button
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline"
+                        type="button">
+                        Cerrar sesión
+                    </button>
+
+                    <span
+                        id="user-avatar"
+                        class="user-avatar"
+                        aria-label="Usuario autenticado">
+                        --
+                    </span>
+
+                </div>
+
+            </header>
+
+            <!-- Contenido principal -->
+            <main
+                id="contenido"
+                class="main-content"
+                data-permiso="ramos:ver"
+                data-rol="Personal">
+
+                <!-- Encabezado -->
+                <div class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            GESTIÓN ACADÉMICA
+                        </p>
+
+                        <h1>Gestión de prerrequisitos</h1>
+
+                        <p class="page-lead">
+                            Administra las dependencias académicas
+                            entre las asignaturas de una malla
+                            curricular.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Mensajes del módulo -->
+                <div
+                    id="pre-mensaje"
+                    class="tip-bar"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- Selección de carrera y malla -->
+                <section
+                    id="pre-panel-selector"
+                    class="surface-panel academic-panel">
+
+                    <h2>Seleccionar malla curricular</h2>
+
+                    <p class="academic-help">
+                        Selecciona una carrera y su correspondiente
+                        malla curricular para consultar los
+                        prerrequisitos existentes.
+                    </p>
+
+                    <form
+                        id="pre-form-selector"
+                        class="form-grid cols-2"
+                        method="post">
+
+                        <div class="field">
+
+                            <label for="pre-carrera">
+                                Carrera
+                            </label>
+
+                            <select
+                                id="pre-carrera"
+                                name="id_carrera"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar carrera
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-plan">
+                                Malla curricular
+                            </label>
+
+                            <select
+                                id="pre-plan"
+                                name="id_malla"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar malla curricular
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                id="pre-cargar"
+                                class="btn btn-primary"
+                                type="submit"
+                                disabled>
+                                Consultar prerrequisitos
+                            </button>
+
+                            <button
+                                id="pre-actualizar"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled>
+                                Actualizar
+                            </button>
+
+                            <button
+                                id="pre-limpiar"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled>
+                                Limpiar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Información de la malla -->
+                <section
+                    id="pre-panel-informacion"
+                    class="surface-panel academic-panel"
+                    hidden>
+
+                    <h2>Información de la malla curricular</h2>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="pre-malla-id">
+                                Identificador
+                            </label>
+
+                            <input
+                                id="pre-malla-id"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-malla-nombre">
+                                Nombre de la malla
+                            </label>
+
+                            <input
+                                id="pre-malla-nombre"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-malla-semestres">
+                                Cantidad de semestres
+                            </label>
+
+                            <input
+                                id="pre-malla-semestres"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-malla-estado">
+                                Estado
+                            </label>
+
+                            <input
+                                id="pre-malla-estado"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-total-asignaturas">
+                                Total de asignaturas
+                            </label>
+
+                            <input
+                                id="pre-total-asignaturas"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-total-prerrequisitos">
+                                Total de prerrequisitos
+                            </label>
+
+                            <input
+                                id="pre-total-prerrequisitos"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Listado de prerrequisitos -->
+                <section
+                    id="pre-panel-lista"
+                    class="surface-panel academic-panel"
+                    hidden>
+
+                    <h2>Prerrequisitos registrados</h2>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="pre-filtro">
+                                Buscar asignatura o prerrequisito
+                            </label>
+
+                            <input
+                                id="pre-filtro"
+                                type="search"
+                                placeholder="Código o nombre"
+                                autocomplete="off">
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pre-filtro-semestre">
+                                Semestre de la asignatura
+                            </label>
+
+                            <select id="pre-filtro-semestre">
+
+                                <option value="">
+                                    Todos los semestres
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="pre-resultados"
+                        class="academic-help"
+                        aria-live="polite">
+                        0 prerrequisitos encontrados.
+                    </p>
+
+                    <div class="table-scroll">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col">
+                                        Código asignatura
+                                    </th>
+
+                                    <th scope="col">
+                                        Asignatura
+                                    </th>
+
+                                    <th scope="col">
+                                        Semestre
+                                    </th>
+
+                                    <th scope="col">
+                                        Código prerrequisito
+                                    </th>
+
+                                    <th scope="col">
+                                        Prerrequisito
+                                    </th>
+
+                                    <th scope="col">
+                                        Semestre requerido
+                                    </th>
+
+                                    <th scope="col">
+                                        Acciones
+                                    </th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="pre-lista">
+
+                                <tr>
+                                    <td colspan="7">
+                                        Selecciona una malla curricular.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- Registro de prerrequisitos -->
+                <section
+                    id="pre-panel-editor"
+                    class="surface-panel academic-panel"
+                    data-permiso="ramos:gestionar"
+                    data-rol="Personal"
+                    hidden>
+
+                    <h2>Registrar prerrequisito</h2>
+
+                    <p
+                        id="pre-descripcion"
+                        class="academic-help">
+
+                        Selecciona una asignatura y el ramo
+                        que debe aprobarse previamente.
+
+                    </p>
+
+                    <form
+                        id="pre-form"
+                        class="form-grid cols-2"
+                        method="post">
+
+                        <!-- Asignatura dependiente -->
+                        <div class="field">
+
+                            <label for="pre-ramo">
+                                Asignatura
+                            </label>
+
+                            <select
+                                id="pre-ramo"
+                                name="id_ramo"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar asignatura
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Semestre de la asignatura -->
+                        <div class="field">
+
+                            <label for="pre-ramo-semestre">
+                                Semestre de la asignatura
+                            </label>
+
+                            <input
+                                id="pre-ramo-semestre"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <!-- Asignatura requerida -->
+                        <div class="field">
+
+                            <label for="pre-requisito">
+                                Prerrequisito
+                            </label>
+
+                            <select
+                                id="pre-requisito"
+                                name="id_ramo_requerido"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar prerrequisito
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Semestre requerido -->
+                        <div class="field">
+
+                            <label for="pre-requisito-semestre">
+                                Semestre del prerrequisito
+                            </label>
+
+                            <input
+                                id="pre-requisito-semestre"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                id="pre-guardar"
+                                class="btn btn-primary"
+                                type="submit"
+                                disabled>
+                                Definir prerrequisito
+                            </button>
+
+                            <button
+                                id="pre-nuevo"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled>
+                                Limpiar formulario
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p class="academic-help">
+
+                        Ambas asignaturas deben pertenecer a
+                        la misma malla curricular. El prerrequisito
+                        debe corresponder a un semestre anterior.
+
+                        No se permiten relaciones duplicadas,
+                        autorreferencias ni dependencias circulares.
+
+                    </p>
+
+                </section>
+
+                <!-- Accesos relacionados -->
+                <section class="surface-panel academic-panel">
+
+                    <h2>Gestión académica relacionada</h2>
+
+                    <div class="form-actions">
+
+                        <a
+                            class="btn btn-outline"
+                            href="/asignaturas.html">
+                            Asignaturas
+                        </a>
+
+                        <a
+                            class="btn btn-outline"
+                            href="/planes.html">
+                            Planes de estudio
+                        </a>
+
+                        <a
+                            class="btn btn-outline"
+                            href="/malla.html">
+                            Malla curricular
+                        </a>
+
+                        <a
+                            class="btn btn-outline"
+                            href="/asociar-asignaturas.html">
+                            Asociar asignaturas
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <footer class="page-footer">
+                    AcademIA · C++ y PostgreSQL local
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Controlador del módulo -->
+    <script
+        type="module"
+        src="/js/prerrequisitos.js">
+    </script>
+
+</body>
+
+</html>

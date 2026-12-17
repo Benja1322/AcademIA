@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Gestión de asignaturas académicas de AcademIA.">
+
+    <title>Gestión de asignaturas | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside id="sidebar"
+               class="sidebar"
+               aria-label="Menú lateral">
+        </aside>
+
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">AcademIA</a>
+
+                    <span>›</span>
+
+                    <span>Asignaturas</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span id="sesion-pill"
+                          class="prototype-pill">
+                        Verificando sesión
+                    </span>
+
+                    <button id="btn-cerrar-sesion"
+                            class="btn btn-outline"
+                            type="button">
+                        Cerrar sesión
+                    </button>
+
+                    <span id="user-avatar"
+                          class="user-avatar">
+                        --
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main id="contenido"
+                  class="main-content"
+                  data-permiso="ramos:ver"
+                  data-rol="Personal">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            GESTIÓN ACADÉMICA
+                        </p>
+
+                        <h1>Gestión de asignaturas</h1>
+
+                        <p class="page-lead">
+
+                            Registra, consulta y modifica las
+                            asignaturas de la institución.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip-bar">
+
+                    Cada asignatura posee un código institucional
+                    único, un nombre y una cantidad de créditos.
+
+                </div>
+
+
+                <!-- LISTADO DE ASIGNATURAS -->
+
+                <section id="asi-panel-lista"
+                         class="surface-panel academic-panel">
+
+                    <div class="academic-header">
+
+                        <div class="panel-title-block">
+
+                            <h2>Asignaturas registradas</h2>
+
+                            <p>
+
+                                Consulta las asignaturas
+                                disponibles en la institución.
+
+                            </p>
+
+                        </div>
+
+                        <button id="asi-actualizar"
+                                class="btn btn-outline"
+                                type="button">
+
+                            Actualizar
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="academic-inline">
+
+                        <div class="field">
+
+                            <label for="asi-filtro">
+
+                                Buscar asignatura
+
+                            </label>
+
+                            <input id="asi-filtro"
+                                   type="search"
+                                   maxlength="150"
+                                   placeholder="Código o nombre">
+
+                        </div>
+
+                    </div>
+
+
+                    <p id="asi-resultados"
+                       class="academic-help"
+                       aria-live="polite">
+
+                        Consultando asignaturas...
+
+                    </p>
+
+
+                    <div class="table-scroll">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Código</th>
+
+                                    <th>Asignatura</th>
+
+                                    <th>Créditos</th>
+
+                                    <th>Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="asi-lista">
+
+                                <tr>
+
+                                    <td colspan="4">
+
+                                        Cargando asignaturas...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FORMULARIO DE ASIGNATURAS -->
+
+                <section id="asi-panel-editor"
+                         class="surface-panel academic-panel"
+                         data-permiso="ramos:gestionar"
+                         data-rol="Personal">
+
+                    <div class="academic-header">
+
+                        <div class="panel-title-block">
+
+                            <h2 id="asi-titulo">
+
+                                Registrar asignatura
+
+                            </h2>
+
+                            <p id="asi-descripcion">
+
+                                Ingresa los datos de la nueva
+                                asignatura.
+
+                            </p>
+
+                        </div>
+
+                        <button id="asi-nueva"
+                                class="btn btn-outline"
+                                type="button">
+
+                            Limpiar formulario
+
+                        </button>
+
+                    </div>
+
+
+                    <form id="asi-form"
+                          class="form-grid cols-2"
+                          method="post">
+
+                        <!-- CÓDIGO -->
+
+                        <div class="field">
+
+                            <label for="asi-id">
+
+                                Código institucional
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input id="asi-id"
+                                   name="id_asignatura"
+                                   type="text"
+                                   maxlength="30"
+                                   placeholder="Ej.: ICCI004"
+                                   required>
+
+                        </div>
+
+
+                        <!-- NOMBRE -->
+
+                        <div class="field">
+
+                            <label for="asi-nombre">
+
+                                Nombre de la asignatura
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input id="asi-nombre"
+                                   name="nombre"
+                                   type="text"
+                                   maxlength="150"
+                                   placeholder="Nombre de la asignatura"
+                                   required>
+
+                        </div>
+
+
+                        <!-- CRÉDITOS -->
+
+                        <div class="field">
+
+                            <label for="asi-creditos">
+
+                                Créditos académicos
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input id="asi-creditos"
+                                   name="creditos"
+                                   type="number"
+                                   min="1"
+                                   max="100"
+                                   step="1"
+                                   value="6"
+                                   required>
+
+                        </div>
+
+
+                        <!-- BOTONES -->
+
+                        <div class="form-actions span-2">
+
+                            <button id="asi-guardar"
+                                    class="btn btn-primary"
+                                    type="submit"
+                                    disabled>
+
+                                Registrar asignatura
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- INFORMACIÓN COMPLEMENTARIA -->
+
+                <section class="surface-panel academic-panel">
+
+                    <div class="panel-title-block">
+
+                        <h2>Información académica</h2>
+
+                        <p>
+
+                            Consideraciones sobre las asignaturas
+                            institucionales.
+
+                        </p>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+
+                            El código institucional es único
+                            y no se modifica después del registro.
+
+                        </li>
+
+                        <li>
+
+                            Una asignatura puede pertenecer a
+                            diferentes mallas curriculares.
+
+                        </li>
+
+                        <li>
+
+                            El semestre se establece al asociar
+                            la asignatura a una malla curricular.
+
+                        </li>
+
+                        <li>
+
+                            Los créditos pertenecen directamente
+                            a la asignatura.
+
+                        </li>
+
+                    </ul>
+
+                    <div class="form-actions">
+
+                        <a href="/creditos.html"
+                           class="btn btn-outline">
+
+                            Gestionar créditos
+
+                        </a>
+
+                        <a href="/asociar-asignaturas.html"
+                           class="btn btn-outline">
+
+                            Asociar asignaturas a mallas
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer">
+
+                    <span>AcademIA</span>
+
+                    <a href="/index.html">
+
+                        Volver al panel principal
+
+                    </a>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script type="module"
+            src="/js/asignaturas.js">
+    </script>
+
+</body>
+
+</html>

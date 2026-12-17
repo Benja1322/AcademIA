@@ -1,0 +1,28 @@
+# No publicar credenciales
+.env
+.env.*
+!.env.example
+# Artefactos de compilacion
+build/
+build-ucrt/
+build-ucrt-nuevo/
+build-ucrt-local/
+build-check/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.exe
+*.o
+*.obj
+# Sistema operativo
+.DS_Store
+Thumbs.db
+# Entornos de Python (cada integrante crea el suyo con IA/requirements.txt)
+IA/venv/
+IA/venv_local/
+venv/
+.venv/
+__pycache__/
+*.pyc
+# Respaldos de la base de datos (contienen hashes de contrasenas)
+*.backup

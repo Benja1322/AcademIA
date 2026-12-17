@@ -1,0 +1,104 @@
+{
+    "nombre_modelo": "Predicción de reprobación AcademIA",
+    "version": "2.0.0",
+    "algoritmo": "LogisticRegression",
+    "dataset": "OULAD",
+    "estado": "experimental",
+    "fecha_entrenamiento": "2026-12-16T17:43:43.551036+00:00",
+    "version_scikit_learn": "1.9.1",
+    "dia_corte": 60,
+    "escala_calificaciones": {
+        "min": 1,
+        "max": 7,
+        "aprobacion": 4,
+        "conversion_experimental": true
+    },
+    "variables_predictivas": [
+        "promedio_dia_60",
+        "evaluaciones_entregadas",
+        "calificaciones_conocidas",
+        "calificaciones_desconocidas",
+        "ponderacion_entregada",
+        "num_of_prev_attempts"
+    ],
+    "variable_objetivo": "reprobo",
+    "clases": {
+        "0": "Aprobado",
+        "1": "Reprobado"
+    },
+    "retiros_excluidos": true,
+    "creditos_excluidos": true,
+    "promedio_permite_nulo": true,
+    "tipo_promedio": "aritmetico",
+    "umbral": 0.25,
+    "criterio_umbral": "Seleccion operativa basada en validacion: equilibrio entre recall y falsas alertas.",
+    "semilla": 42,
+    "registros": {
+        "entrenamiento": 14359,
+        "validacion": 3589,
+        "prueba": 4489
+    },
+    "metricas_validacion": {
+        "accuracy": 0.6597938144329897,
+        "precision": 0.4743519029233315,
+        "recall": 0.7624113475177305,
+        "f1": 0.5848350901054064,
+        "f2": 0.6798418972332015,
+        "verdaderos_negativos": 1508,
+        "falsas_alertas": 953,
+        "no_detectadas": 268,
+        "detectadas": 860
+    },
+    "rangos_entrenamiento": {
+        "promedio_dia_60": {
+            "min": 1.0,
+            "max": 7.0
+        },
+        "evaluaciones_entregadas": {
+            "min": 0.0,
+            "max": 5.0
+        },
+        "calificaciones_conocidas": {
+            "min": 0.0,
+            "max": 4.0
+        },
+        "calificaciones_desconocidas": {
+            "min": 0.0,
+            "max": 3.0
+        },
+        "ponderacion_entregada": {
+            "min": 0.0,
+            "max": 44.0
+        },
+        "num_of_prev_attempts": {
+            "min": 0.0,
+            "max": 6.0
+        }
+    },
+    "dataset_sha256": "f917cadf978bf01fb28bd2379f75b9432b56ccd377349f454d48e2f6378b4a46",
+    "particiones_sha256": "52f0c8550e3f5d537e74f8f7c0d2e13cbb2c78cbb91cddf9ea462c6c3d13a4f3",
+    "modelo_sha256": "d9df4f488e550f0b6a329f993639eb89c62c7e8280d540fd3723e9bc5105480e",
+    "validado_con_datos_chilenos": false,
+    "evaluacion_final_realizada": true,
+    "umbral_automatico_f2": 0.15,
+    "metricas_prueba": {
+        "accuracy": 0.6500334150144799,
+        "balanced_accuracy": 0.6837727011704656,
+        "precision": 0.4658994032395567,
+        "recall": 0.77462792345854,
+        "especificidad": 0.5929174788823912,
+        "f1": 0.5818472185254192,
+        "f2": 0.6839799749687109,
+        "roc_auc": 0.7568511633968508,
+        "average_precision": 0.5813386666986906,
+        "brier_score": 0.17627648623273065
+    },
+    "matriz_confusion_prueba": {
+        "verdaderos_negativos": 1825,
+        "falsos_positivos": 1253,
+        "falsos_negativos": 318,
+        "verdaderos_positivos": 1093
+    },
+    "fecha_evaluacion": "2026-12-16T17:49:20.660642+00:00",
+    "evaluacion_sha256": "36ecfe98f5da3351d5d3aef5671f4536d98071f665a88c3a1ffc2177929b1af8"
+}

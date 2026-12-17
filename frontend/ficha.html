@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Consulta de la ficha académica de estudiantes de AcademIA."
+    >
+
+    <title>Ficha académica | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==========================================
+         MENÚ LATERAL
+    =========================================== -->
+
+    <aside class="sidebar" aria-label="Menú lateral">
+
+        <a
+            class="brand"
+            href="/index.html"
+            aria-label="Ir al inicio de AcademIA"
+        >
+
+            <span class="brand-icon">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="25"
+                    width="25"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+
+                    <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+
+                    <path d="M22 10v7"></path>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>AcademIA</strong>
+
+                <small>Gestión institucional</small>
+
+            </span>
+
+        </a>
+
+
+        <!-- Menú generado dinámicamente. -->
+
+        <div id="sidebar"></div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="environment-note">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="18"
+                    width="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+
+                </svg>
+
+                <div>
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Consultando conexión</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                Integración local
+                <br>
+                C++ + PostgreSQL
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+    =========================================== -->
+
+    <div class="content-shell">
+
+
+        <!-- ======================================
+             BARRA SUPERIOR
+        ======================================= -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="14"
+                    width="14"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                >
+
+                    <path d="m9 18 6-6-6-6"></path>
+
+                </svg>
+
+                <span>Ficha académica</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill"
+                >
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar"
+                    aria-label="Usuario autenticado"
+                >
+                    --
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTENIDO PRINCIPAL
+        ======================================= -->
+
+        <main
+            class="main-content"
+            id="contenido"
+            data-permiso="trayectoria:ver"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN ACADÉMICA
+                    </p>
+
+                    <h1>
+                        Consultar ficha académica
+                    </h1>
+
+                    <p class="page-lead">
+
+                        Consulta la información institucional,
+                        trayectoria, avance curricular,
+                        inscripciones y rendimiento académico
+                        del estudiante.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 INFORMACIÓN GENERAL
+            =================================== -->
+
+            <div class="tip-bar">
+
+                La información de esta ficha se obtiene
+                desde PostgreSQL mediante la API de AcademIA.
+
+                El acceso a los datos depende de los permisos
+                del usuario autenticado.
+
+            </div>
+
+
+            <!-- ==================================
+                 BÚSQUEDA DEL ESTUDIANTE
+
+                 Disponible únicamente para
+                 administradores.
+            =================================== -->
+
+            <section
+                id="panel-buscar-ficha"
+                class="surface-panel search-panel"
+                data-rol="Personal"
+            >
+
+                <div class="panel-title-block">
+
+                    <h2>Localizar estudiante</h2>
+
+                    <p>
+
+                        Ingresa el RUT del estudiante
+                        cuya ficha académica deseas consultar.
+
+                    </p>
+
+                </div>
+
+                <form
+                    id="form-buscar-ficha"
+                    aria-label="Formulario de búsqueda de ficha académica"
+                    method="get"
+                >
+
+                    <div class="lookup-group">
+
+                        <div class="field">
+
+                            <label for="ficha-rut">
+
+                                RUT del estudiante
+
+                            </label>
+
+                            <input
+                                id="ficha-rut"
+                                name="rut"
+                                type="text"
+                                maxlength="10"
+                                placeholder="Ej. 22222222-2"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <circle
+                                    cx="11"
+                                    cy="11"
+                                    r="8"
+                                ></circle>
+
+                                <path d="m21 21-4.3-4.3"></path>
+
+                            </svg>
+
+                            Consultar ficha
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 CONTENEDOR DINÁMICO DE LA FICHA
+
+                 estudiantes.js generará:
+
+                 1. Información institucional.
+                 2. Trayectoria académica.
+                 3. Indicadores de rendimiento.
+                 4. Avance curricular.
+                 5. Malla curricular.
+                 6. Inscripciones académicas.
+                 7. Calificaciones.
+            =================================== -->
+
+            <div
+                id="ficha-estudiante"
+                aria-live="polite"
+                aria-busy="false"
+            >
+
+                <section class="surface-panel academic-panel">
+
+                    <div class="empty-state">
+
+                        <span class="empty-icon">
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="37"
+                                width="37"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+
+                                <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+
+                                <path d="M22 10v7"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <h3>
+
+                            Ficha académica
+
+                        </h3>
+
+                        <p>
+
+                            La información académica aparecerá
+                            aquí cuando se consulte la ficha
+                            del estudiante.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- ==================================
+                 INFORMACIÓN SOBRE EL RENDIMIENTO
+            =================================== -->
+
+            <section class="surface-panel note-panel">
+
+                <div class="panel-heading">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="20"
+                        width="20"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <circle cx="12" cy="12" r="10"></circle>
+
+                        <path d="M12 16v-4m0-4h.01"></path>
+
+                    </svg>
+
+                    <h3>
+
+                        Información académica
+
+                    </h3>
+
+                </div>
+
+                <p class="panel-paragraph">
+
+                    Los indicadores académicos se calculan
+                    utilizando las inscripciones, asignaturas
+                    y calificaciones registradas en el sistema.
+
+                </p>
+
+                <p class="panel-paragraph">
+
+                    Los promedios parciales consideran
+                    únicamente las evaluaciones que poseen
+                    calificaciones registradas.
+
+                    Estos promedios no representan
+                    necesariamente el resultado final
+                    de una asignatura.
+
+                </p>
+
+                <p class="panel-paragraph">
+
+                    El resultado académico oficial corresponde
+                    al registrado en la inscripción académica
+                    del estudiante.
+
+                </p>
+
+                <p class="panel-paragraph">
+
+                    El avance curricular considera las
+                    asignaturas aprobadas pertenecientes
+                    a la malla curricular asociada.
+
+                </p>
+
+            </section>
+
+
+            <!-- ==================================
+                 OPERACIONES ADMINISTRATIVAS
+            =================================== -->
+
+            <section
+                class="surface-panel academic-panel"
+                data-rol="Personal"
+            >
+
+                <div class="panel-title-block">
+
+                    <h2>
+
+                        Operaciones relacionadas
+
+                    </h2>
+
+                    <p>
+
+                        Accede a otras funcionalidades
+                        de gestión institucional.
+
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/buscar.html"
+                        data-permiso="estudiantes:ver"
+                    >
+
+                        Buscar estudiantes
+
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/asociar-plan.html"
+                        data-permiso="trayectoria:gestionar"
+                    >
+
+                        Asignar carrera / malla
+
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/inscripciones.html"
+                        data-permiso="inscripciones:gestionar"
+                    >
+
+                        Gestionar inscripciones
+
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/calificaciones.html"
+                        data-permiso="calificaciones:registrar"
+                    >
+
+                        Gestionar calificaciones
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ACCESO AL PERFIL PERSONAL
+            =================================== -->
+
+            <section
+                class="surface-panel academic-panel"
+                data-rol="Estudiante"
+            >
+
+                <div class="panel-title-block">
+
+                    <h2>
+
+                        Mi perfil
+
+                    </h2>
+
+                    <p>
+
+                        Consulta la información de tu cuenta
+                        y administra tu contraseña.
+
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/roles.html"
+                        data-permiso="perfil:ver"
+                    >
+
+                        Consultar mi perfil
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 PIE DE PÁGINA
+            =================================== -->
+
+            <footer class="page-footer">
+
+                <span>
+
+                    Gestión académica · AcademIA
+
+                </span>
+
+                <span>
+
+                    Backend C++ y PostgreSQL local
+
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     MÓDULO JAVASCRIPT
+=========================================== -->
+
+<script
+    type="module"
+    src="/js/estudiantes.js"
+></script>
+
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+escenario,promedio_dia_60,evaluaciones_entregadas,calificaciones_conocidas,calificaciones_desconocidas,ponderacion_entregada,num_of_prev_attempts,probabilidad_reprobacion,prediccion,clasificacion,variables_fuera_de_rango
+Rendimiento alto,6.5,3,3,0,30.0,0,0.13649252546525023,0,Sin alerta,Ninguna
+Rendimiento intermedio,4.5,2,2,0,20.0,0,0.5085904792903813,1,Riesgo de reprobacion,Ninguna
+Rendimiento bajo,2.5,2,2,0,20.0,1,0.8896700043419072,1,Riesgo de reprobacion,Ninguna
+Sin entregas,,0,0,0,0.0,0,0.615356448752457,1,Riesgo de reprobacion,Ninguna
+Entregas sin notas,,2,0,2,20.0,0,0.23530245114461878,0,Sin alerta,Ninguna
+Intentos previos,3.5,2,2,0,20.0,3,0.9095634212507404,1,Riesgo de reprobacion,Ninguna
+Caso de prueba AcademIA,3.5,2,2,0,60.0,0,0.7334318408732772,1,Riesgo de reprobacion,ponderacion_entregada

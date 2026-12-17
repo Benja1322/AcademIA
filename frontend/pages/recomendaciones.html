@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Recomendaciones académicas</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+
+        .rec-lista {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .rec-card {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 18px;
+            background: #fff;
+        }
+
+        .rec-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .rec-card h3 {
+            margin: 0;
+            font-size: 15px;
+            letter-spacing: -.2px;
+        }
+
+        .rec-card p {
+            margin: 0;
+            color: #4f5f75;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .rec-chips {
+            display: flex;
+            gap: 6px;
+        }
+
+        .rec-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 750;
+            background: #f0f4f9;
+            color: #4f6380;
+        }
+
+        .rec-chip.prioridad-alta {
+            background: #fdeeee;
+            color: #b4232c;
+        }
+
+        .rec-chip.prioridad-media {
+            background: #fff6e6;
+            color: #9a6510;
+        }
+
+        .rec-chip.prioridad-baja {
+            background: #e7f8ef;
+            color: #127347;
+        }
+
+        .rec-resumen {
+            margin: 16px 0 0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: #f5f8fe;
+            color: #3d4f69;
+            font-size: 13.5px;
+            line-height: 1.75;
+        }
+
+        .rec-advertencias {
+            margin: 18px 0 0;
+            padding-left: 18px;
+            color: #8a6c2e;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .rec-meta {
+            margin-top: 14px;
+            color: #8b97aa;
+            font-size: 11px;
+        }
+
+        .rec-cargando {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #4f6380;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .rec-spinner {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid #dfe8f7;
+            border-top-color: var(--blue);
+            animation: rec-giro .9s linear infinite;
+            flex: none;
+        }
+
+        @keyframes rec-giro {
+            to { transform: rotate(360deg); }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-mark">A</div>
+
+                <div>
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </div>
+
+            </div>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <strong>PostgreSQL</strong>
+
+                    <small id="estado-bd-sidebar">Verificando conexión...</small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="session-pill">
+
+                    <span id="usuario-sesion"></span>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <div class="user-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main
+                class="main-content"
+                id="contenido"
+                data-permiso="recomendaciones:ver"
+                hidden
+            >
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            SEGUIMIENTO ACADÉMICO
+                        </p>
+
+                        <h1>Recomendaciones académicas</h1>
+
+                        <p class="page-lead" id="rec-descripcion">
+
+                            Obtén recomendaciones académicas
+                            personalizadas a partir de las
+                            calificaciones, las entregas y el
+                            análisis predictivo de AcademIA.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADVERTENCIA GENERAL -->
+
+                <div class="inline-warning">
+
+                    <div>
+
+                        <strong>Recomendaciones automáticas</strong>
+
+                        <p>
+
+                            Las recomendaciones se obtienen con
+                            reglas fijas a partir de las notas,
+                            las entregas y el resultado del
+                            modelo predictivo. Son un apoyo al
+                            seguimiento académico y deben
+                            revisarse antes de tomar decisiones.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAJES DE LA API -->
+
+                <div
+                    id="rec-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+
+                <!-- SELECCIÓN (PERSONAL ACADÉMICO) -->
+
+                <section
+                    id="rec-panel-personal"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2>Selección académica</h2>
+
+                    <p class="academic-help">
+                        Selecciona un curso activo y un
+                        estudiante inscrito. Las
+                        recomendaciones están disponibles
+                        desde el día 61 del período.
+                    </p>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="rec-curso">
+                                Curso académico *
+                            </label>
+
+                            <select id="rec-curso" disabled>
+                                <option value="">
+                                    Cargando cursos...
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="rec-estudiante">
+                                Estudiante *
+                            </label>
+
+                            <select id="rec-estudiante" disabled>
+                                <option value="">
+                                    Selecciona primero un curso
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SELECCIÓN (ESTUDIANTE) -->
+
+                <section
+                    id="rec-panel-estudiante"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2>Mis asignaturas</h2>
+
+                    <p class="academic-help">
+                        Elige una de tus asignaturas en
+                        curso para recibir recomendaciones
+                        personalizadas. Están disponibles
+                        desde el día 61 del período.
+                    </p>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="rec-mi-inscripcion">
+                                Asignatura *
+                            </label>
+
+                            <select id="rec-mi-inscripcion" disabled>
+                                <option value="">
+                                    Cargando asignaturas...
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCIÓN -->
+
+                <div class="form-actions within-card">
+
+                    <button
+                        type="button"
+                        id="rec-generar"
+                        class="btn btn-primary"
+                        disabled
+                    >
+                        Generar recomendaciones
+                    </button>
+
+                </div>
+
+                <div id="rec-cargando" class="rec-cargando" hidden>
+
+                    <span class="rec-spinner" aria-hidden="true"></span>
+
+                    <span>
+                        Generando recomendaciones...
+                    </span>
+
+                </div>
+
+
+                <!-- RESULTADO -->
+
+                <section
+                    id="rec-resultado"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2 id="rec-titulo-resultado">
+                        Recomendaciones
+                    </h2>
+
+                    <p class="academic-help" id="rec-contexto"></p>
+
+                    <div id="rec-prediccion" class="kpi-grid-4" hidden>
+
+                        <div class="kpi-card">
+                            <small>Resultado predictivo</small>
+                            <strong id="rec-clasificacion">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Riesgo estimado</small>
+                            <strong id="rec-porcentaje">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Promedio al día 60</small>
+                            <strong id="rec-promedio">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Ponderación entregada</small>
+                            <strong id="rec-ponderacion">—</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="rec-resumen" id="rec-resumen"></p>
+
+                    <div class="rec-lista" id="rec-lista"></div>
+
+                    <ul class="rec-advertencias" id="rec-advertencias"></ul>
+
+                    <p class="rec-meta" id="rec-meta"></p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/recomendaciones.js"></script>
+
+</body>
+</html>

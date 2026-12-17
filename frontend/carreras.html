@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Gestión institucional de carreras de AcademIA.">
+
+    <title>Gestión de carreras | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL DINÁMICO -->
+
+        <aside
+            id="sidebar"
+            class="sidebar"
+            aria-label="Menú lateral">
+        </aside>
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">AcademIA</a>
+
+                    <span>›</span>
+
+                    <span>Gestión académica</span>
+
+                    <span>›</span>
+
+                    <span>Carreras</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span
+                        id="sesion-pill"
+                        class="prototype-pill">
+                        Verificando sesión...
+                    </span>
+
+                    <button
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline btn-sm"
+                        type="button">
+                        Cerrar sesión
+                    </button>
+
+                    <span
+                        id="user-avatar"
+                        class="user-avatar">
+                        AC
+                    </span>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main
+                id="contenido"
+                class="main-content"
+                data-permiso="carreras:ver"
+                data-rol="Personal">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            GESTIÓN ACADÉMICA
+                        </p>
+
+                        <h1>Gestión de carreras</h1>
+
+                        <p class="page-lead">
+                            Administra las carreras de la institución
+                            y su vinculación con las facultades.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="tip-bar">
+                    Las carreras deben estar asociadas a una facultad.
+                    Su desactivación está sujeta a las restricciones
+                    institucionales.
+                </div>
+
+                <!-- INDICADORES -->
+
+                <section
+                    class="surface-panel academic-panel"
+                    aria-label="Resumen de carreras">
+
+                    <h2>Resumen institucional</h2>
+
+                    <div class="form-grid cols-3">
+
+                        <div class="field">
+
+                            <label>Total de carreras</label>
+
+                            <h2 id="car-total">—</h2>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label>Carreras activas</label>
+
+                            <h2 id="car-activas">—</h2>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label>Carreras inactivas</label>
+
+                            <h2 id="car-inactivas">—</h2>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- LISTADO DE CARRERAS -->
+
+                <section
+                    id="car-panel-lista"
+                    class="surface-panel academic-panel">
+
+                    <h2>Carreras registradas</h2>
+
+                    <p>
+                        Consulta y filtra las carreras existentes.
+                    </p>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="car-filtro">
+                                Buscar carrera
+                            </label>
+
+                            <input
+                                id="car-filtro"
+                                type="search"
+                                maxlength="150"
+                                placeholder="Identificador o nombre">
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="car-filtro-facultad">
+                                Facultad
+                            </label>
+
+                            <select id="car-filtro-facultad">
+
+                                <option value="">
+                                    Todas las facultades
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="car-filtro-estado">
+                                Estado
+                            </label>
+
+                            <select id="car-filtro-estado">
+
+                                <option value="">
+                                    Todos los estados
+                                </option>
+
+                                <option value="true">
+                                    Activo
+                                </option>
+
+                                <option value="false">
+                                    Inactivo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                id="car-actualizar"
+                                type="button"
+                                class="btn btn-outline">
+
+                                Actualizar listado
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="car-resultados"
+                        aria-live="polite">
+
+                        Consultando carreras...
+
+                    </p>
+
+                    <div class="table-scroll">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Identificador
+                                    </th>
+
+                                    <th scope="col">
+                                        Carrera
+                                    </th>
+
+                                    <th scope="col">
+                                        Facultad
+                                    </th>
+
+                                    <th scope="col">
+                                        Estado
+                                    </th>
+
+                                    <th scope="col">
+                                        Acciones
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="car-lista">
+
+                                <tr>
+
+                                    <td colspan="5">
+                                        Cargando carreras...
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- REGISTRO Y MODIFICACIÓN -->
+
+                <section
+                    id="car-panel-editor"
+                    class="surface-panel academic-panel"
+                    data-permiso="carreras:gestionar"
+                    data-rol="Personal">
+
+                    <h2 id="car-titulo">
+                        Registrar carrera
+                    </h2>
+
+                    <p id="car-descripcion">
+                        Ingresa los datos de la nueva carrera.
+                    </p>
+
+                    <form
+                        id="car-form"
+                        class="form-grid cols-2"
+                        method="post"
+                        aria-label="Formulario de gestión de carreras">
+
+                        <!-- IDENTIFICADOR -->
+
+                        <div class="field">
+
+                            <label for="car-id">
+                                Identificador
+                            </label>
+
+                            <input
+                                id="car-id"
+                                name="id_carrera"
+                                type="text"
+                                placeholder="Generado automáticamente"
+                                readonly>
+
+                        </div>
+
+                        <!-- NOMBRE -->
+
+                        <div class="field">
+
+                            <label for="car-nombre">
+                                Nombre de la carrera *
+                            </label>
+
+                            <input
+                                id="car-nombre"
+                                name="nombre"
+                                type="text"
+                                maxlength="150"
+                                placeholder="Ej. Ingeniería Civil"
+                                required>
+
+                        </div>
+
+                        <!-- FACULTAD -->
+
+                        <div class="field">
+
+                            <label for="car-facultad">
+                                Facultad *
+                            </label>
+
+                            <select
+                                id="car-facultad"
+                                name="id_facultad"
+                                required>
+
+                                <option value="">
+                                    Seleccionar facultad
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- ESTADO -->
+
+                        <div class="field">
+
+                            <label for="car-estado">
+                                Estado institucional
+                            </label>
+
+                            <input
+                                id="car-estado"
+                                type="text"
+                                value="Activo"
+                                readonly>
+
+                        </div>
+
+                        <!-- ACCIONES -->
+
+                        <div class="form-actions">
+
+                            <button
+                                id="car-guardar"
+                                class="btn btn-primary"
+                                type="submit"
+                                disabled>
+
+                                Registrar carrera
+
+                            </button>
+
+                            <button
+                                id="car-nueva"
+                                class="btn btn-outline"
+                                type="button">
+
+                                Limpiar formulario
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- INFORMACIÓN COMPLEMENTARIA -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Consideraciones institucionales</h2>
+
+                    <ul>
+
+                        <li>
+                            El identificador de la carrera es
+                            generado automáticamente por PostgreSQL.
+                        </li>
+
+                        <li>
+                            Las nuevas carreras deben estar
+                            asociadas a facultades activas.
+                        </li>
+
+                        <li>
+                            La duración de una carrera se define
+                            mediante su malla curricular.
+                        </li>
+
+                        <li>
+                            La desactivación conserva los registros
+                            y sus relaciones históricas.
+                        </li>
+
+                        <li>
+                            El backend verifica las restricciones
+                            institucionales antes de realizar cambios.
+                        </li>
+
+                    </ul>
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/facultades.html"
+                            class="btn btn-outline">
+
+                            Gestionar facultades
+
+                        </a>
+
+                        <a
+                            href="/planes.html"
+                            class="btn btn-outline">
+
+                            Gestionar mallas curriculares
+
+                        </a>
+
+                        <a
+                            href="/index.html"
+                            class="btn btn-outline">
+
+                            Volver al inicio
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <footer class="page-footer">
+
+                    AcademIA · Gestión académica institucional
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script
+        type="module"
+        src="/js/catalogos.js">
+    </script>
+
+</body>
+</html>

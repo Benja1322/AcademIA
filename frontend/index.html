@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Panel principal de AcademIA.">
+
+    <title>Panel principal | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body hidden>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar" aria-label="Menú lateral">
+
+            <a class="brand" href="/index.html">
+
+                <span class="brand-icon">
+
+                    <svg class="icon"
+                         width="25"
+                         height="25"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+                    <strong>AcademIA</strong>
+                    <small>Gestión institucional</small>
+                </span>
+
+            </a>
+
+            <!-- MENÚ GENERADO POR SIDEBAR.JS -->
+
+            <div id="sidebar"></div>
+
+            <!-- ESTADO DEL SISTEMA -->
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <div>
+
+                        <strong>PostgreSQL</strong>
+
+                        <small id="estado-bd-sidebar">
+                            Verificando conexión...
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    AcademIA<br>
+                    C++ y PostgreSQL
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+
+        <div class="content-shell">
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span> / Panel principal</span>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="prototype-pill"
+                          id="sesion-pill">
+                    </span>
+
+                    <button class="btn btn-outline btn-sm"
+                            id="btn-cerrar-sesion"
+                            type="button">
+                        Cerrar sesión
+                    </button>
+
+                    <span class="user-avatar"
+                          id="user-avatar">
+                        AC
+                    </span>
+
+                </div>
+
+            </header>
+
+            <main class="main-content" id="contenido">
+
+                <!-- BIENVENIDA -->
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            PANEL PRINCIPAL
+                        </p>
+
+                        <h1 id="titulo-bienvenida">
+                            Bienvenido a AcademIA
+                        </h1>
+
+                        <p class="page-lead"
+                           id="descripcion-panel">
+
+                            Plataforma de gestión y
+                            seguimiento académico.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <section class="welcome-banner">
+
+                    <div class="welcome-copy">
+
+                        <span class="banner-kicker">
+                            INTELIGENCIA ACADÉMICA
+                        </span>
+
+                        <h2>
+                            Gestión académica integral
+                        </h2>
+
+                        <p>
+                            Administración, seguimiento
+                            e inteligencia artificial
+                            en una sola plataforma.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-graphic"
+                         aria-hidden="true">
+
+                        <div class="graphic-rim">
+
+                            <svg width="82"
+                                 height="82"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="m22 10-10 6L2 10l10-6 10 6Z"/>
+                                <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                                <path d="M22 10v7"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- MÓDULOS -->
+
+                <section class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            FUNCIONALIDADES
+                        </p>
+
+                        <h2>Módulos disponibles</h2>
+
+                        <p>
+                            Accede a las funcionalidades
+                            correspondientes a tu cuenta.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div class="feature-grid">
+
+                    <!-- MI FICHA ACADÉMICA -->
+
+                    <a class="feature-card feature-blue"
+                       href="/ficha.html"
+                       data-rol="Estudiante"
+                       data-permiso="trayectoria:ver">
+
+                        <div class="feature-card-head">
+
+                            <span class="feature-icon">
+                                FA
+                            </span>
+
+                        </div>
+
+                        <h2>Mi ficha académica</h2>
+
+                        <p>
+                            Consulta tu trayectoria académica,
+                            avance curricular y calificaciones.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Consultar ficha
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- ESTUDIANTES -->
+
+                    <a class="feature-card feature-blue"
+                       href="/buscar.html"
+                       data-rol="Personal"
+                       data-permiso="estudiantes:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">E</span>
+                        </div>
+
+                        <h2>Estudiantes</h2>
+
+                        <p>
+                            Consulta y administración
+                            de registros estudiantiles.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Gestionar estudiantes
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- FUNCIONARIOS -->
+
+                    <a class="feature-card feature-cyan"
+                       href="/funcionarios.html"
+                       data-rol="Personal"
+                       data-permiso="funcionarios:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">F</span>
+                        </div>
+
+                        <h2>Funcionarios</h2>
+
+                        <p>
+                            Administración del personal
+                            institucional.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                En integración
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- USUARIOS -->
+
+                    <a class="feature-card feature-violet"
+                       href="/usuarios.html"
+                       data-rol="Personal"
+                       data-permiso="usuarios:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">U</span>
+                        </div>
+
+                        <h2>Usuarios y seguridad</h2>
+
+                        <p>
+                            Gestión de cuentas,
+                            roles y permisos.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Administrar usuarios
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- GESTIÓN ACADÉMICA -->
+
+                    <a class="feature-card feature-blue"
+                       href="/planes.html"
+                       data-rol="Personal"
+                       data-permiso="mallas:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">M</span>
+                        </div>
+
+                        <h2>Gestión académica</h2>
+
+                        <p>
+                            Mallas curriculares,
+                            asignaturas y trayectoria.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Gestionar mallas
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- CURSOS -->
+
+                    <a class="feature-card feature-cyan"
+                       href="/pages/cursos.html"
+                       data-rol="Personal"
+                       data-permiso="cursos:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">C</span>
+                        </div>
+
+                        <h2>Cursos</h2>
+
+                        <p>
+                            Cursos, periodos
+                            e inscripciones académicas.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Gestionar cursos
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- CALIFICACIONES -->
+
+                    <a class="feature-card feature-orange"
+                       href="/pages/calificaciones.html"
+                       data-rol="Personal"
+                       data-permiso="calificaciones:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">N</span>
+                        </div>
+
+                        <h2>Calificaciones</h2>
+
+                        <p>
+                            Evaluaciones y resultados
+                            académicos.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Seguimiento académico
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- IA PREDICTIVA -->
+
+                    <a class="feature-card feature-violet"
+                       href="/pages/predicciones.html"
+                       data-rol="Personal"
+                       data-permiso="predicciones:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">IA</span>
+                        </div>
+
+                        <h2>IA predictiva</h2>
+
+                        <p>
+                            Identificación temprana
+                            del riesgo de reprobación.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Predecir riesgo
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- RECOMENDACIONES ACADÉMICAS -->
+
+                    <a class="feature-card feature-cyan"
+                       href="/pages/recomendaciones.html"
+                       data-permiso="recomendaciones:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">RA</span>
+                        </div>
+
+                        <h2>Recomendaciones académicas</h2>
+
+                        <p>
+                            Sugerencias personalizadas según
+                            notas, entregas y riesgo estimado.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Generar recomendaciones
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- REPORTES -->
+
+                    <a class="feature-card feature-blue"
+                       href="/pages/reportes.html"
+                       data-permiso="reportes:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">R</span>
+                        </div>
+
+                        <h2>Reportes académicos</h2>
+
+                        <p>
+                            Indicadores y resultados
+                            del seguimiento académico.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Ver reportes
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- PERFIL -->
+
+                    <a class="feature-card feature-orange"
+                       href="/roles.html"
+                       data-permiso="perfil:ver">
+
+                        <div class="feature-card-head">
+                            <span class="feature-icon">P</span>
+                        </div>
+
+                        <h2>Mi perfil</h2>
+
+                        <p>
+                            Información personal,
+                            roles y contraseña.
+                        </p>
+
+                        <div class="feature-card-footer">
+
+                            <span class="feature-tag">
+                                Consultar perfil
+                            </span>
+
+                            <span class="card-arrow">→</span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <footer class="page-footer">
+
+                    <span>
+                        AcademIA · Gestión académica
+                    </span>
+
+                    <span>
+                        C++ · PostgreSQL
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- INICIALIZACIÓN DEL PANEL -->
+
+    <script type="module">
+
+        import {
+            apiRequest,
+            tieneRol
+        } from '/js/api.js';
+
+        import {
+            inicializarSesion,
+            obtenerNombreUsuario
+        } from '/js/sesion.js';
+
+        import {
+            renderSidebar
+        } from '/js/sidebar.js';
+
+        async function iniciarPanel() {
+
+            // Comprobar autenticación.
+
+            const autorizado = inicializarSesion();
+
+            if (!autorizado) {
+                return;
+            }
+
+            // Generar menú lateral centralizado.
+
+            if (!renderSidebar('index')) {
+                return;
+            }
+
+            // Identificar al usuario.
+
+            const nombre = obtenerNombreUsuario();
+
+            document.getElementById(
+                'titulo-bienvenida'
+            ).textContent = `Bienvenido, ${nombre}`;
+
+            const descripcion = document.getElementById(
+                'descripcion-panel'
+            );
+
+            // Personalizar panel según el rol.
+
+            if (tieneRol('Administrador')) {
+
+                descripcion.textContent =
+                    'Panel de administración institucional.';
+
+            } else if (tieneRol('Jefe de Carrera')) {
+
+                descripcion.textContent =
+                    'Panel de supervisión académica.';
+
+            } else if (tieneRol('Docente')) {
+
+                descripcion.textContent =
+                    'Panel de gestión docente.';
+
+            } else if (tieneRol('Estudiante')) {
+
+                descripcion.textContent =
+                    'Panel de seguimiento estudiantil.';
+
+            }
+
+            // Mostrar interfaz.
+
+            document.body.hidden = false;
+
+            // Comprobar conexión con PostgreSQL.
+
+            const estado = document.getElementById(
+                'estado-bd-sidebar'
+            );
+
+            try {
+
+                const respuesta = await apiRequest(
+                    '/estado'
+                );
+
+                estado.textContent =
+                    respuesta?.base_de_datos === 'disponible'
+                        ? 'Conectado'
+                        : 'Verificar conexión';
+
+            } catch {
+
+                estado.textContent = 'Desconectado';
+
+            }
+
+        }
+
+        iniciarPanel();
+
+    </script>
+
+</body>
+</html>

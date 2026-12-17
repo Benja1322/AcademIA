@@ -1,0 +1,1100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Calificaciones</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-mark">A</div>
+
+                <div>
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </div>
+
+            </div>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Verificando conexión...</small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="session-pill">
+
+                    <span id="usuario-sesion"></span>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <div class="user-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main
+                class="main-content"
+                id="contenido"
+                data-permiso="calificaciones:ver"
+                data-rol="Personal"
+            >
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <h1>Calificaciones académicas</h1>
+
+                        <p>
+                            Consulta y administra las
+                            calificaciones de los estudiantes
+                            inscritos en los cursos académicos.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <div class="tip-bar">
+
+                    Selecciona un curso y una evaluación
+                    para gestionar sus calificaciones.
+
+                </div>
+
+
+                <!-- MENSAJES -->
+
+                <div
+                    id="cal-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+
+                <!-- SELECCIÓN ACADÉMICA -->
+
+                <section
+                    id="cal-panel-seleccion"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Selección académica</h2>
+
+                    <p>
+                        Selecciona el curso y la evaluación
+                        que deseas consultar.
+                    </p>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="cal-filtro-periodo">
+                                Período académico
+                            </label>
+
+                            <select id="cal-filtro-periodo">
+
+                                <option value="">
+                                    Todos los períodos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-filtro-estado">
+                                Estado del curso
+                            </label>
+
+                            <select id="cal-filtro-estado">
+
+                                <option value="">
+                                    Todos los estados
+                                </option>
+
+                                <option value="Activo">
+                                    Activo
+                                </option>
+
+                                <option value="Cerrado">
+                                    Cerrado
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-curso">
+                                Curso académico *
+                            </label>
+
+                            <select id="cal-curso">
+
+                                <option value="">
+                                    Seleccionar curso
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-evaluacion">
+                                Evaluación *
+                            </label>
+
+                            <select
+                                id="cal-evaluacion"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar evaluación
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-docente">
+                                Docente responsable
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-docente"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-periodo">
+                                Período seleccionado
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-periodo"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-estado-curso">
+                                Estado del curso
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-estado-curso"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-tipo-evaluacion">
+                                Tipo de evaluación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-tipo-evaluacion"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-ponderacion">
+                                Ponderación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-ponderacion"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-fecha-inicio">
+                                Inicio de evaluación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-fecha-inicio"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-fecha-fin">
+                                Término de evaluación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-fecha-fin"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="cal-limpiar-seleccion"
+                            class="btn btn-outline"
+                        >
+                            Limpiar selección
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cal-actualizar"
+                            class="btn btn-outline"
+                        >
+                            Actualizar información
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INDICADORES DE RENDIMIENTO -->
+
+                <section
+                    id="cal-panel-resumen"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Resumen de rendimiento</h2>
+
+                    <p>
+                        Indicadores correspondientes a la
+                        evaluación seleccionada, excluyendo
+                        las inscripciones retiradas.
+                    </p>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="cal-total-inscritos">
+                                Estudiantes no retirados
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-total-inscritos"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-total-calificados">
+                                Estudiantes calificados
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-total-calificados"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-total-pendientes">
+                                Estudiantes pendientes
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-total-pendientes"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-promedio">
+                                Promedio de evaluación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-promedio"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-total-aprobados">
+                                Evaluaciones aprobadas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-total-aprobados"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-total-reprobados">
+                                Evaluaciones reprobadas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-total-reprobados"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-total-retirados">
+                                Estudiantes retirados
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-total-retirados"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-nota-maxima">
+                                Calificación máxima
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-nota-maxima"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-nota-minima">
+                                Calificación mínima
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-nota-minima"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-porcentaje-aprobacion">
+                                Porcentaje de aprobación
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cal-porcentaje-aprobacion"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="cal-barra-avance">
+                            Avance del registro de calificaciones
+                        </label>
+
+                        <progress
+                            id="cal-barra-avance"
+                            value="0"
+                            max="100"
+                            style="width: 100%; height: 24px;"
+                        >
+                            0 %
+                        </progress>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LISTADO DE ESTUDIANTES -->
+
+                <section
+                    id="cal-panel-lista"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Estudiantes y calificaciones</h2>
+
+                    <p>
+                        Consulta los estudiantes inscritos
+                        y sus resultados en la evaluación
+                        seleccionada.
+                    </p>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="cal-filtro">
+                                Buscar estudiante
+                            </label>
+
+                            <input
+                                type="search"
+                                id="cal-filtro"
+                                placeholder="RUT, nombre o inscripción"
+                                maxlength="150"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-filtro-resultado">
+                                Resultado de evaluación
+                            </label>
+
+                            <select
+                                id="cal-filtro-resultado"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Todos los resultados
+                                </option>
+
+                                <option value="Pendiente">
+                                    Pendiente
+                                </option>
+
+                                <option value="Aprobado">
+                                    Aprobado
+                                </option>
+
+                                <option value="Reprobado">
+                                    Reprobado
+                                </option>
+
+                                <option value="Retirado">
+                                    Retirado
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="cal-filtro-transferida">
+                                Calificación transferida
+                            </label>
+
+                            <select
+                                id="cal-filtro-transferida"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Todas
+                                </option>
+
+                                <option value="true">
+                                    Sí
+                                </option>
+
+                                <option value="false">
+                                    No
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="cal-limpiar-filtros"
+                            class="btn btn-outline"
+                            disabled
+                        >
+                            Limpiar filtros
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="cal-resultados"
+                        aria-live="polite"
+                    >
+                        Selecciona un curso y una evaluación.
+                    </p>
+
+
+                    <div class="table-scroll">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID inscripción</th>
+
+                                    <th>RUT</th>
+
+                                    <th>Estudiante</th>
+
+                                    <th>Estado inscripción</th>
+
+                                    <th>Calificación</th>
+
+                                    <th>Día de entrega</th>
+
+                                    <th>Transferida</th>
+
+                                    <th>Resultado evaluación</th>
+
+                                    <th>Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="cal-lista">
+
+                                <tr>
+
+                                    <td colspan="9">
+
+                                        No hay una evaluación
+                                        seleccionada.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- REGISTRO Y MODIFICACIÓN -->
+
+                <section
+                    id="cal-panel-editor"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2 id="cal-titulo">
+                        Registrar calificación
+                    </h2>
+
+                    <p id="cal-descripcion">
+                        Selecciona un estudiante del listado.
+                    </p>
+
+
+                    <form
+                        id="cal-form"
+                        method="post"
+                    >
+
+                        <div class="form-grid">
+
+                            <div class="field">
+
+                                <label for="cal-id-inscripcion">
+                                    Identificador de inscripción
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-id-inscripcion"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-id-evaluacion">
+                                    Identificador de evaluación
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-id-evaluacion"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-rut">
+                                    RUT del estudiante
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-rut"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-estudiante">
+                                    Nombre del estudiante
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-estudiante"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-nombre-curso">
+                                    Curso académico
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-nombre-curso"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-nombre-evaluacion">
+                                    Evaluación
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-nombre-evaluacion"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-nota">
+                                    Calificación
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="cal-nota"
+                                    min="1"
+                                    max="7"
+                                    step="0.01"
+                                    placeholder="Ejemplo: 5.50"
+                                    disabled
+                                >
+
+                                <small>
+
+                                    Escala de 1,00 a 7,00.
+                                    Puede quedar pendiente.
+
+                                </small>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-dia-entrega">
+                                    Día de entrega
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="cal-dia-entrega"
+                                    min="0"
+                                    max="32767"
+                                    step="1"
+                                    placeholder="Ejemplo: 25"
+                                    disabled
+                                >
+
+                                <small>
+
+                                    Días transcurridos desde
+                                    el inicio del período
+                                    académico.
+
+                                </small>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-transferida">
+                                    Calificación transferida
+                                </label>
+
+                                <select
+                                    id="cal-transferida"
+                                    disabled
+                                >
+
+                                    <option value="false">
+                                        No
+                                    </option>
+
+                                    <option value="true">
+                                        Sí
+                                    </option>
+
+                                </select>
+
+                                <small>
+
+                                    Indica si la calificación
+                                    procede de una evaluación
+                                    reconocida anteriormente.
+
+                                </small>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="cal-resultado">
+                                    Resultado de evaluación
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cal-resultado"
+                                    value="Pendiente"
+                                    readonly
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                id="cal-cancelar"
+                                class="btn btn-outline"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="cal-guardar"
+                                class="btn btn-primary"
+                                disabled
+                            >
+                                Registrar calificación
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- INFORMACIÓN ACADÉMICA -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Información académica</h2>
+
+                    <p>
+
+                        Cada calificación pertenece a una
+                        inscripción académica y a una
+                        evaluación del mismo curso.
+
+                    </p>
+
+                    <p>
+
+                        La escala de calificaciones utilizada
+                        comprende valores desde 1,00 hasta 7,00.
+
+                    </p>
+
+                    <p>
+
+                        Una calificación igual o superior a
+                        4,00 representa una evaluación aprobada.
+
+                    </p>
+
+                    <p>
+
+                        Una evaluación aprobada no implica
+                        necesariamente que la asignatura
+                        esté aprobada.
+
+                    </p>
+
+                    <p>
+
+                        Las calificaciones de cursos cerrados
+                        y de estudiantes retirados solo
+                        pueden consultarse.
+
+                    </p>
+
+                    <p>
+
+                        Una calificación transferida debe
+                        contener una nota válida.
+
+                    </p>
+
+                    <p>
+
+                        El día de entrega permite determinar
+                        qué información académica estaba
+                        disponible en el momento de realizar
+                        una predicción de riesgo de reprobación.
+
+                    </p>
+
+                    <p>
+
+                        Los resultados pendientes no se
+                        contabilizan como calificaciones
+                        iguales a cero.
+
+                    </p>
+
+                </section>
+
+
+                <!-- MÓDULOS RELACIONADOS -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Módulos relacionados</h2>
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/pages/cursos.html"
+                            class="btn btn-outline"
+                        >
+                            Cursos académicos
+                        </a>
+
+                        <a
+                            href="/pages/evaluaciones.html"
+                            class="btn btn-outline"
+                        >
+                            Evaluaciones
+                        </a>
+
+                        <a
+                            href="/pages/inscripciones.html"
+                            class="btn btn-outline"
+                        >
+                            Inscripciones
+                        </a>
+
+                        <a
+                            href="/buscar.html"
+                            class="btn btn-outline"
+                        >
+                            Buscar estudiantes
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script
+        type="module"
+        src="/js/calificaciones.js"
+    ></script>
+
+</body>
+
+</html>

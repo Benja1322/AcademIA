@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Funcionarios | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar"
+               aria-label="Menú lateral">
+
+            <a class="brand" href="/index.html">
+
+                <span class="brand-icon">
+
+                    <svg width="25"
+                         height="25"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <strong>AcademIA</strong>
+
+                    <small>Gestión institucional</small>
+
+                </span>
+
+            </a>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <p>
+                    AcademIA<br>
+                    C++ y PostgreSQL
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="content-shell">
+
+            <!-- CABECERA -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">AcademIA</a>
+
+                    <span> / Funcionarios</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="prototype-pill"
+                          id="sesion-pill">
+                    </span>
+
+                    <button class="btn btn-outline btn-sm"
+                            id="btn-cerrar-sesion"
+                            type="button">
+
+                        Cerrar sesión
+
+                    </button>
+
+                    <span class="user-avatar"
+                          id="user-avatar">
+
+                        AC
+
+                    </span>
+
+                </div>
+
+            </header>
+
+            <main class="main-content">
+
+                <!-- ENCABEZADO -->
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ADMINISTRACIÓN
+                        </p>
+
+                        <h1>Gestión de funcionarios</h1>
+
+                        <p class="page-lead">
+
+                            Administración y consulta
+                            del personal institucional.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- REGISTRO DE FUNCIONARIOS -->
+
+                <section class="surface-panel"
+                         data-permiso="funcionarios:crear">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                REGISTRO
+                            </p>
+
+                            <h2>Registrar funcionario</h2>
+
+                            <p>
+
+                                Información personal e
+                                institucional del funcionario.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="form-funcionario"
+                          class="form-grid">
+
+                        <div class="field">
+
+                            <label for="f-rut">
+                                RUT
+                            </label>
+
+                            <input id="f-rut"
+                                   name="rut"
+                                   type="text"
+                                   maxlength="10"
+                                   placeholder="12345678-9"
+                                   required
+                                   disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="f-nombres">
+                                Nombres
+                            </label>
+
+                            <input id="f-nombres"
+                                   name="nombres"
+                                   type="text"
+                                   maxlength="100"
+                                   required
+                                   disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="f-apellido-paterno">
+                                Apellido paterno
+                            </label>
+
+                            <input id="f-apellido-paterno"
+                                   name="apellido_paterno"
+                                   type="text"
+                                   maxlength="50"
+                                   required
+                                   disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="f-apellido-materno">
+                                Apellido materno
+                            </label>
+
+                            <input id="f-apellido-materno"
+                                   name="apellido_materno"
+                                   type="text"
+                                   maxlength="50"
+                                   disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="f-correo">
+                                Correo institucional
+                            </label>
+
+                            <input id="f-correo"
+                                   name="correo_institucional"
+                                   type="email"
+                                   maxlength="254"
+                                   required
+                                   disabled>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="btn btn-primary"
+                                    disabled>
+
+                                Registrar funcionario
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- LISTADO DE FUNCIONARIOS -->
+
+                <section class="surface-panel"
+                         data-permiso="funcionarios:ver">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                CONSULTA
+                            </p>
+
+                            <h2>Funcionarios registrados</h2>
+
+                            <p>
+
+                                Listado del personal
+                                perteneciente a la institución.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">RUT</th>
+
+                                    <th scope="col">
+                                        Nombre completo
+                                    </th>
+
+                                    <th scope="col">
+                                        Correo institucional
+                                    </th>
+
+                                    <th scope="col">
+                                        Estado
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-funcionarios">
+
+                                <tr>
+
+                                    <td colspan="4">
+
+                                        Cargando funcionarios...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <footer class="page-footer">
+
+                    <span>
+                        AcademIA · Gestión institucional
+                    </span>
+
+                    <span>
+                        C++ · PostgreSQL
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- INICIALIZACIÓN DEL MÓDULO -->
+
+    <script type="module"
+            src="/js/funcionarios.js">
+    </script>
+
+</body>
+
+</html>
+    

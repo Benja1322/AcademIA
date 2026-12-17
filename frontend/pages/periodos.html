@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Gestión de períodos académicos de AcademIA."
+    >
+
+    <title>Períodos académicos | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==================================================
+         MENÚ LATERAL
+    =================================================== -->
+
+    <aside class="sidebar" aria-label="Menú lateral">
+
+        <a
+            class="brand"
+            href="/index.html"
+            aria-label="Ir al inicio de AcademIA"
+        >
+
+            <span class="brand-icon">
+
+                <svg
+                    class="icon"
+                    width="25"
+                    height="25"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+                    <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+                    <path d="M22 10v7"></path>
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>AcademIA</strong>
+
+                <small>Gestión institucional</small>
+
+            </span>
+
+        </a>
+
+        <!-- Menú dinámico -->
+
+        <div id="sidebar"></div>
+
+        <!-- Información inferior -->
+
+        <div class="sidebar-footer">
+
+            <div class="environment-note">
+
+                <svg
+                    class="icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+                </svg>
+
+                <div>
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Consultando conexión</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                AcademIA<br>
+                C++ y PostgreSQL
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================================
+         CONTENEDOR PRINCIPAL
+    =================================================== -->
+
+    <div class="content-shell">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <svg
+                    class="icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <path d="m9 18 6-6-6-6"></path>
+                </svg>
+
+                <span>Períodos académicos</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    class="prototype-pill"
+                    id="sesion-pill"
+                >
+                    Verificando sesión
+                </span>
+
+                <button
+                    class="btn btn-outline btn-sm"
+                    id="btn-cerrar-sesion"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+                <span
+                    class="user-avatar"
+                    id="user-avatar"
+                    aria-label="Usuario autenticado"
+                >
+                    AC
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             CONTENIDO PROTEGIDO
+        =================================================== -->
+
+        <main
+            class="main-content"
+            id="contenido"
+            data-permiso="periodos:ver"
+            data-rol="Personal"
+        >
+
+            <!-- ENCABEZADO -->
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN DE CURSOS
+                    </p>
+
+                    <h1>
+                        Gestión de períodos académicos
+                    </h1>
+
+                    <p class="page-lead">
+                        Registra, consulta y modifica los períodos
+                        académicos en los que se imparten los cursos
+                        de la institución.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="tip-bar">
+
+                Las operaciones se realizan sobre PostgreSQL
+                mediante la API de AcademIA y requieren
+                una sesión autenticada.
+
+            </div>
+
+
+            <!-- MENSAJES -->
+
+            <div
+                id="per-mensaje"
+                class="mensaje-api"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- ==================================================
+                 LISTADO DE PERÍODOS
+            =================================================== -->
+
+            <section
+                class="surface-panel academic-panel"
+                id="per-panel-lista"
+            >
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Períodos académicos registrados
+                    </h2>
+
+                    <p>
+                        Consulta los períodos existentes mediante
+                        su identificador, año o semestre.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTROS -->
+
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="per-filtro">
+                            Buscar período
+                        </label>
+
+                        <input
+                            type="search"
+                            id="per-filtro"
+                            placeholder="ID, año o período"
+                            maxlength="30"
+                            autocomplete="off"
+                            disabled
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="per-filtro-semestre">
+                            Semestre
+                        </label>
+
+                        <select
+                            id="per-filtro-semestre"
+                            disabled
+                        >
+
+                            <option value="">
+                                Todos los semestres
+                            </option>
+
+                            <option value="1">
+                                Primer semestre
+                            </option>
+
+                            <option value="2">
+                                Segundo semestre
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCIONES DEL LISTADO -->
+
+                <div class="form-actions within-card">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="per-limpiar"
+                        disabled
+                    >
+                        Limpiar filtros
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="per-actualizar"
+                        disabled
+                    >
+                        Actualizar listado
+                    </button>
+
+                </div>
+
+
+                <!-- RESULTADOS -->
+
+                <p
+                    id="per-resultados"
+                    class="academic-help"
+                    aria-live="polite"
+                >
+                    Consultando períodos académicos...
+                </p>
+
+
+                <!-- TABLA -->
+
+                <div class="table-scroll">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    ID
+                                </th>
+
+                                <th scope="col">
+                                    Período
+                                </th>
+
+                                <th scope="col">
+                                    Año
+                                </th>
+
+                                <th scope="col">
+                                    Semestre
+                                </th>
+
+                                <th scope="col">
+                                    Fecha de inicio
+                                </th>
+
+                                <th scope="col">
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="per-lista">
+
+                            <tr>
+
+                                <td colspan="6">
+                                    Cargando períodos académicos...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================================
+                 REGISTRO Y MODIFICACIÓN
+            =================================================== -->
+
+            <section
+                class="surface-panel academic-panel"
+                id="per-panel-editor"
+                data-permiso="periodos:gestionar"
+                data-rol="Personal"
+                hidden
+            >
+
+                <div class="panel-title-block">
+
+                    <h2 id="per-titulo">
+                        Registrar período académico
+                    </h2>
+
+                    <p id="per-descripcion">
+                        Completa los datos para registrar
+                        un nuevo período académico.
+                    </p>
+
+                </div>
+
+
+                <form
+                    id="per-form"
+                    method="post"
+                    autocomplete="off"
+                    aria-label="Formulario de períodos académicos"
+                >
+
+                    <div class="form-grid cols-2">
+
+
+                        <!-- IDENTIFICADOR -->
+
+                        <div class="field">
+
+                            <label for="per-id">
+                                Identificador del período
+                            </label>
+
+                            <input
+                                type="text"
+                                id="per-id"
+                                name="id_periodo"
+                                placeholder="Generado automáticamente"
+                                readonly
+                            >
+
+                            <small class="academic-help">
+
+                                El identificador es asignado
+                                automáticamente por PostgreSQL.
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- FECHA DE INICIO -->
+
+                        <div class="field">
+
+                            <label for="per-fecha">
+
+                                Fecha de inicio
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input
+                                type="date"
+                                id="per-fecha"
+                                name="fecha_inicio"
+                                min="1900-01-01"
+                                max="2200-12-31"
+                                required
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <!-- SEMESTRE -->
+
+                        <div class="field">
+
+                            <label for="per-semestre">
+
+                                Semestre
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select
+                                id="per-semestre"
+                                name="semestre"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar semestre
+                                </option>
+
+                                <option value="1">
+                                    Primer semestre
+                                </option>
+
+                                <option value="2">
+                                    Segundo semestre
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- AÑO ACADÉMICO -->
+
+                        <div class="field">
+
+                            <label for="per-anio">
+                                Año académico
+                            </label>
+
+                            <input
+                                type="text"
+                                id="per-anio"
+                                placeholder="Calculado automáticamente"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- CÓDIGO DEL PERÍODO -->
+
+                        <div class="field">
+
+                            <label for="per-codigo">
+                                Período académico
+                            </label>
+
+                            <input
+                                type="text"
+                                id="per-codigo"
+                                placeholder="Ejemplo: 2026-1"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="academic-help">
+
+                        El año académico se obtiene automáticamente
+                        de la fecha de inicio. Solo puede existir
+                        un período por año y semestre.
+
+                    </p>
+
+
+                    <!-- ACCIONES DEL FORMULARIO -->
+
+                    <div class="form-actions within-card">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline"
+                            id="per-nuevo"
+                            disabled
+                        >
+                            Nuevo
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="per-guardar"
+                            disabled
+                        >
+                            Registrar período
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================================
+                 INFORMACIÓN ACADÉMICA
+            =================================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Información académica
+                    </h2>
+
+                    <p>
+                        Consideraciones para la administración
+                        de períodos académicos.
+                    </p>
+
+                </div>
+
+                <p class="academic-help">
+
+                    Cada período académico pertenece al primer
+                    o segundo semestre de un año determinado.
+
+                </p>
+
+                <p class="academic-help">
+
+                    Los identificadores son únicos y no pueden
+                    modificarse manualmente.
+
+                </p>
+
+                <p class="academic-help">
+
+                    El sistema no permite registrar dos períodos
+                    correspondientes al mismo año y semestre.
+
+                </p>
+
+                <p class="academic-help">
+
+                    Los períodos académicos no se eliminan desde
+                    este módulo, debido a su relación con los
+                    cursos y el historial académico.
+
+                </p>
+
+                <p class="academic-help">
+
+                    La modificación de períodos con cursos
+                    asociados está sujeta a las restricciones
+                    del backend y de PostgreSQL.
+
+                </p>
+
+            </section>
+
+
+            <!-- ==================================================
+                 OPERACIONES RELACIONADAS
+            =================================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Operaciones relacionadas
+                    </h2>
+
+                    <p>
+                        Accede a otras funcionalidades de la
+                        gestión académica.
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/index.html"
+                    >
+                        Panel principal
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/cursos.html"
+                        data-permiso="cursos:ver"
+                    >
+                        Gestionar cursos
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/inscripciones.html"
+                        data-permiso="inscripciones:ver"
+                    >
+                        Gestionar inscripciones
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- PIE DE PÁGINA -->
+
+            <footer class="page-footer">
+
+                AcademIA · Gestión académica institucional
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT DEL MÓDULO -->
+
+<script
+    type="module"
+    src="/js/periodos.js"
+></script>
+
+</body>
+
+</html>

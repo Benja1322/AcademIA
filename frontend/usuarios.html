@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Usuarios | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar"
+               aria-label="Menú lateral">
+
+            <a class="brand" href="/index.html">
+
+                <span class="brand-icon">
+
+                    <svg width="25"
+                         height="25"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <strong>AcademIA</strong>
+
+                    <small>Gestión institucional</small>
+
+                </span>
+
+            </a>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <p>
+                    AcademIA<br>
+                    C++ y PostgreSQL
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="content-shell">
+
+            <!-- CABECERA -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">AcademIA</a>
+
+                    <span> / Usuarios y seguridad</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="prototype-pill"
+                          id="sesion-pill">
+                    </span>
+
+                    <button class="btn btn-outline btn-sm"
+                            id="btn-cerrar-sesion"
+                            type="button">
+
+                        Cerrar sesión
+
+                    </button>
+
+                    <span class="user-avatar"
+                          id="user-avatar">
+
+                        AC
+
+                    </span>
+
+                </div>
+
+            </header>
+
+            <main class="main-content">
+
+                <!-- ENCABEZADO -->
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ADMINISTRACIÓN Y SEGURIDAD
+                        </p>
+
+                        <h1>Gestión de usuarios</h1>
+
+                        <p class="page-lead">
+
+                            Administración de cuentas,
+                            roles y accesos al sistema.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- INDICADORES ADMINISTRATIVOS -->
+
+                <section class="surface-panel"
+                         id="kpi-usuarios">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                RESUMEN
+                            </p>
+
+                            <h2>Indicadores de usuarios</h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="kpi-grid-4">
+
+                        <article class="feature-card feature-blue">
+
+                            <p>Total de usuarios</p>
+
+                            <h2 id="kpi-total">—</h2>
+
+                        </article>
+
+                        <article class="feature-card feature-cyan">
+
+                            <p>Usuarios activos</p>
+
+                            <h2 id="kpi-activos">—</h2>
+
+                        </article>
+
+                        <article class="feature-card feature-orange">
+
+                            <p>Usuarios inactivos</p>
+
+                            <h2 id="kpi-inactivos">—</h2>
+
+                        </article>
+
+                        <article class="feature-card feature-violet">
+
+                            <p>Roles disponibles</p>
+
+                            <h2 id="kpi-roles">—</h2>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- FORMULARIO DE USUARIOS -->
+
+                <section class="surface-panel"
+                         data-permiso="usuarios:crear">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                ADMINISTRACIÓN DE CUENTAS
+                            </p>
+
+                            <h2 id="titulo-form-usuario">
+
+                                Crear nuevo usuario
+
+                            </h2>
+
+                            <p>
+
+                                Vincula una cuenta de acceso
+                                a un estudiante o funcionario
+                                previamente registrado.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="form-usuario"
+                          class="form-grid"
+                          method="post">
+
+                        <!-- RUT DEL TITULAR -->
+
+                        <div class="field">
+
+                            <label for="u-rut">
+                                RUT del titular
+                            </label>
+
+                            <input id="u-rut"
+                                   name="rut"
+                                   type="text"
+                                   maxlength="10"
+                                   placeholder="12345678-9"
+                                   required>
+
+                        </div>
+
+                        <!-- NOMBRES -->
+
+                        <div class="field">
+
+                            <label for="u-nombres">
+                                Nombres
+                            </label>
+
+                            <input id="u-nombres"
+                                   name="nombres"
+                                   type="text"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                        <!-- APELLIDOS -->
+
+                        <div class="field">
+
+                            <label for="u-apellidos">
+                                Apellidos
+                            </label>
+
+                            <input id="u-apellidos"
+                                   name="apellidos"
+                                   type="text"
+                                   maxlength="101"
+                                   required>
+
+                        </div>
+
+                        <!-- CORREO INSTITUCIONAL -->
+
+                        <div class="field">
+
+                            <label for="u-correo">
+                                Correo institucional
+                            </label>
+
+                            <input id="u-correo"
+                                   name="correo_institucional"
+                                   type="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                        <!-- ROL -->
+
+                        <div class="field">
+
+                            <label for="u-rol">
+                                Rol del usuario
+                            </label>
+
+                            <select id="u-rol"
+                                    name="id_rol"
+                                    required>
+
+                                <option value="1">
+                                    Estudiante
+                                </option>
+
+                                <option value="2">
+                                    Docente
+                                </option>
+
+                                <option value="3">
+                                    Jefe de Carrera
+                                </option>
+
+                                <option value="4">
+                                    Administrador
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- CONTRASEÑA -->
+
+                        <div class="field"
+                             id="campo-u-pass">
+
+                            <label for="u-pass">
+                                Contraseña provisional
+                            </label>
+
+                            <input id="u-pass"
+                                   name="contrasena_provisional"
+                                   type="password"
+                                   autocomplete="new-password"
+                                   minlength="12"
+                                   required>
+
+                            <small>
+
+                                Utiliza al menos 12 caracteres.
+
+                            </small>
+
+                        </div>
+
+                        <!-- INFORMACIÓN -->
+
+                        <div class="mini-note">
+
+                            El nombre de usuario se generará
+                            automáticamente a partir de los
+                            datos del titular registrado.
+
+                        </div>
+
+                        <!-- ACCIONES -->
+
+                        <div class="form-actions">
+
+                            <button id="btn-guardar-usuario"
+                                    class="btn btn-primary"
+                                    type="submit">
+
+                                Crear usuario
+
+                            </button>
+
+                            <button id="btn-cancelar-edicion"
+                                    class="btn btn-outline"
+                                    type="button"
+                                    style="display: none;">
+
+                                Cancelar edición
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- LISTADO DE USUARIOS -->
+
+                <section class="surface-panel"
+                         data-permiso="usuarios:ver">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                CONSULTA DE CUENTAS
+                            </p>
+
+                            <h2>Usuarios registrados</h2>
+
+                            <p>
+
+                                Consulta las cuentas existentes,
+                                sus roles y estados de acceso.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        RUT
+                                    </th>
+
+                                    <th scope="col">
+                                        Nombre de usuario
+                                    </th>
+
+                                    <th scope="col">
+                                        Nombre completo
+                                    </th>
+
+                                    <th scope="col">
+                                        Correo institucional
+                                    </th>
+
+                                    <th scope="col">
+                                        Rol
+                                    </th>
+
+                                    <th scope="col">
+                                        Estado
+                                    </th>
+
+                                    <th scope="col">
+                                        Acciones
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-usuarios">
+
+                                <tr>
+
+                                    <td colspan="7">
+
+                                        Cargando usuarios...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- INFORMACIÓN DE SEGURIDAD -->
+
+                <section class="surface-panel">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                SEGURIDAD
+                            </p>
+
+                            <h2>Administración de accesos</h2>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        Las operaciones sobre las cuentas
+                        están sujetas a los permisos del
+                        usuario autenticado y a las
+                        restricciones del servidor.
+
+                    </p>
+
+                    <a class="btn btn-outline"
+                       href="/roles.html">
+
+                        Consultar perfil y permisos
+
+                    </a>
+
+                </section>
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer">
+
+                    <span>
+                        AcademIA · Administración y seguridad
+                    </span>
+
+                    <span>
+                        C++ · PostgreSQL
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- INICIALIZACIÓN DEL MÓDULO -->
+
+    <script type="module"
+            src="/js/funcionarios.js">
+    </script>
+
+</body>
+
+</html>

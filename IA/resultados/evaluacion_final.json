@@ -1,0 +1,40 @@
+{
+    "fecha_evaluacion": "2026-12-16T17:49:20.660642+00:00",
+    "conjunto": "prueba",
+    "umbral": 0.25,
+    "registros": 4489,
+    "estudiantes_unicos": 4225,
+    "metricas": {
+        "accuracy": 0.6500334150144799,
+        "balanced_accuracy": 0.6837727011704656,
+        "precision": 0.4658994032395567,
+        "recall": 0.77462792345854,
+        "especificidad": 0.5929174788823912,
+        "f1": 0.5818472185254192,
+        "f2": 0.6839799749687109,
+        "roc_auc": 0.7568511633968508,
+        "average_precision": 0.5813386666986906,
+        "brier_score": 0.17627648623273065
+    },
+    "matriz_confusion": {
+        "verdaderos_negativos": 1825,
+        "falsos_positivos": 1253,
+        "falsos_negativos": 318,
+        "verdaderos_positivos": 1093
+    },
+    "total_alertas": 2346,
+    "porcentaje_alertas": 52.26108264646915,
+    "prevalencia_reprobacion": 0.3143239028736912,
+    "referencias": {
+        "accuracy_predecir_todos_aprobados": 0.6856760971263087,
+        "recall_predecir_todos_aprobados": 0.0,
+        "precision_alertar_todos": 0.3143239028736912,
+        "recall_alertar_todos": 1.0,
+        "f2_alertar_todos": 0.6962400078949965,
+        "roc_auc_azar": 0.5,
+        "average_precision_azar": 0.3143239028736912
+    },
+    "modelo_sha256": "d9df4f488e550f0b6a329f993639eb89c62c7e8280d540fd3723e9bc5105480e",
+    "dataset_sha256": "f917cadf978bf01fb28bd2379f75b9432b56ccd377349f454d48e2f6378b4a46",
+    "particiones_sha256": "52f0c8550e3f5d537e74f8f7c0d2e13cbb2c78cbb91cddf9ea462c6c3d13a4f3"
+}

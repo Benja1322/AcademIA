@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8"/>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+        name="description"
+        content="Registro de estudiantes en AcademIA."
+    />
+
+    <title>Registrar estudiante | AcademIA</title>
+
+    <link
+        href="/css/styles.css"
+        rel="stylesheet"
+    />
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- ==========================================
+             MENÚ LATERAL
+        =========================================== -->
+
+        <aside
+            class="sidebar"
+            aria-label="Menú lateral"
+        >
+
+            <a
+                class="brand"
+                href="/index.html"
+                aria-label="Ir al inicio de AcademIA"
+            >
+
+                <span class="brand-icon">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="25"
+                        width="25"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <strong>AcademIA</strong>
+
+                    <small>Gestión institucional</small>
+
+                </span>
+
+            </a>
+
+            <!-- Menú generado mediante sidebar.js -->
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="18"
+                        width="18"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+
+                        <path
+                            d="M3 5v14a9 3 0 0 0 18 0V5
+                               M3 12a9 3 0 0 0 18 0"
+                        />
+
+                    </svg>
+
+                    <div>
+
+                        <strong>PostgreSQL</strong>
+
+                        <small>Consultando conexión</small>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    Integración local
+                    <br/>
+                    C++ + PostgreSQL
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==========================================
+             CONTENIDO PRINCIPAL
+        =========================================== -->
+
+        <div class="content-shell">
+
+
+            <!-- CABECERA DE SESIÓN -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">
+                        AcademIA
+                    </a>
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="14"
+                        width="14"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <path d="m9 18 6-6-6-6"/>
+
+                    </svg>
+
+                    <span>Estudiantes</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span
+                        id="sesion-pill"
+                        class="prototype-pill"
+                    >
+                        Verificando sesión...
+                    </span>
+
+                    <button
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline btn-sm"
+                        type="button"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <span
+                        id="user-avatar"
+                        class="user-avatar"
+                        aria-label="Usuario autenticado"
+                    >
+                        AC
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO DEL MÓDULO -->
+
+            <main
+                id="contenido"
+                class="main-content"
+                data-permiso="estudiantes:crear"
+                data-rol="Personal"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            REGISTRO
+                        </p>
+
+                        <h1>Registrar estudiante</h1>
+
+                        <p class="page-lead">
+                            Registra los datos personales y de
+                            contacto de un nuevo estudiante.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACIÓN DEL FORMULARIO -->
+
+                <div class="tip-bar">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="20"
+                        width="20"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <circle cx="12" cy="12" r="10"/>
+
+                        <path d="M12 16v-4m0-4h.01"/>
+
+                    </svg>
+
+                    <p>
+
+                        Los campos marcados con
+                        <strong>*</strong>
+                        son obligatorios.
+
+                    </p>
+
+                </div>
+
+
+                <!-- FORMULARIO DE REGISTRO -->
+
+                <form
+                    id="form-registrar-estudiante"
+                    aria-label="Formulario para registrar estudiantes"
+                    class="form-layout"
+                    method="post"
+                >
+
+
+                    <!-- ==================================
+                         INFORMACIÓN PERSONAL
+                    =================================== -->
+
+                    <section class="surface-panel form-card">
+
+                        <div class="form-section-heading">
+
+                            <span class="form-section-icon">
+
+                                <svg
+                                    aria-hidden="true"
+                                    class="icon"
+                                    fill="none"
+                                    height="20"
+                                    width="20"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+
+                                    <circle cx="12" cy="8" r="4"/>
+
+                                    <path
+                                        d="M4 21v-2a8 8 0 0 1 16 0v2"
+                                    />
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <h2>Información personal</h2>
+
+                                <p>
+                                    Datos de identificación del estudiante.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid cols-3">
+
+
+                            <!-- RUT -->
+
+                            <div class="field">
+
+                                <label for="rut">
+
+                                    RUT
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    id="rut"
+                                    name="rut"
+                                    type="text"
+                                    maxlength="10"
+                                    autocomplete="off"
+                                    placeholder="12345678-5"
+                                    required
+                                />
+
+                                <small>
+                                    Sin puntos y con dígito verificador.
+                                </small>
+
+                            </div>
+
+
+                            <!-- NOMBRES -->
+
+                            <div class="field">
+
+                                <label for="nombres">
+
+                                    Nombres
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    id="nombres"
+                                    name="nombres"
+                                    type="text"
+                                    maxlength="100"
+                                    autocomplete="given-name"
+                                    placeholder="Ej. Juan Carlos"
+                                    required
+                                />
+
+                            </div>
+
+
+                            <!-- APELLIDO PATERNO -->
+
+                            <div class="field">
+
+                                <label for="apellido-p">
+
+                                    Apellido paterno
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    id="apellido-p"
+                                    name="apellido_paterno"
+                                    type="text"
+                                    maxlength="50"
+                                    autocomplete="family-name"
+                                    placeholder="Ej. González"
+                                    required
+                                />
+
+                            </div>
+
+
+                            <!-- APELLIDO MATERNO -->
+
+                            <div class="field">
+
+                                <label for="apellido-m">
+                                    Apellido materno
+                                </label>
+
+                                <input
+                                    id="apellido-m"
+                                    name="apellido_materno"
+                                    type="text"
+                                    maxlength="50"
+                                    placeholder="Ej. Pérez"
+                                />
+
+                                <small>Campo opcional.</small>
+
+                            </div>
+
+
+                            <!-- FECHA DE NACIMIENTO -->
+
+                            <div class="field">
+
+                                <label for="nacimiento">
+
+                                    Fecha de nacimiento
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    id="nacimiento"
+                                    name="fecha_nacimiento"
+                                    type="date"
+                                    required
+                                />
+
+                            </div>
+
+
+                            <!-- GÉNERO -->
+
+                            <div class="field">
+
+                                <label for="genero">
+                                    Género
+                                </label>
+
+                                <input
+                                    id="genero"
+                                    name="genero"
+                                    type="text"
+                                    maxlength="30"
+                                    placeholder="Indicar género"
+                                />
+
+                                <small>Campo opcional.</small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ==================================
+                         INFORMACIÓN DE CONTACTO
+                    =================================== -->
+
+                    <section class="surface-panel form-card">
+
+                        <div class="form-section-heading">
+
+                            <span class="form-section-icon">
+
+                                <svg
+                                    aria-hidden="true"
+                                    class="icon"
+                                    fill="none"
+                                    height="20"
+                                    width="20"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+
+                                    <rect
+                                        x="3"
+                                        y="5"
+                                        width="18"
+                                        height="14"
+                                        rx="2"
+                                    />
+
+                                    <path d="m3 7 9 6 9-6"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <h2>Información de contacto</h2>
+
+                                <p>
+                                    Datos de comunicación con el estudiante.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid cols-2">
+
+
+                            <!-- CORREO INSTITUCIONAL -->
+
+                            <div class="field">
+
+                                <label for="correo">
+
+                                    Correo institucional
+
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <input
+                                    id="correo"
+                                    name="correo_institucional"
+                                    type="email"
+                                    maxlength="254"
+                                    autocomplete="email"
+                                    placeholder="estudiante@academia.cl"
+                                    required
+                                />
+
+                            </div>
+
+
+                            <!-- TELÉFONO -->
+
+                            <div class="field">
+
+                                <label for="telefono">
+                                    Teléfono
+                                </label>
+
+                                <input
+                                    id="telefono"
+                                    name="telefono"
+                                    type="tel"
+                                    maxlength="20"
+                                    autocomplete="tel"
+                                    placeholder="+56 9 1234 5678"
+                                />
+
+                                <small>Campo opcional.</small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ==================================
+                         ESTADO DEL ESTUDIANTE
+                    =================================== -->
+
+                    <section class="surface-panel form-card">
+
+                        <div class="form-section-heading">
+
+                            <span class="form-section-icon">
+
+                                <svg
+                                    aria-hidden="true"
+                                    class="icon"
+                                    fill="none"
+                                    height="20"
+                                    width="20"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+
+                                    <circle cx="12" cy="12" r="9"/>
+
+                                    <path d="m8 12 3 3 5-6"/>
+
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <h2>Estado del estudiante</h2>
+
+                                <p>
+                                    Situación inicial del registro.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid cols-2">
+
+                            <div class="field">
+
+                                <label for="estado">
+                                    Estado inicial
+                                </label>
+
+                                <select
+                                    id="estado"
+                                    name="estado"
+                                    disabled
+                                >
+
+                                    <option value="true" selected>
+                                        Activo
+                                    </option>
+
+                                    <option value="false">
+                                        Inactivo
+                                    </option>
+
+                                </select>
+
+                                <small>
+                                    Todo estudiante nuevo se registra
+                                    inicialmente como activo.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ==================================
+                         INFORMACIÓN COMPLEMENTARIA
+                    =================================== -->
+
+                    <div class="tip-bar">
+
+                        <svg
+                            aria-hidden="true"
+                            class="icon"
+                            fill="none"
+                            height="20"
+                            width="20"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            viewBox="0 0 24 24"
+                        >
+
+                            <circle cx="12" cy="12" r="10"/>
+
+                            <path d="M12 16v-4m0-4h.01"/>
+
+                        </svg>
+
+                        <p>
+
+                            La asignación de una malla curricular
+                            y la creación de una cuenta de usuario
+                            se realizan posteriormente desde sus
+                            respectivos módulos.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- ==================================
+                         BOTONES DEL FORMULARIO
+                    =================================== -->
+
+                    <div class="form-actions">
+
+                        <a
+                            class="btn btn-outline"
+                            href="/index.html"
+                        >
+                            Cancelar
+                        </a>
+
+                        <button
+                            class="btn btn-outline"
+                            type="reset"
+                        >
+                            Limpiar formulario
+                        </button>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <path d="M12 5v14M5 12h14"/>
+
+                            </svg>
+
+                            Guardar estudiante
+
+                        </button>
+
+                    </div>
+
+                    <p class="form-disclaimer">
+
+                        El backend valida los datos antes de
+                        registrar al estudiante en PostgreSQL.
+
+                    </p>
+
+                </form>
+
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer">
+
+                    <span>
+                        Gestión de estudiantes · AcademIA
+                    </span>
+
+                    <span>
+                        Backend C++ y PostgreSQL local
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT DEL MÓDULO
+    =========================================== -->
+
+    <script
+        type="module"
+        src="/js/estudiantes.js"
+    ></script>
+
+</body>
+
+</html>

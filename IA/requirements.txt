@@ -1,0 +1,18 @@
+# Dependencias del servicio de IA predictiva de AcademIA (Python 3.11).
+#
+# IMPORTANTE: scikit-learn debe ser exactamente 1.9.1. El servicio
+# verifica al iniciar que coincida con la version usada para entrenar
+# el modelo (IA/modelos/metadata.json) y no arranca si es distinta.
+#
+# Instalacion (desde la raiz del proyecto, en PowerShell):
+#   py -3.11 -m venv IA\venv_local
+#   IA\venv_local\Scripts\python.exe -m pip install -r IA\requirements.txt
+
+scikit-learn==1.9.1
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+joblib==1.6.0
+fastapi==0.168.1
+pydantic==2.14.4
+uvicorn[standard]==0.58.0

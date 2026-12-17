@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Evaluaciones</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">A</div>
+
+                <div>
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </div>
+            </div>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+                    <strong>PostgreSQL</strong>
+                    <small>Verificando conexión...</small>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="session-pill">
+                    <span id="usuario-sesion"></span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <div class="user-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main
+                class="main-content"
+                id="contenido"
+                data-permiso="evaluaciones:ver"
+                data-rol="Personal"
+            >
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <h1>Evaluaciones académicas</h1>
+
+                        <p>
+                            Administra las evaluaciones y sus
+                            ponderaciones dentro de cada curso.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <div class="tip-bar">
+
+                    Selecciona un curso académico para consultar
+                    y gestionar sus evaluaciones.
+
+                </div>
+
+
+                <!-- MENSAJES -->
+
+                <div
+                    id="eva-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+
+                <!-- SELECCIÓN DEL CURSO -->
+
+                <section
+                    id="eva-panel-curso"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Seleccionar curso académico</h2>
+
+                    <p>
+                        Selecciona el curso cuyas evaluaciones
+                        deseas administrar.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="eva-filtro-periodo">
+                                Período académico
+                            </label>
+
+                            <select id="eva-filtro-periodo">
+
+                                <option value="">
+                                    Todos los períodos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-filtro-estado">
+                                Estado del curso
+                            </label>
+
+                            <select id="eva-filtro-estado">
+
+                                <option value="">
+                                    Todos los estados
+                                </option>
+
+                                <option value="Activo">
+                                    Activo
+                                </option>
+
+                                <option value="Cerrado">
+                                    Cerrado
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-curso">
+                                Curso académico *
+                            </label>
+
+                            <select id="eva-curso">
+
+                                <option value="">
+                                    Seleccionar curso
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-docente">
+                                Docente responsable
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-docente"
+                                placeholder="Obtenido del curso"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-periodo">
+                                Período seleccionado
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-periodo"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-estado-curso">
+                                Estado del curso
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-estado-curso"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="eva-limpiar-curso"
+                            class="btn btn-outline"
+                        >
+                            Limpiar selección
+                        </button>
+
+                        <button
+                            type="button"
+                            id="eva-actualizar"
+                            class="btn btn-outline"
+                        >
+                            Actualizar información
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RESUMEN DE PONDERACIONES -->
+
+                <section
+                    id="eva-panel-resumen"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Resumen de evaluaciones</h2>
+
+                    <p>
+                        Distribución de las ponderaciones
+                        del curso seleccionado.
+                    </p>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="eva-total">
+                                Evaluaciones registradas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-total"
+                                value="0"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-ponderacion-total">
+                                Ponderación acumulada
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-ponderacion-total"
+                                value="0 %"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-ponderacion-disponible">
+                                Ponderación disponible
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-ponderacion-disponible"
+                                value="—"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-distribucion">
+                                Estado de la distribución
+                            </label>
+
+                            <input
+                                type="text"
+                                id="eva-distribucion"
+                                value="Sin curso seleccionado"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="eva-barra-ponderacion">
+                            Progreso de ponderaciones
+                        </label>
+
+                        <progress
+                            id="eva-barra-ponderacion"
+                            value="0"
+                            max="100"
+                            style="width: 100%; height: 24px;"
+                        >
+                            0 %
+                        </progress>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LISTADO DE EVALUACIONES -->
+
+                <section
+                    id="eva-panel-lista"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Evaluaciones registradas</h2>
+
+                    <p>
+                        Consulta las evaluaciones asociadas
+                        al curso seleccionado.
+                    </p>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label for="eva-filtro">
+                                Buscar evaluación
+                            </label>
+
+                            <input
+                                type="search"
+                                id="eva-filtro"
+                                placeholder="ID, nombre o tipo"
+                                maxlength="150"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="eva-filtro-tipo">
+                                Tipo de evaluación
+                            </label>
+
+                            <select
+                                id="eva-filtro-tipo"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Todos los tipos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="eva-limpiar-filtros"
+                            class="btn btn-outline"
+                            disabled
+                        >
+                            Limpiar filtros
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="eva-resultados"
+                        aria-live="polite"
+                    >
+                        Selecciona un curso académico.
+                    </p>
+
+
+                    <div class="table-scroll">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Evaluación</th>
+                                    <th>Tipo</th>
+                                    <th>Fecha de inicio</th>
+                                    <th>Fecha de término</th>
+                                    <th>Ponderación</th>
+                                    <th>Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="eva-lista">
+
+                                <tr>
+
+                                    <td colspan="7">
+                                        No hay un curso seleccionado.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- REGISTRO Y MODIFICACIÓN -->
+
+                <section
+                    id="eva-panel-editor"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2 id="eva-titulo">
+                        Registrar evaluación
+                    </h2>
+
+                    <p id="eva-descripcion">
+                        Selecciona un curso activo para
+                        habilitar el formulario.
+                    </p>
+
+
+                    <form
+                        id="eva-form"
+                        method="post"
+                    >
+
+                        <div class="form-grid">
+
+                            <div class="field">
+
+                                <label for="eva-id">
+                                    Identificador de evaluación
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="eva-id"
+                                    placeholder="Generado automáticamente"
+                                    readonly
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="eva-nombre">
+                                    Nombre de la evaluación *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="eva-nombre"
+                                    maxlength="150"
+                                    placeholder="Ejemplo: Evaluación 1"
+                                    required
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="eva-tipo">
+                                    Tipo de evaluación *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="eva-tipo"
+                                    list="eva-tipos-sugeridos"
+                                    maxlength="50"
+                                    placeholder="Seleccionar o ingresar tipo"
+                                    required
+                                    disabled
+                                >
+
+                                <datalist id="eva-tipos-sugeridos">
+
+                                    <option value="Prueba"></option>
+
+                                    <option value="Control"></option>
+
+                                    <option value="Trabajo"></option>
+
+                                    <option value="Proyecto"></option>
+
+                                    <option value="Laboratorio"></option>
+
+                                    <option value="Examen"></option>
+
+                                    <option value="Presentación"></option>
+
+                                </datalist>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="eva-ponderacion">
+                                    Ponderación (%) *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="eva-ponderacion"
+                                    min="0"
+                                    max="100"
+                                    step="0.01"
+                                    placeholder="Ejemplo: 30"
+                                    required
+                                    disabled
+                                >
+
+                                <small id="eva-ayuda-ponderacion">
+                                    La ponderación acumulada no
+                                    puede superar el 100 %.
+                                </small>
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="eva-fecha-inicio">
+                                    Fecha de inicio *
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="eva-fecha-inicio"
+                                    required
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <div class="field">
+
+                                <label for="eva-fecha-fin">
+                                    Fecha de término *
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="eva-fecha-fin"
+                                    required
+                                    disabled
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <p>
+
+                            Las evaluaciones de cursos cerrados
+                            no pueden modificarse ni eliminarse.
+
+                        </p>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                id="eva-nuevo"
+                                class="btn btn-outline"
+                                disabled
+                            >
+                                Nueva evaluación
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="eva-guardar"
+                                class="btn btn-primary"
+                                disabled
+                            >
+                                Registrar evaluación
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- INFORMACIÓN ACADÉMICA -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Información académica</h2>
+
+                    <p>
+                        Cada evaluación pertenece a un único
+                        curso académico.
+                    </p>
+
+                    <p>
+                        La fecha de inicio de una evaluación
+                        no puede ser anterior al inicio del
+                        período académico.
+                    </p>
+
+                    <p>
+                        La fecha de término debe ser igual
+                        o posterior a la fecha de inicio.
+                    </p>
+
+                    <p>
+                        La suma de las ponderaciones de las
+                        evaluaciones no puede superar el 100 %.
+                    </p>
+
+                    <p>
+                        Para cerrar un curso, las ponderaciones
+                        deben sumar exactamente el 100 %,
+                        además de cumplir las demás condiciones
+                        académicas.
+                    </p>
+
+                    <p>
+                        Las evaluaciones con calificaciones
+                        asociadas no pueden eliminarse.
+                    </p>
+
+                    <p>
+                        Las fechas y ponderaciones serán
+                        utilizadas posteriormente por el
+                        módulo de inteligencia artificial
+                        predictiva.
+                    </p>
+
+                </section>
+
+
+                <!-- MÓDULOS RELACIONADOS -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Módulos relacionados</h2>
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/pages/cursos.html"
+                            class="btn btn-outline"
+                        >
+                            Cursos académicos
+                        </a>
+
+                        <a
+                            href="/pages/inscripciones.html"
+                            class="btn btn-outline"
+                        >
+                            Inscripciones
+                        </a>
+
+                        <a
+                            href="/pages/calificaciones.html"
+                            class="btn btn-outline"
+                        >
+                            Calificaciones
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script
+        type="module"
+        src="/js/evaluaciones.js"
+    ></script>
+
+</body>
+
+</html>

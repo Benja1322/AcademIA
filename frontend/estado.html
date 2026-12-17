@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Gestión del estado institucional de estudiantes de AcademIA."
+    >
+
+    <title>Activar / desactivar estudiantes | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==========================================
+         MENÚ LATERAL
+    =========================================== -->
+
+    <aside class="sidebar" aria-label="Menú lateral">
+
+        <a
+            class="brand"
+            href="/index.html"
+            aria-label="Ir al inicio de AcademIA"
+        >
+
+            <span class="brand-icon">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="25"
+                    width="25"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+
+                    <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+
+                    <path d="M22 10v7"></path>
+
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>AcademIA</strong>
+
+                <small>Gestión institucional</small>
+
+            </span>
+
+        </a>
+
+
+        <!-- Menú generado según los permisos. -->
+
+        <div id="sidebar"></div>
+
+
+        <div class="sidebar-footer">
+
+            <div class="environment-note">
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="18"
+                    width="18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+
+                </svg>
+
+                <div>
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Consultando conexión</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                Integración local
+                <br>
+                C++ + PostgreSQL
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+    =========================================== -->
+
+    <div class="content-shell">
+
+
+        <!-- ======================================
+             BARRA SUPERIOR
+        ======================================= -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <svg
+                    aria-hidden="true"
+                    class="icon"
+                    fill="none"
+                    height="14"
+                    width="14"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                >
+
+                    <path d="m9 18 6-6-6-6"></path>
+
+                </svg>
+
+                <span>Estudiantes</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill"
+                >
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar"
+                    aria-label="Usuario autenticado"
+                >
+                    --
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             CONTENIDO PRINCIPAL
+        ======================================= -->
+
+        <main
+            class="main-content"
+            id="contenido"
+            data-permiso="estudiantes:editar"
+            data-rol="Personal"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN DE ESTADOS
+                    </p>
+
+                    <h1>
+                        Activar / desactivar estudiantes
+                    </h1>
+
+                    <p class="page-lead">
+
+                        Gestiona el estado institucional
+                        de los estudiantes y registra
+                        los motivos de cada modificación.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 INFORMACIÓN GENERAL
+            =================================== -->
+
+            <div class="tip-bar">
+
+                Los cambios de estado se almacenan
+                en PostgreSQL junto con el motivo,
+                la fecha y el usuario responsable.
+
+            </div>
+
+
+            <!-- ==================================
+                 BÚSQUEDA DEL ESTUDIANTE
+            =================================== -->
+
+            <section class="surface-panel search-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Localizar estudiante</h2>
+
+                    <p>
+
+                        Ingresa el RUT del estudiante
+                        cuyo estado deseas consultar
+                        o modificar.
+
+                    </p>
+
+                </div>
+
+                <form
+                    id="form-buscar-estado"
+                    aria-label="Buscar estudiante para cambiar estado"
+                    method="get"
+                >
+
+                    <div class="lookup-group">
+
+                        <div class="field">
+
+                            <label for="estado-rut">
+                                RUT del estudiante
+                            </label>
+
+                            <input
+                                id="estado-rut"
+                                name="rut"
+                                type="text"
+                                maxlength="10"
+                                placeholder="Ej. 44444444-4"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <circle cx="11" cy="11" r="8"></circle>
+
+                                <path d="m21 21-4.3-4.3"></path>
+
+                            </svg>
+
+                            Cargar estudiante
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 INFORMACIÓN DEL ESTUDIANTE
+            =================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Estudiante seleccionado</h2>
+
+                    <p>
+
+                        Información recuperada
+                        desde la base de datos.
+
+                    </p>
+
+                </div>
+
+                <div
+                    class="form-grid cols-2"
+                    aria-live="polite"
+                >
+
+                    <div class="field">
+
+                        <strong>Nombre completo</strong>
+
+                        <p id="estado-nombre">
+                            Sin consultar
+                        </p>
+
+                    </div>
+
+                    <div class="field">
+
+                        <strong>Estado actual</strong>
+
+                        <p>
+
+                            <span
+                                id="estado-actual"
+                                class="status-badge"
+                            >
+                                Sin consultar
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 CAMBIO DE ESTADO
+            =================================== -->
+
+            <section class="surface-panel form-card">
+
+                <div class="form-section-heading">
+
+                    <span class="form-section-icon">
+
+                        <svg
+                            aria-hidden="true"
+                            class="icon"
+                            fill="none"
+                            height="20"
+                            width="20"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            viewBox="0 0 24 24"
+                        >
+
+                            <path d="M4 7h16"></path>
+
+                            <path d="m16 3 4 4-4 4"></path>
+
+                            <path d="M20 17H4"></path>
+
+                            <path d="m8 13-4 4 4 4"></path>
+
+                        </svg>
+
+                    </span>
+
+                    <div>
+
+                        <h2>Registrar cambio de estado</h2>
+
+                        <p>
+
+                            Selecciona el nuevo estado
+                            e indica el motivo de la operación.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="inline-warning">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="18"
+                        width="18"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <circle cx="12" cy="12" r="10"></circle>
+
+                        <path d="M12 16v-4m0-4h.01"></path>
+
+                    </svg>
+
+                    La desactivación de un estudiante
+                    también inhabilita sus cuentas
+                    de usuario asociadas.
+
+                </div>
+
+
+                <form
+                    id="form-cambiar-estado"
+                    class="form-layout"
+                    aria-label="Formulario para cambiar estado del estudiante"
+                    method="post"
+                >
+
+                    <div class="form-grid cols-2">
+
+
+                        <!-- NUEVO ESTADO -->
+
+                        <div class="field">
+
+                            <label for="estado-nuevo">
+                                Nuevo estado
+                            </label>
+
+                            <select
+                                id="estado-nuevo"
+                                name="estado"
+                                required
+                            >
+
+                                <option value="">
+                                    Selecciona un estado
+                                </option>
+
+                                <option value="true">
+                                    Activo
+                                </option>
+
+                                <option value="false">
+                                    Inactivo
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- RESPONSABLE -->
+
+                        <div class="field">
+
+                            <label for="estado-responsable">
+                                Responsable del cambio
+                            </label>
+
+                            <input
+                                id="estado-responsable"
+                                type="text"
+                                value="Usuario autenticado"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- MOTIVO -->
+
+                        <div class="field span-2">
+
+                            <label for="estado-motivo">
+                                Motivo del cambio
+                            </label>
+
+                            <textarea
+                                id="estado-motivo"
+                                name="motivo"
+                                maxlength="500"
+                                rows="4"
+                                placeholder="Indica el motivo de la activación o desactivación."
+                                required
+                            ></textarea>
+
+                            <small>
+                                Máximo 500 caracteres.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+
+                    <div class="form-actions within-card">
+
+                        <a
+                            class="btn btn-outline"
+                            href="/buscar.html"
+                        >
+                            Volver a búsqueda
+                        </a>
+
+                        <button
+                            class="btn btn-primary"
+                            type="submit"
+                        >
+
+                            <svg
+                                aria-hidden="true"
+                                class="icon"
+                                fill="none"
+                                height="18"
+                                width="18"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="1.8"
+                                viewBox="0 0 24 24"
+                            >
+
+                                <path d="m20 6-11 11-5-5"></path>
+
+                            </svg>
+
+                            Confirmar cambio de estado
+
+                        </button>
+
+                    </div>
+
+                    <p class="form-disclaimer">
+
+                        El backend identifica automáticamente
+                        al usuario responsable mediante
+                        la sesión autenticada.
+
+                        La reactivación del estudiante
+                        no reactiva automáticamente
+                        sus cuentas de usuario.
+
+                    </p>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================
+                 ACCESO AL HISTORIAL
+            =================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Historial de cambios de estado</h2>
+
+                    <p>
+
+                        Consulta las activaciones
+                        y desactivaciones anteriores,
+                        sus motivos, fechas y responsables.
+
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/historial.html"
+                        data-permiso="estudiantes:ver"
+                    >
+                        Consultar historial de estados
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 PIE DE PÁGINA
+            =================================== -->
+
+            <footer class="page-footer">
+
+                <span>
+                    Gestión de estudiantes · AcademIA
+                </span>
+
+                <span>
+                    Backend C++ y PostgreSQL local
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     MÓDULO JAVASCRIPT
+=========================================== -->
+
+<script
+    type="module"
+    src="/js/estudiantes.js"
+></script>
+
+</body>
+
+</html>

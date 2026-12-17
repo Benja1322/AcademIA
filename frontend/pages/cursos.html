@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Gestión de cursos académicos de AcademIA."
+    >
+
+    <title>Gestión de cursos | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==================================================
+         MENÚ LATERAL
+    =================================================== -->
+
+    <aside class="sidebar" aria-label="Menú lateral">
+
+        <a
+            class="brand"
+            href="/index.html"
+            aria-label="Ir al inicio de AcademIA"
+        >
+
+            <span class="brand-icon">
+
+                <svg
+                    class="icon"
+                    width="25"
+                    height="25"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="m2 10 10-6 10 6-10 6-10-6Z"></path>
+                    <path d="M6 12v6c4 3 8 3 12 0v-6"></path>
+                    <path d="M22 10v7"></path>
+                </svg>
+
+            </span>
+
+            <span class="brand-copy">
+
+                <strong>AcademIA</strong>
+
+                <small>Gestión institucional</small>
+
+            </span>
+
+        </a>
+
+        <div id="sidebar"></div>
+
+        <div class="sidebar-footer">
+
+            <div class="environment-note">
+
+                <svg
+                    class="icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                    <path d="M3 12a9 3 0 0 0 18 0"></path>
+                </svg>
+
+                <div>
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Consultando conexión</small>
+
+                </div>
+
+            </div>
+
+            <p>
+                AcademIA<br>
+                C++ y PostgreSQL
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================================
+         CONTENEDOR PRINCIPAL
+    =================================================== -->
+
+    <div class="content-shell">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <svg
+                    class="icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                >
+                    <path d="m9 18 6-6-6-6"></path>
+                </svg>
+
+                <span>Gestión de cursos</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    class="prototype-pill"
+                    id="sesion-pill"
+                >
+                    Verificando sesión
+                </span>
+
+                <button
+                    class="btn btn-outline btn-sm"
+                    id="btn-cerrar-sesion"
+                    type="button"
+                >
+                    Cerrar sesión
+                </button>
+
+                <span
+                    class="user-avatar"
+                    id="user-avatar"
+                    aria-label="Usuario autenticado"
+                >
+                    AC
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             CONTENIDO PROTEGIDO
+        =================================================== -->
+
+        <main
+            class="main-content"
+            id="contenido"
+            data-permiso="cursos:ver"
+            data-rol="Personal"
+        >
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN DE CURSOS
+                    </p>
+
+                    <h1>
+                        Gestión de cursos académicos
+                    </h1>
+
+                    <p class="page-lead">
+                        Registra, consulta, modifica y cierra
+                        los cursos impartidos durante los
+                        períodos académicos de la institución.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="tip-bar">
+
+                Cada curso corresponde a una asignatura,
+                un período académico, un paralelo
+                y un docente responsable.
+
+            </div>
+
+
+            <!-- MENSAJES -->
+
+            <div
+                id="cur-mensaje"
+                class="mensaje-api"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+
+            <!-- ==================================================
+                 LISTADO DE CURSOS
+            =================================================== -->
+
+            <section
+                class="surface-panel academic-panel"
+                id="cur-panel-lista"
+            >
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Cursos registrados
+                    </h2>
+
+                    <p>
+                        Consulta los cursos académicos
+                        mediante los filtros disponibles.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTROS -->
+
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="cur-filtro">
+                            Buscar curso
+                        </label>
+
+                        <input
+                            type="search"
+                            id="cur-filtro"
+                            placeholder="ID, asignatura o docente"
+                            maxlength="150"
+                            autocomplete="off"
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="cur-filtro-periodo">
+                            Período académico
+                        </label>
+
+                        <select
+                            id="cur-filtro-periodo"
+                            disabled
+                        >
+
+                            <option value="">
+                                Todos los períodos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="cur-filtro-asignatura">
+                            Asignatura
+                        </label>
+
+                        <select
+                            id="cur-filtro-asignatura"
+                            disabled
+                        >
+
+                            <option value="">
+                                Todas las asignaturas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="cur-filtro-docente">
+                            Docente
+                        </label>
+
+                        <select
+                            id="cur-filtro-docente"
+                            disabled
+                        >
+
+                            <option value="">
+                                Todos los docentes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label for="cur-filtro-estado">
+                            Estado del curso
+                        </label>
+
+                        <select
+                            id="cur-filtro-estado"
+                            disabled
+                        >
+
+                            <option value="">
+                                Todos los estados
+                            </option>
+
+                            <option value="true">
+                                Activo
+                            </option>
+
+                            <option value="false">
+                                Cerrado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCIONES DEL LISTADO -->
+
+                <div class="form-actions within-card">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="cur-limpiar"
+                        disabled
+                    >
+                        Limpiar filtros
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="cur-actualizar"
+                        disabled
+                    >
+                        Actualizar listado
+                    </button>
+
+                </div>
+
+
+                <p
+                    id="cur-resultados"
+                    class="academic-help"
+                    aria-live="polite"
+                >
+                    Consultando cursos académicos...
+                </p>
+
+
+                <!-- TABLA DE CURSOS -->
+
+                <div class="table-scroll">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    ID
+                                </th>
+
+                                <th scope="col">
+                                    Asignatura
+                                </th>
+
+                                <th scope="col">
+                                    Período
+                                </th>
+
+                                <th scope="col">
+                                    Paralelo
+                                </th>
+
+                                <th scope="col">
+                                    Docente
+                                </th>
+
+                                <th scope="col">
+                                    Estado
+                                </th>
+
+                                <th scope="col">
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="cur-lista">
+
+                            <tr>
+
+                                <td colspan="7">
+                                    Cargando cursos académicos...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================================
+                 REGISTRO Y MODIFICACIÓN
+            =================================================== -->
+
+            <section
+                class="surface-panel academic-panel"
+                id="cur-panel-editor"
+                data-rol="Personal"
+                hidden
+            >
+
+                <div class="panel-title-block">
+
+                    <h2 id="cur-titulo">
+                        Registrar curso académico
+                    </h2>
+
+                    <p id="cur-descripcion">
+                        Completa los datos para registrar
+                        un nuevo curso académico.
+                    </p>
+
+                </div>
+
+
+                <form
+                    id="cur-form"
+                    method="post"
+                    autocomplete="off"
+                    aria-label="Formulario de cursos académicos"
+                >
+
+                    <div class="form-grid cols-2">
+
+
+                        <!-- IDENTIFICADOR -->
+
+                        <div class="field">
+
+                            <label for="cur-id">
+                                Identificador del curso
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cur-id"
+                                name="id_curso"
+                                placeholder="Generado automáticamente"
+                                readonly
+                            >
+
+                            <small class="academic-help">
+                                Identificador asignado
+                                automáticamente por PostgreSQL.
+                            </small>
+
+                        </div>
+
+
+                        <!-- ASIGNATURA -->
+
+                        <div class="field">
+
+                            <label for="cur-asignatura">
+
+                                Asignatura
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select
+                                id="cur-asignatura"
+                                name="id_asignatura"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar asignatura
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PERÍODO ACADÉMICO -->
+
+                        <div class="field">
+
+                            <label for="cur-periodo">
+
+                                Período académico
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select
+                                id="cur-periodo"
+                                name="id_periodo"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar período académico
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PARALELO -->
+
+                        <div class="field">
+
+                            <label for="cur-paralelo">
+
+                                Paralelo
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="cur-paralelo"
+                                name="paralelo"
+                                min="1"
+                                max="32767"
+                                step="1"
+                                value="1"
+                                required
+                                disabled
+                            >
+
+                            <small class="academic-help">
+                                Número que identifica el paralelo
+                                de la asignatura.
+                            </small>
+
+                        </div>
+
+
+                        <!-- DOCENTE -->
+
+                        <div class="field">
+
+                            <label for="cur-docente">
+
+                                Docente responsable
+
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select
+                                id="cur-docente"
+                                name="rut_funcionario"
+                                required
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar docente
+                                </option>
+
+                            </select>
+
+                            <small class="academic-help">
+                                Solo se muestran docentes
+                                disponibles para la asignación.
+                            </small>
+
+                        </div>
+
+
+                        <!-- ESTADO -->
+
+                        <div class="field">
+
+                            <label for="cur-estado">
+                                Estado del curso
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cur-estado"
+                                value="Activo"
+                                readonly
+                            >
+
+                            <small class="academic-help">
+                                Los cursos nuevos se registran
+                                con estado activo.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="academic-help">
+
+                        Los cursos activos pueden modificarse
+                        de acuerdo con las restricciones
+                        académicas establecidas por el sistema.
+
+                    </p>
+
+
+                    <!-- ACCIONES DEL FORMULARIO -->
+
+                    <div class="form-actions within-card">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline"
+                            id="cur-nuevo"
+                            disabled
+                        >
+                            Nuevo
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="cur-guardar"
+                            disabled
+                        >
+                            Registrar curso
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================================================
+                 INFORMACIÓN ACADÉMICA
+            =================================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Información académica
+                    </h2>
+
+                    <p>
+                        Consideraciones para la administración
+                        de cursos académicos.
+                    </p>
+
+                </div>
+
+                <p class="academic-help">
+
+                    Cada curso debe estar asociado a una
+                    asignatura y a un período académico existente.
+
+                </p>
+
+                <p class="academic-help">
+
+                    Una asignatura puede impartirse en diferentes
+                    paralelos durante un mismo período académico.
+
+                </p>
+
+                <p class="academic-help">
+
+                    Cada curso posee un único docente responsable.
+
+                </p>
+
+                <p class="academic-help">
+
+                    Los cursos con inscripciones o evaluaciones
+                    asociadas poseen restricciones de modificación.
+
+                </p>
+
+                <p class="academic-help">
+
+                    El cierre de un curso requiere cumplir
+                    las condiciones académicas establecidas
+                    por el backend y PostgreSQL.
+
+                </p>
+
+                <p class="academic-help">
+
+                    El cierre de un curso es irreversible
+                    y determina los resultados académicos
+                    de las inscripciones correspondientes.
+
+                </p>
+
+                <p class="academic-help">
+
+                    Los cursos no se eliminan físicamente
+                    desde este módulo, con el propósito
+                    de conservar el historial académico.
+
+                </p>
+
+            </section>
+
+
+            <!-- ==================================================
+                 OPERACIONES RELACIONADAS
+            =================================================== -->
+
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>
+                        Operaciones relacionadas
+                    </h2>
+
+                    <p>
+                        Accede a otras funcionalidades
+                        de la gestión académica.
+                    </p>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/index.html"
+                    >
+                        Panel principal
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/periodos.html"
+                        data-permiso="periodos:ver"
+                    >
+                        Períodos académicos
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/asignaturas.html"
+                        data-permiso="ramos:ver"
+                    >
+                        Gestionar asignaturas
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/inscripciones.html"
+                        data-permiso="inscripciones:ver"
+                    >
+                        Gestionar inscripciones
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/pages/calificaciones.html"
+                        data-permiso="calificaciones:ver"
+                    >
+                        Gestionar calificaciones
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <footer class="page-footer">
+
+                AcademIA · Gestión académica institucional
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT DEL MÓDULO -->
+
+<script
+    type="module"
+    src="/js/cursos.js"
+></script>
+
+</body>
+
+</html>

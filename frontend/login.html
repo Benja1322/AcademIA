@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Acceso a la plataforma de gestión académica AcademIA.">
+
+    <title>Iniciar sesión | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <div class="content-shell">
+
+        <!-- CABECERA -->
+
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+                <strong>AcademIA</strong>
+                <span> / Autenticación</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="prototype-pill">
+                    Acceso institucional
+                </span>
+            </div>
+
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="main-content" id="contenido">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">
+                        SEGURIDAD Y ACCESO
+                    </p>
+
+                    <h1>Bienvenido a AcademIA</h1>
+
+                    <p class="page-lead">
+                        Plataforma de seguimiento y gestión
+                        académica institucional.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PRESENTACIÓN -->
+
+            <section class="welcome-banner">
+
+                <div class="welcome-copy">
+
+                    <span class="banner-kicker">
+                        INTELIGENCIA ACADÉMICA
+                    </span>
+
+                    <h2>
+                        Tu información académica,<br>
+                        en un solo lugar.
+                    </h2>
+
+                    <p>
+                        Accede a las herramientas de gestión,
+                        seguimiento académico y análisis
+                        predictivo de AcademIA.
+                    </p>
+
+                </div>
+
+                <div class="welcome-graphic"
+                     aria-hidden="true">
+
+                    <div class="graphic-rim">
+
+                        <svg
+                            width="82"
+                            height="82"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <path d="m22 10-10 6L2 10l10-6 10 6Z">
+                            </path>
+
+                            <path d="M6 12v6c4 3 8 3 12 0v-6">
+                            </path>
+
+                            <path d="M22 10v7">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- AUTENTICACIÓN -->
+
+            <div class="auth-split">
+
+                <section class="surface-panel academic-panel">
+
+                    <div class="panel-title-block">
+
+                        <h2>Iniciar sesión</h2>
+
+                        <p>
+                            Ingresa tus credenciales
+                            para acceder al sistema.
+                        </p>
+
+                    </div>
+
+                    <form class="form-grid"
+                          id="form-login"
+                          method="post">
+
+                        <div class="field">
+
+                            <label for="login-id">
+                                Nombre de usuario
+                            </label>
+
+                            <input
+                                id="login-id"
+                                name="nombre_usuario"
+                                type="text"
+                                placeholder="nombre.apellido"
+                                autocomplete="username"
+                                maxlength="100"
+                                required>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="login-pass">
+                                Contraseña
+                            </label>
+
+                            <input
+                                id="login-pass"
+                                name="contrasena"
+                                type="password"
+                                placeholder="Ingresa tu contraseña"
+                                autocomplete="current-password"
+                                required>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                class="btn btn-primary"
+                                type="submit">
+
+                                Ingresar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- INFORMACIÓN DE ACCESO -->
+
+                <section class="surface-panel academic-panel">
+
+                    <div class="panel-title-block">
+
+                        <h2>Información de acceso</h2>
+
+                        <p>
+                            El sistema proporciona funcionalidades
+                            según el rol asignado a tu cuenta.
+                        </p>
+
+                    </div>
+
+                    <ol class="steps-list">
+
+                        <li>
+                            <span>01</span>
+                            <div>
+                                <strong>Estudiante</strong>
+                                <p>
+                                    Consulta de información
+                                    y seguimiento académico.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span>02</span>
+                            <div>
+                                <strong>Docente</strong>
+                                <p>
+                                    Gestión de cursos,
+                                    evaluaciones y calificaciones.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span>03</span>
+                            <div>
+                                <strong>Jefe de Carrera</strong>
+                                <p>
+                                    Supervisión y gestión
+                                    académica de la carrera.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span>04</span>
+                            <div>
+                                <strong>Administrador</strong>
+                                <p>
+                                    Administración institucional,
+                                    usuarios y seguridad.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ol>
+
+                    <div class="mini-note">
+                        Si olvidaste tu contraseña,
+                        contacta al administrador del sistema.
+                    </div>
+
+                </section>
+
+            </div>
+
+            <noscript>
+                <p class="mensaje-api mensaje-error">
+                    Debes habilitar JavaScript para utilizar AcademIA.
+                </p>
+            </noscript>
+
+            <!-- PIE DE PÁGINA -->
+
+            <footer class="page-footer">
+
+                <span>
+                    AcademIA · Gestión académica institucional
+                </span>
+
+                <span>
+                    C++ · PostgreSQL
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MÓDULO DE AUTENTICACIÓN -->
+
+    <script type="module" src="/js/login.js"></script>
+
+</body>
+</html>

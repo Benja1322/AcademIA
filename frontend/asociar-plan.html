@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Gestión de trayectoria académica de AcademIA.">
+
+    <title>Trayectoria académica | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Menú lateral dinámico -->
+        <aside
+            id="sidebar"
+            class="sidebar"
+            aria-label="Menú lateral">
+        </aside>
+
+        <div class="content-shell">
+
+            <!-- Barra superior -->
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span>›</span>
+                    <span>Gestión académica</span>
+                    <span>›</span>
+                    <span>Trayectoria académica</span>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span
+                        id="sesion-pill"
+                        class="prototype-pill">
+                        Verificando sesión
+                    </span>
+
+                    <button
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline btn-sm"
+                        type="button">
+                        Cerrar sesión
+                    </button>
+
+                    <span
+                        id="user-avatar"
+                        class="user-avatar"
+                        aria-label="Usuario autenticado">
+                        AC
+                    </span>
+
+                </div>
+
+            </header>
+
+            <!-- Contenido principal -->
+            <main
+                id="contenido"
+                class="main-content"
+                data-permiso="trayectoria:ver"
+                data-rol="Personal">
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            GESTIÓN ACADÉMICA
+                        </p>
+
+                        <h1>Trayectoria académica</h1>
+
+                        <p class="page-lead">
+                            Administra la vinculación de los estudiantes
+                            con sus carreras y mallas curriculares,
+                            conservando su historial académico.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="tip-bar">
+                    Las operaciones académicas requieren una sesión
+                    autenticada y los permisos correspondientes.
+                </div>
+
+                <!-- Mensajes del módulo -->
+                <div
+                    id="tra-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- ====================================== -->
+                <!-- 1. BÚSQUEDA DE ESTUDIANTES             -->
+                <!-- ====================================== -->
+
+                <section
+                    id="tra-panel-busqueda"
+                    class="surface-panel academic-panel">
+
+                    <div class="panel-title-block">
+
+                        <h2>Buscar estudiante</h2>
+
+                        <p>
+                            Identifica al estudiante cuya trayectoria
+                            académica deseas consultar o gestionar.
+                        </p>
+
+                    </div>
+
+                    <form
+                        id="tra-form-busqueda"
+                        class="form-grid cols-2"
+                        method="post">
+
+                        <div class="field">
+
+                            <label for="tra-buscar-rut">
+                                RUT
+                            </label>
+
+                            <input
+                                id="tra-buscar-rut"
+                                name="rut"
+                                type="text"
+                                maxlength="10"
+                                placeholder="22222222-2"
+                                autocomplete="off">
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-buscar-nombre">
+                                Nombre
+                            </label>
+
+                            <input
+                                id="tra-buscar-nombre"
+                                name="nombre"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Nombre del estudiante"
+                                autocomplete="off">
+
+                        </div>
+
+                        <div class="form-actions span-2">
+
+                            <button
+                                id="tra-buscar"
+                                class="btn btn-primary"
+                                type="submit"
+                                disabled>
+                                Buscar estudiante
+                            </button>
+
+                            <button
+                                id="tra-limpiar"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled>
+                                Limpiar búsqueda
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p
+                        id="tra-resultados"
+                        class="academic-help"
+                        aria-live="polite">
+                        Realiza una búsqueda para consultar estudiantes.
+                    </p>
+
+                    <div class="table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>RUT</th>
+                                    <th>Estudiante</th>
+                                    <th>Correo institucional</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tra-lista-estudiantes">
+
+                                <tr>
+                                    <td colspan="5">
+                                        Sin resultados de búsqueda.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- ====================================== -->
+                <!-- 2. INFORMACIÓN DEL ESTUDIANTE          -->
+                <!-- ====================================== -->
+
+                <section
+                    id="tra-panel-estudiante"
+                    class="surface-panel academic-panel"
+                    hidden>
+
+                    <div class="panel-title-block">
+
+                        <h2>Estudiante seleccionado</h2>
+
+                        <p>
+                            Información personal del estudiante.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="tra-rut">RUT</label>
+
+                            <input
+                                id="tra-rut"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-nombre">
+                                Nombre completo
+                            </label>
+
+                            <input
+                                id="tra-nombre"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-correo">
+                                Correo institucional
+                            </label>
+
+                            <input
+                                id="tra-correo"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-estado-estudiante">
+                                Estado del estudiante
+                            </label>
+
+                            <input
+                                id="tra-estado-estudiante"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="form-actions span-2">
+
+                            <button
+                                id="tra-actualizar"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled>
+                                Actualizar información
+                            </button>
+
+                            <a
+                                id="tra-enlace-ficha"
+                                class="btn btn-outline"
+                                href="/ficha.html"
+                                hidden>
+                                Ver ficha académica
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ====================================== -->
+                <!-- 3. TRAYECTORIA ACADÉMICA ACTUAL        -->
+                <!-- ====================================== -->
+
+                <section
+                    id="tra-panel-actual"
+                    class="surface-panel academic-panel"
+                    hidden>
+
+                    <div class="panel-title-block">
+
+                        <h2>Trayectoria académica actual</h2>
+
+                        <p id="tra-resumen-actual">
+                            Consulta la vinculación académica vigente
+                            del estudiante.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="tra-id">
+                                ID de trayectoria
+                            </label>
+
+                            <input
+                                id="tra-id"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-carrera-actual">
+                                Carrera
+                            </label>
+
+                            <input
+                                id="tra-carrera-actual"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-malla-actual">
+                                Malla curricular
+                            </label>
+
+                            <input
+                                id="tra-malla-actual"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-estado-actual">
+                                Estado de trayectoria
+                            </label>
+
+                            <input
+                                id="tra-estado-actual"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-ingreso-actual">
+                                Fecha de ingreso
+                            </label>
+
+                            <input
+                                id="tra-ingreso-actual"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-termino-actual">
+                                Fecha de término
+                            </label>
+
+                            <input
+                                id="tra-termino-actual"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ====================================== -->
+                <!-- 4. REGISTRO DE TRAYECTORIA             -->
+                <!-- ====================================== -->
+
+                <section
+                    id="tra-panel-registro"
+                    class="surface-panel academic-panel"
+                    data-permiso="trayectoria:gestionar"
+                    data-rol="Personal"
+                    hidden>
+
+                    <div class="panel-title-block">
+
+                        <h2>Registrar trayectoria académica</h2>
+
+                        <p id="tra-descripcion-registro">
+                            Selecciona una carrera y una malla
+                            curricular activa.
+                        </p>
+
+                    </div>
+
+                    <form
+                        id="tra-form-registro"
+                        class="form-grid cols-2"
+                        method="post">
+
+                        <div class="field">
+
+                            <label for="tra-carrera">
+                                Carrera
+                            </label>
+
+                            <select
+                                id="tra-carrera"
+                                name="id_carrera"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar carrera
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-malla">
+                                Malla curricular
+                            </label>
+
+                            <select
+                                id="tra-malla"
+                                name="id_malla"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar primero una carrera
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-fecha-ingreso">
+                                Fecha de ingreso
+                            </label>
+
+                            <input
+                                id="tra-fecha-ingreso"
+                                name="fecha_ingreso"
+                                type="date"
+                                required
+                                disabled>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-semestres">
+                                Duración de la malla (semestres)
+                            </label>
+
+                            <input
+                                id="tra-semestres"
+                                type="text"
+                                readonly>
+
+                        </div>
+
+                        <div class="form-actions span-2">
+
+                            <button
+                                id="tra-guardar"
+                                class="btn btn-primary"
+                                type="submit"
+                                disabled>
+                                Registrar trayectoria
+                            </button>
+
+                            <button
+                                id="tra-nuevo"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled>
+                                Limpiar formulario
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p class="academic-help">
+                        Un estudiante no puede mantener más de una
+                        trayectoria académica abierta simultáneamente.
+                    </p>
+
+                    <p class="academic-help">
+
+                        ¿No existe la malla curricular?
+
+                        <a
+                            class="table-link"
+                            href="/planes.html">
+                            Gestionar planes de estudio
+                        </a>
+
+                    </p>
+
+                </section>
+
+                <!-- ====================================== -->
+                <!-- 5. CAMBIO DE ESTADO                    -->
+                <!-- ====================================== -->
+
+                <section
+                    id="tra-panel-estado"
+                    class="surface-panel academic-panel"
+                    data-permiso="trayectoria:gestionar"
+                    data-rol="Personal"
+                    hidden>
+
+                    <div class="panel-title-block">
+
+                        <h2>Gestionar estado de trayectoria</h2>
+
+                        <p id="tra-descripcion-estado">
+                            Actualiza el estado de la trayectoria
+                            académica seleccionada.
+                        </p>
+
+                    </div>
+
+                    <form
+                        id="tra-form-estado"
+                        class="form-grid cols-2"
+                        method="post">
+
+                        <div class="field">
+
+                            <label for="tra-estado-nuevo">
+                                Nuevo estado
+                            </label>
+
+                            <select
+                                id="tra-estado-nuevo"
+                                name="estado"
+                                required
+                                disabled>
+
+                                <option value="">
+                                    Seleccionar estado
+                                </option>
+
+                                <option value="Activo">
+                                    Activo
+                                </option>
+
+                                <option value="Suspendido">
+                                    Suspendido
+                                </option>
+
+                                <option value="Retirado">
+                                    Retirado
+                                </option>
+
+                                <option value="Egresado">
+                                    Egresado
+                                </option>
+
+                                <option value="Transferido">
+                                    Transferido
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-fecha-termino">
+                                Fecha de término
+                            </label>
+
+                            <input
+                                id="tra-fecha-termino"
+                                name="fecha_termino"
+                                type="date"
+                                disabled>
+
+                        </div>
+
+                        <div class="form-actions span-2">
+
+                            <button
+                                id="tra-guardar-estado"
+                                class="btn btn-primary"
+                                type="submit"
+                                disabled>
+                                Actualizar estado
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p
+                        id="tra-ayuda-estado"
+                        class="academic-help">
+
+                        Los estados Retirado, Egresado y Transferido
+                        requieren una fecha de término.
+
+                    </p>
+
+                    <p class="academic-help">
+
+                        El cambio de estado no elimina el historial
+                        académico del estudiante.
+
+                    </p>
+
+                </section>
+
+                <!-- ====================================== -->
+                <!-- 6. HISTORIAL DE TRAYECTORIAS           -->
+                <!-- ====================================== -->
+
+                <section
+                    id="tra-panel-historial"
+                    class="surface-panel academic-panel"
+                    hidden>
+
+                    <div class="panel-title-block">
+
+                        <h2>Historial de trayectorias</h2>
+
+                        <p>
+                            Consulta las vinculaciones académicas
+                            actuales y anteriores del estudiante.
+                        </p>
+
+                    </div>
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="tra-filtro">
+                                Buscar en el historial
+                            </label>
+
+                            <input
+                                id="tra-filtro"
+                                type="search"
+                                placeholder="Carrera o malla curricular"
+                                autocomplete="off">
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="tra-filtro-estado">
+                                Estado
+                            </label>
+
+                            <select id="tra-filtro-estado">
+
+                                <option value="">
+                                    Todos los estados
+                                </option>
+
+                                <option value="Activo">
+                                    Activo
+                                </option>
+
+                                <option value="Suspendido">
+                                    Suspendido
+                                </option>
+
+                                <option value="Retirado">
+                                    Retirado
+                                </option>
+
+                                <option value="Egresado">
+                                    Egresado
+                                </option>
+
+                                <option value="Transferido">
+                                    Transferido
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p
+                        id="tra-total-historial"
+                        class="academic-help"
+                        aria-live="polite">
+                        Sin trayectorias registradas.
+                    </p>
+
+                    <div class="table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Carrera</th>
+                                    <th>Malla curricular</th>
+                                    <th>Fecha de ingreso</th>
+                                    <th>Fecha de término</th>
+                                    <th>Estado</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tra-lista-historial">
+
+                                <tr>
+
+                                    <td colspan="6">
+                                        Sin trayectorias registradas.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- Pie de página -->
+                <footer class="page-footer">
+
+                    <span>AcademIA · Gestión académica</span>
+
+                    <a href="/index.html">
+                        Volver al panel principal
+                    </a>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script
+        type="module"
+        src="/js/trayectorias.js">
+    </script>
+
+</body>
+
+</html>

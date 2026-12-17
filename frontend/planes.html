@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Gestión de mallas curriculares de AcademIA.">
+
+    <title>Gestión de mallas curriculares | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Menú lateral dinámico -->
+    <aside
+        id="sidebar"
+        class="sidebar"
+        aria-label="Menú lateral">
+    </aside>
+
+    <div class="content-shell">
+
+        <!-- Barra superior -->
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+                <a href="/index.html">AcademIA</a>
+                <span>›</span>
+                <span>Gestión académica</span>
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill">
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline btn-sm"
+                    type="button">
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar">
+                    AC
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Contenido principal -->
+        <main
+            id="contenido"
+            class="main-content"
+            data-permiso="mallas:ver"
+            data-rol="Personal">
+
+            <div class="page-heading">
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN ACADÉMICA
+                    </p>
+
+                    <h1>Gestión de mallas curriculares</h1>
+
+                    <p class="page-lead">
+                        Registra, consulta y modifica las mallas
+                        curriculares de las carreras institucionales.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="tip-bar">
+                Las mallas curriculares definen la estructura
+                académica de cada carrera y su año de vigencia.
+                Los cambios se almacenan en PostgreSQL.
+            </div>
+
+            <!-- Listado de mallas -->
+            <section
+                id="pla-panel-lista"
+                class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Mallas curriculares existentes</h2>
+
+                    <p>
+                        Consulta y filtra las mallas registradas
+                        en el sistema.
+                    </p>
+
+                </div>
+
+                <!-- Filtros -->
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="pla-filtro">
+                            Buscar malla curricular
+                        </label>
+
+                        <input
+                            id="pla-filtro"
+                            type="search"
+                            maxlength="150"
+                            placeholder="Código o nombre de la malla">
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="pla-filtro-carrera">
+                            Carrera
+                        </label>
+
+                        <select id="pla-filtro-carrera">
+
+                            <option value="">
+                                Todas las carreras
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="pla-filtro-anio">
+                            Año de vigencia
+                        </label>
+
+                        <select id="pla-filtro-anio">
+
+                            <option value="">
+                                Todos los años
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="pla-filtro-estado">
+                            Estado
+                        </label>
+
+                        <select id="pla-filtro-estado">
+
+                            <option value="">
+                                Todos los estados
+                            </option>
+
+                            <option value="true">
+                                Activa
+                            </option>
+
+                            <option value="false">
+                                Inactiva
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions within-card">
+
+                    <button
+                        id="pla-actualizar"
+                        class="btn btn-outline"
+                        type="button">
+                        Actualizar listado
+                    </button>
+
+                </div>
+
+                <p
+                    id="pla-resultados"
+                    class="academic-help"
+                    aria-live="polite">
+                    Cargando mallas curriculares...
+                </p>
+
+                <!-- Tabla de resultados -->
+                <div class="table-scroll">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Año de vigencia</th>
+                                <th>Semestres</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pla-lista">
+
+                            <tr>
+                                <td colspan="7">
+                                    Cargando registros...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Editor de mallas -->
+            <section
+                id="pla-panel-editor"
+                class="surface-panel academic-panel"
+                data-permiso="mallas:gestionar"
+                data-rol="Personal">
+
+                <div class="panel-title-block">
+
+                    <h2 id="pla-titulo">
+                        Registrar malla curricular
+                    </h2>
+
+                    <p id="pla-descripcion">
+                        Completa los datos para registrar
+                        una nueva malla curricular.
+                    </p>
+
+                </div>
+
+                <form
+                    id="pla-form"
+                    class="form-grid cols-2"
+                    method="post">
+
+                    <!-- Identificador -->
+                    <div class="field">
+
+                        <label for="pla-id">
+                            Identificador de la malla
+                        </label>
+
+                        <input
+                            id="pla-id"
+                            name="id_malla"
+                            type="text"
+                            placeholder="Generado automáticamente"
+                            readonly>
+
+                    </div>
+
+                    <!-- Carrera -->
+                    <div class="field">
+
+                        <label for="pla-carrera">
+                            Carrera *
+                        </label>
+
+                        <select
+                            id="pla-carrera"
+                            name="id_carrera"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Seleccionar carrera
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Nombre -->
+                    <div class="field">
+
+                        <label for="pla-nombre">
+                            Nombre de la malla *
+                        </label>
+
+                        <input
+                            id="pla-nombre"
+                            name="nombre"
+                            type="text"
+                            maxlength="150"
+                            placeholder="Ej. Malla ICCI 2026"
+                            required>
+
+                    </div>
+
+                    <!-- Año -->
+                    <div class="field">
+
+                        <label for="pla-anio">
+                            Año de vigencia *
+                        </label>
+
+                        <input
+                            id="pla-anio"
+                            name="anio_vigencia"
+                            type="number"
+                            min="1900"
+                            max="2200"
+                            step="1"
+                            value="2026"
+                            required>
+
+                    </div>
+
+                    <!-- Cantidad de semestres -->
+                    <div class="field">
+
+                        <label for="pla-semestres">
+                            Cantidad de semestres *
+                        </label>
+
+                        <input
+                            id="pla-semestres"
+                            name="cantidad_semestres"
+                            type="number"
+                            min="1"
+                            max="32767"
+                            step="1"
+                            value="10"
+                            required>
+
+                    </div>
+
+                    <!-- Estado -->
+                    <div class="field">
+
+                        <label for="pla-estado">
+                            Estado
+                        </label>
+
+                        <select
+                            id="pla-estado"
+                            name="estado"
+                            disabled>
+
+                            <option value="true">
+                                Activa
+                            </option>
+
+                            <option value="false">
+                                Inactiva
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="form-actions span-2">
+
+                        <button
+                            id="pla-guardar"
+                            class="btn btn-primary"
+                            type="submit"
+                            disabled>
+                            Registrar malla
+                        </button>
+
+                        <button
+                            id="pla-nuevo"
+                            class="btn btn-outline"
+                            type="button">
+                            Nueva malla
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p class="academic-help">
+                    El identificador se genera automáticamente.
+                    Una vez registrada la malla, su carrera
+                    no podrá modificarse desde este formulario.
+                </p>
+
+            </section>
+
+            <!-- Información complementaria -->
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Información complementaria</h2>
+
+                    <p>
+                        La gestión de mallas curriculares se
+                        complementa con la asociación de asignaturas,
+                        la definición de prerrequisitos y la
+                        trayectoria académica de los estudiantes.
+                    </p>
+
+                </div>
+
+                <div class="form-actions within-card">
+
+                    <a
+                        class="btn btn-outline"
+                        href="/malla.html">
+                        Visualizar malla curricular
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/asociar-asignaturas.html">
+                        Asociar asignaturas
+                    </a>
+
+                    <a
+                        class="btn btn-outline"
+                        href="/prerrequisitos.html">
+                        Gestionar prerrequisitos
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+
+                <span>
+                    AcademIA · Gestión académica institucional
+                </span>
+
+                <a href="/index.html">
+                    Volver al panel principal
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script type="module" src="/js/mallas.js"></script>
+
+</body>
+</html>

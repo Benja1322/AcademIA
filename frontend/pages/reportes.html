@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Reportes académicos</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style>
+
+        .rep-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .rep-toolbar .field {
+            min-width: 240px;
+        }
+
+        .rep-panel-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .rep-panel-head h2 {
+            margin: 0;
+        }
+
+        .rep-tabla {
+            margin-top: 16px;
+        }
+
+        .rep-tabla .data-table td,
+        .rep-tabla .data-table th {
+            padding: 13px 16px;
+        }
+
+        .rep-num {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .rep-estado {
+            display: inline-flex;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 750;
+            background: #f0f4f9;
+            color: #4f6380;
+            white-space: nowrap;
+        }
+
+        .rep-estado.aprobado {
+            background: #e7f8ef;
+            color: #127347;
+        }
+
+        .rep-estado.reprobado {
+            background: #fdeeee;
+            color: #b4232c;
+        }
+
+        .rep-estado.retirado {
+            background: #f3f3f3;
+            color: #6b6b6b;
+        }
+
+        .rep-estado.en-curso {
+            background: #eaf0ff;
+            color: #315ff1;
+        }
+
+        .rep-nota-baja {
+            color: #b4232c;
+            font-weight: 750;
+        }
+
+        .rep-vacio {
+            margin: 16px 0 0;
+            color: #8491a2;
+            font-size: 13px;
+        }
+
+        .rep-definiciones {
+            margin: 0;
+            padding-left: 18px;
+            color: #65778d;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-mark">A</div>
+
+                <div>
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </div>
+
+            </div>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <strong>PostgreSQL</strong>
+
+                    <small id="estado-bd-sidebar">Verificando conexión...</small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="session-pill">
+
+                    <span id="usuario-sesion"></span>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <div class="user-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main
+                class="main-content"
+                id="contenido"
+                data-permiso="reportes:ver"
+                hidden
+            >
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            SEGUIMIENTO ACADÉMICO
+                        </p>
+
+                        <h1>Reportes académicos</h1>
+
+                        <p class="page-lead" id="rep-descripcion">
+
+                            Indicadores y resultados del
+                            seguimiento académico por período,
+                            curso y estudiante.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MENSAJES -->
+
+                <div
+                    id="rep-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+
+                <!-- ================================== -->
+                <!-- VISTA DEL PERSONAL ACADÉMICO       -->
+                <!-- ================================== -->
+
+                <div id="rep-vista-personal" hidden>
+
+                    <div class="rep-toolbar">
+
+                        <div class="field">
+
+                            <label for="rep-periodo">
+                                Período académico
+                            </label>
+
+                            <select id="rep-periodo" disabled>
+                                <option value="">
+                                    Todos los períodos
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="rep-exportar-resumen"
+                            class="btn btn-outline"
+                            data-permiso="reportes:exportar"
+                            disabled
+                        >
+                            Exportar resumen (CSV)
+                        </button>
+
+                    </div>
+
+                    <div class="kpi-grid-4">
+
+                        <div class="kpi-card">
+                            <small>Cursos</small>
+                            <strong id="rep-t-cursos">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Inscripciones</small>
+                            <strong id="rep-t-inscritos">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Tasa de aprobación</small>
+                            <strong id="rep-t-tasa">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Promedio general</small>
+                            <strong id="rep-t-promedio">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>En curso</small>
+                            <strong id="rep-t-en-curso">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>En curso bajo 4,0</small>
+                            <strong id="rep-t-riesgo">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Aprobados / reprobados</small>
+                            <strong id="rep-t-resultados">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Retirados</small>
+                            <strong id="rep-t-retirados">—</strong>
+                        </div>
+
+                    </div>
+
+                    <section class="surface-panel academic-panel">
+
+                        <div class="rep-panel-head">
+                            <h2 id="rep-titulo-cursos">Indicadores por curso</h2>
+                        </div>
+
+                        <div class="table-scroll rep-tabla">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Asignatura</th>
+                                        <th>Período</th>
+                                        <th>Docente</th>
+                                        <th class="rep-num">Inscritos</th>
+                                        <th class="rep-num">Aprob.</th>
+                                        <th class="rep-num">Reprob.</th>
+                                        <th class="rep-num">Retir.</th>
+                                        <th class="rep-num">En curso</th>
+                                        <th class="rep-num">Tasa aprob.</th>
+                                        <th class="rep-num">Promedio</th>
+                                        <th class="rep-num">Bajo 4,0</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rep-cursos"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="rep-vacio" id="rep-cursos-vacio" hidden>
+                            No hay cursos para el período seleccionado.
+                        </p>
+
+                    </section>
+
+
+                    <!-- DETALLE DE UN CURSO -->
+
+                    <section
+                        id="rep-detalle"
+                        class="surface-panel academic-panel"
+                        hidden
+                    >
+
+                        <div class="rep-panel-head">
+
+                            <h2 id="rep-detalle-titulo">Detalle del curso</h2>
+
+                            <button
+                                type="button"
+                                id="rep-exportar-curso"
+                                class="btn btn-outline"
+                                data-permiso="reportes:exportar"
+                            >
+                                Exportar curso (CSV)
+                            </button>
+
+                        </div>
+
+                        <p class="academic-help" id="rep-detalle-info"></p>
+
+                        <h3>Evaluaciones</h3>
+
+                        <div class="table-scroll rep-tabla">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Evaluación</th>
+                                        <th>Tipo</th>
+                                        <th>Término</th>
+                                        <th class="rep-num">Ponderación</th>
+                                        <th class="rep-num">Calificadas</th>
+                                        <th class="rep-num">Promedio</th>
+                                        <th class="rep-num">Mín.</th>
+                                        <th class="rep-num">Máx.</th>
+                                        <th class="rep-num">Bajo 4,0</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rep-evaluaciones"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="rep-vacio" id="rep-evaluaciones-vacio" hidden>
+                            El curso no tiene evaluaciones registradas.
+                        </p>
+
+                        <h3>Estudiantes</h3>
+
+                        <div class="table-scroll rep-tabla">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>RUT</th>
+                                        <th>Estado</th>
+                                        <th class="rep-num">Promedio</th>
+                                        <th class="rep-num">Ponderación evaluada</th>
+                                        <th class="rep-num">Notas</th>
+                                        <th class="rep-num">Intentos previos</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rep-estudiantes"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="rep-vacio" id="rep-estudiantes-vacio" hidden>
+                            El curso no tiene estudiantes inscritos.
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ================================== -->
+                <!-- VISTA DEL ESTUDIANTE               -->
+                <!-- ================================== -->
+
+                <div id="rep-vista-estudiante" hidden>
+
+                    <div class="rep-toolbar">
+
+                        <span></span>
+
+                        <button
+                            type="button"
+                            id="rep-exportar-mio"
+                            class="btn btn-outline"
+                            data-permiso="reportes:exportar"
+                            disabled
+                        >
+                            Exportar mi reporte (CSV)
+                        </button>
+
+                    </div>
+
+                    <div class="kpi-grid-4">
+
+                        <div class="kpi-card">
+                            <small>Promedio general</small>
+                            <strong id="rep-e-promedio">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Asignaturas aprobadas</small>
+                            <strong id="rep-e-aprobadas">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>En curso</small>
+                            <strong id="rep-e-en-curso">—</strong>
+                        </div>
+
+                        <div class="kpi-card">
+                            <small>Créditos aprobados</small>
+                            <strong id="rep-e-creditos">—</strong>
+                        </div>
+
+                    </div>
+
+                    <section class="surface-panel academic-panel">
+
+                        <h2>Mis asignaturas</h2>
+
+                        <div class="table-scroll rep-tabla">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Asignatura</th>
+                                        <th>Período</th>
+                                        <th>Docente</th>
+                                        <th class="rep-num">Créditos</th>
+                                        <th>Estado</th>
+                                        <th class="rep-num">Promedio</th>
+                                        <th class="rep-num">Ponderación evaluada</th>
+                                        <th class="rep-num">Notas</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rep-mis-asignaturas"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="rep-vacio" id="rep-mis-vacio" hidden>
+                            Aún no tienes asignaturas inscritas.
+                        </p>
+
+                    </section>
+
+                </div>
+
+
+                <!-- DEFINICIONES -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Cómo se calculan los indicadores</h2>
+
+                    <ul class="rep-definiciones">
+                        <li><strong>Promedio:</strong> promedio ponderado de las evaluaciones que ya tienen nota (escala 1,0 a 7,0).</li>
+                        <li><strong>Ponderación evaluada:</strong> porcentaje de la nota final que corresponde a evaluaciones ya calificadas.</li>
+                        <li><strong>Tasa de aprobación:</strong> aprobados ÷ (aprobados + reprobados). No considera retirados ni inscripciones en curso.</li>
+                        <li><strong>Bajo 4,0:</strong> inscripciones en curso cuyo promedio actual es menor a la nota de aprobación.</li>
+                        <li><strong>Promedio general:</strong> promedio de los promedios de cada inscripción, sin contar retiros.</li>
+                    </ul>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/reportes.js"></script>
+
+</body>
+</html>

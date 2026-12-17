@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi perfil y roles | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar"
+               aria-label="Menú lateral">
+
+            <a class="brand" href="/index.html">
+
+                <span class="brand-icon">
+
+                    <svg width="25"
+                         height="25"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <strong>AcademIA</strong>
+
+                    <small>Gestión institucional</small>
+
+                </span>
+
+            </a>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <p>
+                    AcademIA<br>
+                    C++ y PostgreSQL
+                </p>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="content-shell">
+
+            <!-- CABECERA -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">AcademIA</a>
+
+                    <span> / Mi perfil</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="prototype-pill"
+                          id="sesion-pill">
+                    </span>
+
+                    <button class="btn btn-outline btn-sm"
+                            id="btn-cerrar-sesion"
+                            type="button">
+
+                        Cerrar sesión
+
+                    </button>
+
+                    <span class="user-avatar"
+                          id="user-avatar">
+
+                        AC
+
+                    </span>
+
+                </div>
+
+            </header>
+
+            <main class="main-content">
+
+                <!-- ENCABEZADO -->
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            PERFIL Y SEGURIDAD
+                        </p>
+
+                        <h1>Mi perfil</h1>
+
+                        <p class="page-lead">
+
+                            Consulta tu información personal,
+                            administra tu contraseña y revisa
+                            los permisos del sistema.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- INFORMACIÓN PERSONAL -->
+
+                <section class="surface-panel"
+                         data-permiso="perfil:ver">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                INFORMACIÓN PERSONAL
+                            </p>
+
+                            <h2>Datos de mi cuenta</h2>
+
+                            <p>
+
+                                Información asociada a la
+                                cuenta autenticada.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="mi-perfil-box">
+
+                        <p>Cargando perfil...</p>
+
+                    </div>
+
+                </section>
+
+                <!-- CAMBIO DE CONTRASEÑA -->
+
+                <section class="surface-panel"
+                         data-permiso="perfil:ver">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                SEGURIDAD
+                            </p>
+
+                            <h2>Cambiar contraseña</h2>
+
+                            <p>
+
+                                Actualiza la contraseña
+                                de tu cuenta de acceso.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="form-mi-contrasena"
+                          class="form-grid"
+                          method="post">
+
+                        <!-- CONTRASEÑA ACTUAL -->
+
+                        <div class="field">
+
+                            <label for="contrasena-actual">
+
+                                Contraseña actual
+
+                            </label>
+
+                            <input id="contrasena-actual"
+                                   name="contrasena_actual"
+                                   type="password"
+                                   autocomplete="current-password"
+                                   required>
+
+                        </div>
+
+                        <!-- CONTRASEÑA NUEVA -->
+
+                        <div class="field">
+
+                            <label for="contrasena-nueva">
+
+                                Nueva contraseña
+
+                            </label>
+
+                            <input id="contrasena-nueva"
+                                   name="contrasena_nueva"
+                                   type="password"
+                                   autocomplete="new-password"
+                                   minlength="12"
+                                   required>
+
+                            <small>
+
+                                Utiliza al menos 12 caracteres.
+
+                            </small>
+
+                        </div>
+
+                        <div class="mini-note">
+
+                            Después de actualizar tu contraseña,
+                            deberás iniciar sesión nuevamente.
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                Actualizar contraseña
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- ROLES Y PERMISOS -->
+
+                <section class="surface-panel"
+                         data-permiso="roles:ver">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                CONTROL DE ACCESO
+                            </p>
+
+                            <h2>Roles y permisos</h2>
+
+                            <p>
+
+                                Consulta los roles registrados
+                                y los permisos asociados
+                                a cada uno de ellos.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        ID
+                                    </th>
+
+                                    <th scope="col">
+                                        Rol
+                                    </th>
+
+                                    <th scope="col">
+                                        Descripción
+                                    </th>
+
+                                    <th scope="col">
+                                        Permisos
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tabla-roles">
+
+                                <tr>
+
+                                    <td colspan="4">
+
+                                        Cargando roles y permisos...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- INFORMACIÓN DE SEGURIDAD -->
+
+                <section class="surface-panel">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                SEGURIDAD INSTITUCIONAL
+                            </p>
+
+                            <h2>Control de acceso al sistema</h2>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+
+                        AcademIA utiliza un sistema de
+                        autenticación mediante JWT y
+                        autorización basada en roles
+                        y permisos.
+
+                    </p>
+
+                    <p>
+
+                        Las operaciones disponibles dependen
+                        de los permisos asignados a cada
+                        cuenta y de las restricciones
+                        aplicadas por el servidor.
+
+                    </p>
+
+                    <a class="btn btn-outline"
+                       href="/index.html">
+
+                        Volver al panel principal
+
+                    </a>
+
+                </section>
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer">
+
+                    <span>
+
+                        AcademIA · Perfil y seguridad
+
+                    </span>
+
+                    <span>
+
+                        C++ · PostgreSQL
+
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- INICIALIZACIÓN DEL MÓDULO -->
+
+    <script type="module"
+            src="/js/funcionarios.js">
+    </script>
+
+</body>
+
+</html>

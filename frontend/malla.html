@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Visualización de mallas curriculares de AcademIA.">
+
+    <title>Malla curricular | AcademIA</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Menú lateral dinámico -->
+    <aside
+        id="sidebar"
+        class="sidebar"
+        aria-label="Menú lateral">
+    </aside>
+
+    <div class="content-shell">
+
+        <!-- Barra superior -->
+        <header class="topbar">
+
+            <div class="topbar-crumb">
+
+                <a href="/index.html">AcademIA</a>
+
+                <span>›</span>
+
+                <span>Gestión académica</span>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span
+                    id="sesion-pill"
+                    class="prototype-pill">
+                    Verificando sesión...
+                </span>
+
+                <button
+                    id="btn-cerrar-sesion"
+                    class="btn btn-outline btn-sm"
+                    type="button">
+                    Cerrar sesión
+                </button>
+
+                <span
+                    id="user-avatar"
+                    class="user-avatar">
+                    AC
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Contenido principal -->
+        <main
+            id="contenido"
+            class="main-content"
+            data-permiso="mallas:ver"
+            data-rol="Personal">
+
+            <!-- Encabezado -->
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        GESTIÓN ACADÉMICA
+                    </p>
+
+                    <h1>Malla curricular</h1>
+
+                    <p class="page-lead">
+                        Consulta la estructura curricular de las
+                        carreras institucionales y visualiza sus
+                        asignaturas distribuidas por semestre.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="tip-bar">
+
+                La información presentada corresponde a las
+                mallas curriculares y asignaturas registradas
+                en PostgreSQL.
+
+            </div>
+
+            <!-- Selección de malla -->
+            <section
+                id="malla-panel-selector"
+                class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Seleccionar malla curricular</h2>
+
+                    <p>
+                        Selecciona una carrera y posteriormente
+                        la malla curricular que deseas consultar.
+                    </p>
+
+                </div>
+
+                <form
+                    id="malla-form"
+                    class="form-grid cols-2"
+                    method="post">
+
+                    <!-- Carrera -->
+                    <div class="field">
+
+                        <label for="malla-carrera">
+                            Carrera *
+                        </label>
+
+                        <select
+                            id="malla-carrera"
+                            name="id_carrera"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Seleccionar carrera
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Malla curricular -->
+                    <div class="field">
+
+                        <label for="malla-plan">
+                            Malla curricular *
+                        </label>
+
+                        <select
+                            id="malla-plan"
+                            name="id_malla"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Seleccionar malla curricular
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Acciones -->
+                    <div class="form-actions span-2">
+
+                        <button
+                            id="ver-malla"
+                            class="btn btn-primary"
+                            type="submit"
+                            disabled>
+
+                            Visualizar malla
+
+                        </button>
+
+                        <button
+                            id="malla-actualizar"
+                            class="btn btn-outline"
+                            type="button">
+
+                            Actualizar catálogos
+
+                        </button>
+
+                        <button
+                            id="malla-limpiar"
+                            class="btn btn-outline"
+                            type="button">
+
+                            Limpiar selección
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Información general -->
+            <section
+                id="malla-panel-informacion"
+                class="surface-panel academic-panel"
+                hidden>
+
+                <div class="panel-title-block">
+
+                    <h2>Información de la malla curricular</h2>
+
+                    <p>
+                        Datos generales de la estructura
+                        curricular seleccionada.
+                    </p>
+
+                </div>
+
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="malla-id">
+                            Identificador
+                        </label>
+
+                        <input
+                            id="malla-id"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-nombre">
+                            Nombre de la malla
+                        </label>
+
+                        <input
+                            id="malla-nombre"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-nombre-carrera">
+                            Carrera
+                        </label>
+
+                        <input
+                            id="malla-nombre-carrera"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-anio">
+                            Año de vigencia
+                        </label>
+
+                        <input
+                            id="malla-anio"
+                            type="number"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-semestres">
+                            Cantidad de semestres
+                        </label>
+
+                        <input
+                            id="malla-semestres"
+                            type="number"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-estado">
+                            Estado
+                        </label>
+
+                        <input
+                            id="malla-estado"
+                            type="text"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Indicadores curriculares -->
+            <section
+                id="malla-panel-indicadores"
+                class="surface-panel academic-panel"
+                hidden>
+
+                <div class="panel-title-block">
+
+                    <h2>Resumen curricular</h2>
+
+                    <p>
+                        Indicadores calculados a partir de las
+                        asignaturas asociadas a la malla.
+                    </p>
+
+                </div>
+
+                <div class="form-grid cols-2">
+
+                    <div class="field">
+
+                        <label for="malla-total-asignaturas">
+                            Total de asignaturas
+                        </label>
+
+                        <input
+                            id="malla-total-asignaturas"
+                            type="number"
+                            value="0"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-total-creditos">
+                            Total de créditos
+                        </label>
+
+                        <input
+                            id="malla-total-creditos"
+                            type="number"
+                            value="0"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-semestres-con-ramos">
+                            Semestres con asignaturas
+                        </label>
+
+                        <input
+                            id="malla-semestres-con-ramos"
+                            type="number"
+                            value="0"
+                            readonly>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="malla-semestres-vacios">
+                            Semestres sin asignaturas
+                        </label>
+
+                        <input
+                            id="malla-semestres-vacios"
+                            type="number"
+                            value="0"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Visualización por semestres -->
+            <section
+                id="panel-malla"
+                class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Malla curricular por semestres</h2>
+
+                    <p
+                        id="malla-resumen"
+                        aria-live="polite">
+
+                        Selecciona una malla curricular para
+                        visualizar sus asignaturas.
+
+                    </p>
+
+                </div>
+
+                <div
+                    id="malla-cuadricula"
+                    class="semester-grid">
+                </div>
+
+            </section>
+
+            <!-- Información complementaria -->
+            <section class="surface-panel academic-panel">
+
+                <div class="panel-title-block">
+
+                    <h2>Información complementaria</h2>
+
+                    <p>
+                        Para modificar la estructura curricular,
+                        utiliza los módulos administrativos
+                        correspondientes.
+                    </p>
+
+                </div>
+
+                <div class="form-actions within-card">
+
+                    <a
+                        href="/planes.html"
+                        class="btn btn-outline">
+
+                        Gestionar mallas curriculares
+
+                    </a>
+
+                    <a
+                        href="/asociar-asignaturas.html"
+                        class="btn btn-outline"
+                        data-permiso="ramos:gestionar"
+                        data-rol="Personal">
+
+                        Asociar asignaturas
+
+                    </a>
+
+                    <a
+                        href="/prerrequisitos.html"
+                        class="btn btn-outline"
+                        data-permiso="ramos:gestionar"
+                        data-rol="Personal">
+
+                        Gestionar prerrequisitos
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Pie de página -->
+            <footer class="page-footer">
+
+                <span>
+                    AcademIA · Gestión académica institucional
+                </span>
+
+                <a href="/index.html">
+                    Volver al panel principal
+                </a>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script type="module" src="/js/mallas.js"></script>
+
+</body>
+</html>

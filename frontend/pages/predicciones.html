@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Predicciones académicas</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-mark">A</div>
+
+                <div>
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </div>
+
+            </div>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <strong>PostgreSQL</strong>
+
+                    <small>Verificando conexión...</small>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="session-pill">
+
+                    <span id="usuario-sesion"></span>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <div class="user-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main
+                class="main-content"
+                id="contenido"
+                data-permiso="predicciones:ver"
+                data-rol="Personal"
+                hidden
+            >
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            INTELIGENCIA ARTIFICIAL
+                        </p>
+
+                        <h1>Predicciones académicas</h1>
+
+                        <p class="page-lead">
+
+                            Consulta el riesgo estimado de
+                            reprobación de los estudiantes
+                            mediante el modelo predictivo
+                            de AcademIA.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADVERTENCIA GENERAL -->
+
+                <div class="inline-warning">
+
+                    <div>
+
+                        <strong>Modelo experimental</strong>
+
+                        <p>
+
+                            El modelo predictivo fue entrenado
+                            con datos del conjunto OULAD y
+                            todavía no ha sido validado con
+                            datos académicos chilenos.
+
+                            Sus resultados deben utilizarse
+                            exclusivamente como apoyo al
+                            seguimiento académico.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MENSAJES DE LA API -->
+
+                <div
+                    id="pred-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+
+                <!-- ESTADO DEL SERVICIO -->
+
+                <section
+                    id="pred-panel-servicio"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Estado del servicio predictivo</h2>
+
+                    <p class="academic-help">
+
+                        Información sobre la disponibilidad
+                        y configuración del modelo de
+                        inteligencia artificial.
+
+                    </p>
+
+                    <div class="kpi-grid-4">
+
+                        <div class="kpi-card">
+
+                            <small>Servicio predictivo</small>
+
+                            <span
+                                id="pred-estado-servicio"
+                                class="badge-estado"
+                                role="status"
+                            >
+                                Verificando...
+                            </span>
+
+                        </div>
+
+                        <div class="kpi-card">
+
+                            <small>Versión del modelo</small>
+
+                            <strong id="pred-version">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="kpi-card">
+
+                            <small>Día de corte</small>
+
+                            <strong id="pred-dia-corte">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="kpi-card">
+
+                            <small>Umbral de alerta</small>
+
+                            <strong id="pred-umbral">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="pred-algoritmo">
+                                Algoritmo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-algoritmo"
+                                readonly
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pred-dataset">
+                                Dataset de entrenamiento
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-dataset"
+                                readonly
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pred-estado-modelo">
+                                Estado del modelo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-estado-modelo"
+                                readonly
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="pred-validacion-chile">
+                                Validado con datos chilenos
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-validacion-chile"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions within-card">
+
+                        <button
+                            type="button"
+                            id="pred-actualizar-servicio"
+                            class="btn btn-outline"
+                            disabled
+                        >
+                            Actualizar estado del servicio
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SELECCIÓN ACADÉMICA -->
+
+                <section
+                    id="pred-panel-seleccion"
+                    class="surface-panel academic-panel"
+                >
+
+                    <h2>Selección académica</h2>
+
+                    <p class="academic-help">
+
+                        Selecciona un curso activo y un
+                        estudiante inscrito para generar
+                        una predicción individual.
+
+                    </p>
+
+
+                    <div class="form-grid cols-2">
+
+                        <div class="field">
+
+                            <label for="pred-filtro-periodo">
+                                Período académico
+                            </label>
+
+                            <select
+                                id="pred-filtro-periodo"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Todos los períodos
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-curso">
+                                Curso académico *
+                            </label>
+
+                            <select
+                                id="pred-curso"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar curso
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-docente">
+                                Docente responsable
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-docente"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-periodo">
+                                Período seleccionado
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-periodo"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-buscar-estudiante">
+                                Buscar estudiante
+                            </label>
+
+                            <input
+                                type="search"
+                                id="pred-buscar-estudiante"
+                                placeholder="RUT o nombre"
+                                maxlength="150"
+                                disabled
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-estudiante">
+                                Estudiante *
+                            </label>
+
+                            <select
+                                id="pred-estudiante"
+                                disabled
+                            >
+
+                                <option value="">
+                                    Seleccionar estudiante
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-id-inscripcion">
+                                Identificador de inscripción
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-id-inscripcion"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-fecha-inscripcion">
+                                Fecha de inscripción
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-fecha-inscripcion"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <p
+                        id="pred-estado-seleccion"
+                        class="academic-help"
+                        aria-live="polite"
+                    >
+
+                        Selecciona un curso académico.
+
+                    </p>
+
+
+                    <div class="form-actions within-card">
+
+                        <button
+                            type="button"
+                            id="pred-limpiar-seleccion"
+                            class="btn btn-outline"
+                            disabled
+                        >
+                            Limpiar selección
+                        </button>
+
+                        <button
+                            type="button"
+                            id="pred-actualizar-catalogos"
+                            class="btn btn-outline"
+                            disabled
+                        >
+                            Actualizar información
+                        </button>
+
+                        <button
+                            type="button"
+                            id="pred-generar"
+                            class="btn btn-primary"
+                            data-permiso="predicciones:generar"
+                            data-rol="Personal"
+                            disabled
+                        >
+                            Generar predicción
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ESTADO INICIAL -->
+
+                <section
+                    id="pred-panel-vacio"
+                    class="surface-panel academic-panel"
+                >
+
+                    <div class="empty-state">
+
+                        <h3>Sin predicción generada</h3>
+
+                        <p>
+
+                            Selecciona un estudiante inscrito
+                            en un curso académico y presiona
+                            el botón Generar predicción.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RESULTADO PREDICTIVO -->
+
+                <section
+                    id="pred-panel-resultado"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2>Resultado predictivo</h2>
+
+                    <p
+                        id="pred-resumen-resultado"
+                        class="academic-help"
+                        aria-live="polite"
+                    ></p>
+
+
+                    <div class="kpi-grid-4">
+
+                        <div class="kpi-card">
+
+                            <small>Probabilidad estimada</small>
+
+                            <strong id="pred-probabilidad">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="kpi-card">
+
+                            <small>Clasificación</small>
+
+                            <span
+                                id="pred-clasificacion"
+                                class="badge-estado"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="kpi-card">
+
+                            <small>Genera alerta</small>
+
+                            <strong id="pred-alerta">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="kpi-card">
+
+                            <small>Estado de la predicción</small>
+
+                            <span
+                                id="pred-estado-resultado"
+                                class="badge-estado"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BARRA DE PROBABILIDAD -->
+
+                    <div
+                        id="pred-contenedor-barra"
+                        class="field"
+                        hidden
+                    >
+
+                        <label for="pred-barra-probabilidad">
+
+                            Probabilidad estimada de
+                            reprobación
+
+                        </label>
+
+                        <progress
+                            id="pred-barra-probabilidad"
+                            value="0"
+                            max="100"
+                            style="width: 100%; height: 24px;"
+                        >
+                            0 %
+                        </progress>
+
+                        <small id="pred-texto-umbral"></small>
+
+                    </div>
+
+
+                    <!-- CONTEXTO ACADÉMICO -->
+
+                    <h3>Contexto académico</h3>
+
+                    <dl class="ficha-datos">
+
+                        <div>
+
+                            <dt>Estudiante</dt>
+
+                            <dd id="pred-resultado-estudiante">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Asignatura</dt>
+
+                            <dd id="pred-resultado-asignatura">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Identificador del curso</dt>
+
+                            <dd id="pred-resultado-curso">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Identificador de inscripción</dt>
+
+                            <dd id="pred-resultado-inscripcion">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Inicio del período</dt>
+
+                            <dd id="pred-inicio-periodo">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Fecha de corte</dt>
+
+                            <dd id="pred-fecha-corte">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Días transcurridos</dt>
+
+                            <dd id="pred-dias-transcurridos">
+                                —
+                            </dd>
+
+                        </div>
+
+                        <div>
+
+                            <dt>Versión del modelo utilizado</dt>
+
+                            <dd id="pred-version-resultado">
+                                —
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+
+                <!-- VARIABLES PREDICTIVAS -->
+
+                <section
+                    id="pred-panel-variables"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2>Variables predictivas</h2>
+
+                    <p class="academic-help">
+
+                        Información académica utilizada por
+                        el modelo para realizar la predicción,
+                        considerando el período de observación
+                        definido.
+
+                    </p>
+
+                    <div class="form-grid cols-3">
+
+                        <div class="field">
+
+                            <label for="pred-promedio">
+                                Promedio al día de corte
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-promedio"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-entregadas">
+                                Evaluaciones entregadas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-entregadas"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-conocidas">
+                                Calificaciones conocidas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-conocidas"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-desconocidas">
+                                Calificaciones desconocidas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-desconocidas"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-ponderacion">
+                                Ponderación entregada
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-ponderacion"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="pred-intentos">
+                                Intentos previos
+                            </label>
+
+                            <input
+                                type="text"
+                                id="pred-intentos"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- VARIABLES FUERA DEL RANGO -->
+
+                <section
+                    id="pred-panel-fuera-rango"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2>Variables fuera del rango de entrenamiento</h2>
+
+                    <div class="inline-warning">
+
+                        El modelo se abstiene de emitir una
+                        clasificación cuando existen variables
+                        fuera de los rangos de entrenamiento.
+
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Variable</th>
+
+                                    <th>Valor recibido</th>
+
+                                    <th>Mínimo de entrenamiento</th>
+
+                                    <th>Máximo de entrenamiento</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="pred-lista-fuera-rango">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADVERTENCIAS DEL RESULTADO -->
+
+                <section
+                    id="pred-panel-advertencias"
+                    class="surface-panel academic-panel"
+                    hidden
+                >
+
+                    <h2>Advertencias de la predicción</h2>
+
+                    <p class="academic-help">
+
+                        Consideraciones que deben revisarse
+                        antes de interpretar el resultado
+                        proporcionado por la inteligencia
+                        artificial.
+
+                    </p>
+
+                    <ul id="pred-lista-advertencias"></ul>
+
+                </section>
+
+
+                <!-- INFORMACIÓN SOBRE EL MODELO -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Interpretación del modelo predictivo</h2>
+
+                    <p>
+
+                        <strong>Riesgo de reprobación:</strong>
+
+                        la probabilidad estimada alcanza o
+                        supera el umbral de alerta establecido
+                        por el modelo.
+
+                    </p>
+
+                    <p>
+
+                        <strong>Sin alerta:</strong>
+
+                        la probabilidad estimada es inferior
+                        al umbral de alerta. Esto no garantiza
+                        que el estudiante aprobará la asignatura.
+
+                    </p>
+
+                    <p>
+
+                        <strong>Predicción no concluyente:</strong>
+
+                        el modelo se abstiene de emitir una
+                        clasificación debido a variables fuera
+                        del rango de entrenamiento.
+
+                    </p>
+
+                    <p>
+
+                        <strong>Inscripción no elegible:</strong>
+
+                        la inscripción no cumple las condiciones
+                        académicas requeridas para realizar
+                        una predicción.
+
+                    </p>
+
+                    <p>
+
+                        <strong>Limitaciones:</strong>
+
+                        el modelo es experimental y sus
+                        probabilidades no están calibradas
+                        para la población académica chilena.
+
+                    </p>
+
+                    <p>
+
+                        Las predicciones se calculan bajo
+                        demanda y no modifican las
+                        calificaciones ni los resultados
+                        académicos de los estudiantes.
+
+                    </p>
+
+                </section>
+
+
+                <!-- MÓDULOS RELACIONADOS -->
+
+                <section class="surface-panel academic-panel">
+
+                    <h2>Módulos relacionados</h2>
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/pages/cursos.html"
+                            class="btn btn-outline"
+                        >
+                            Cursos académicos
+                        </a>
+
+                        <a
+                            href="/pages/inscripciones.html"
+                            class="btn btn-outline"
+                        >
+                            Inscripciones
+                        </a>
+
+                        <a
+                            href="/pages/evaluaciones.html"
+                            class="btn btn-outline"
+                        >
+                            Evaluaciones
+                        </a>
+
+                        <a
+                            href="/pages/calificaciones.html"
+                            class="btn btn-outline"
+                        >
+                            Calificaciones
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script
+        type="module"
+        src="/js/predicciones.js"
+    ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8"/>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+        name="description"
+        content="Consulta de estudiantes registrados en AcademIA."
+    />
+
+    <title>Buscar estudiantes | AcademIA</title>
+
+    <link
+        href="/css/styles.css"
+        rel="stylesheet"
+    />
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- ==========================================
+             MENÚ LATERAL
+        =========================================== -->
+
+        <aside
+            class="sidebar"
+            aria-label="Menú lateral"
+        >
+
+            <a
+                class="brand"
+                href="/index.html"
+                aria-label="Ir al inicio de AcademIA"
+            >
+
+                <span class="brand-icon">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="25"
+                        width="25"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="brand-copy">
+
+                    <strong>AcademIA</strong>
+
+                    <small>Gestión institucional</small>
+
+                </span>
+
+            </a>
+
+            <!-- Menú dinámico -->
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+
+                <div class="environment-note">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="18"
+                        width="18"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+
+                        <path
+                            d="M3 5v14a9 3 0 0 0 18 0V5
+                               M3 12a9 3 0 0 0 18 0"
+                        />
+
+                    </svg>
+
+                    <div>
+
+                        <strong>PostgreSQL</strong>
+
+                        <small>Consultando conexión</small>
+
+                    </div>
+
+                </div>
+
+                <p>
+
+                    Integración local
+
+                    <br/>
+
+                    C++ + PostgreSQL
+
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==========================================
+             CONTENIDO PRINCIPAL
+        =========================================== -->
+
+        <div class="content-shell">
+
+
+            <!-- CABECERA DE SESIÓN -->
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+
+                    <a href="/index.html">
+                        AcademIA
+                    </a>
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="14"
+                        width="14"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <path d="m9 18 6-6-6-6"/>
+
+                    </svg>
+
+                    <span>Estudiantes</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span
+                        id="sesion-pill"
+                        class="prototype-pill"
+                    >
+                        Verificando sesión...
+                    </span>
+
+                    <button
+                        id="btn-cerrar-sesion"
+                        class="btn btn-outline btn-sm"
+                        type="button"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                    <span
+                        id="user-avatar"
+                        class="user-avatar"
+                        aria-label="Usuario autenticado"
+                    >
+                        AC
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- ======================================
+                 MÓDULO DE BÚSQUEDA
+            ======================================= -->
+
+            <main
+                id="contenido"
+                class="main-content"
+                data-permiso="estudiantes:ver"
+                data-rol="Personal"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            CONSULTA
+                        </p>
+
+                        <h1>Buscar estudiantes</h1>
+
+                        <p class="page-lead">
+
+                            Consulta los estudiantes registrados
+                            mediante sus datos personales y
+                            académicos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     FILTROS DE BÚSQUEDA
+                =================================== -->
+
+                <section class="surface-panel search-panel">
+
+                    <div class="panel-title-block">
+
+                        <h2>Filtros de búsqueda</h2>
+
+                        <p>
+
+                            Utiliza uno o varios criterios
+                            para encontrar estudiantes registrados.
+
+                        </p>
+
+                    </div>
+
+                    <form
+                        id="form-buscar-estudiantes"
+                        aria-label="Formulario de búsqueda de estudiantes"
+                        method="get"
+                    >
+
+                        <div class="form-grid cols-3">
+
+
+                            <!-- RUT -->
+
+                            <div class="field">
+
+                                <label for="busca-rut">
+                                    RUT
+                                </label>
+
+                                <input
+                                    id="busca-rut"
+                                    name="rut"
+                                    type="text"
+                                    maxlength="10"
+                                    autocomplete="off"
+                                    placeholder="22222222-2"
+                                />
+
+                            </div>
+
+
+                            <!-- NOMBRES -->
+
+                            <div class="field">
+
+                                <label for="busca-nombre">
+                                    Nombres
+                                </label>
+
+                                <input
+                                    id="busca-nombre"
+                                    name="nombre"
+                                    type="text"
+                                    maxlength="100"
+                                    placeholder="Ej. Camila"
+                                />
+
+                            </div>
+
+
+                            <!-- APELLIDO PATERNO -->
+
+                            <div class="field">
+
+                                <label for="busca-apellido-p">
+                                    Apellido paterno
+                                </label>
+
+                                <input
+                                    id="busca-apellido-p"
+                                    name="apellido_paterno"
+                                    type="text"
+                                    maxlength="50"
+                                    placeholder="Ej. González"
+                                />
+
+                            </div>
+
+
+                            <!-- APELLIDO MATERNO -->
+
+                            <div class="field">
+
+                                <label for="busca-apellido-m">
+                                    Apellido materno
+                                </label>
+
+                                <input
+                                    id="busca-apellido-m"
+                                    name="apellido_materno"
+                                    type="text"
+                                    maxlength="50"
+                                    placeholder="Ej. Pérez"
+                                />
+
+                            </div>
+
+
+                            <!-- CARRERA -->
+
+                            <div class="field">
+
+                                <label for="busca-carrera">
+                                    Carrera
+                                </label>
+
+                                <select
+                                    id="busca-carrera"
+                                    name="carrera"
+                                >
+
+                                    <option value="">
+                                        Todas las carreras
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- ESTADO -->
+
+                            <div class="field">
+
+                                <label for="busca-estado">
+                                    Estado
+                                </label>
+
+                                <select
+                                    id="busca-estado"
+                                    name="estado"
+                                >
+
+                                    <option value="">
+                                        Todos los estados
+                                    </option>
+
+                                    <option value="true">
+                                        Activo
+                                    </option>
+
+                                    <option value="false">
+                                        Inactivo
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTONES DE BÚSQUEDA -->
+
+                        <div class="filters-actions">
+
+                            <button
+                                class="btn btn-outline"
+                                type="reset"
+                            >
+                                Limpiar filtros
+                            </button>
+
+                            <button
+                                class="btn btn-primary"
+                                type="submit"
+                            >
+
+                                <svg
+                                    aria-hidden="true"
+                                    class="icon"
+                                    fill="none"
+                                    height="18"
+                                    width="18"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    viewBox="0 0 24 24"
+                                >
+
+                                    <circle cx="11" cy="11" r="8"/>
+
+                                    <path d="m21 21-4.3-4.3"/>
+
+                                </svg>
+
+                                Buscar estudiantes
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ==================================
+                     RESULTADOS DE BÚSQUEDA
+                =================================== -->
+
+                <section class="surface-panel results-panel">
+
+                    <div class="results-heading">
+
+                        <div>
+
+                            <h2>Vista de resultados</h2>
+
+                            <p aria-live="polite">
+
+                                Consultando estudiantes registrados...
+
+                            </p>
+
+                        </div>
+
+                        <span class="sample-tag">
+                            Datos en vivo
+                        </span>
+
+                    </div>
+
+
+                    <!-- TABLA DE ESTUDIANTES -->
+
+                    <div class="table-scroll">
+
+                        <table
+                            id="tabla-estudiantes"
+                            class="data-table"
+                            aria-label="Resultados de búsqueda de estudiantes"
+                        >
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        RUT
+                                    </th>
+
+                                    <th scope="col">
+                                        Estudiante
+                                    </th>
+
+                                    <th scope="col">
+                                        Carrera
+                                    </th>
+
+                                    <th scope="col">
+                                        Estado
+                                    </th>
+
+                                    <th scope="col">
+                                        Acciones
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td colspan="5">
+
+                                        Consultando estudiantes...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- INFORMACIÓN DE RESULTADOS -->
+
+                    <div class="table-footer">
+
+                        <svg
+                            aria-hidden="true"
+                            class="icon"
+                            fill="none"
+                            height="17"
+                            width="17"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.8"
+                            viewBox="0 0 24 24"
+                        >
+
+                            <circle cx="12" cy="12" r="10"/>
+
+                            <path d="M12 16v-4m0-4h.01"/>
+
+                        </svg>
+
+                        Las búsquedas consultan PostgreSQL
+                        mediante la API de AcademIA.
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================
+                     INFORMACIÓN COMPLEMENTARIA
+                =================================== -->
+
+                <div class="tip-bar">
+
+                    <svg
+                        aria-hidden="true"
+                        class="icon"
+                        fill="none"
+                        height="20"
+                        width="20"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.8"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <circle cx="12" cy="12" r="10"/>
+
+                        <path d="M12 16v-4m0-4h.01"/>
+
+                    </svg>
+
+                    <p>
+
+                        La información de carrera depende de
+                        la trayectoria académica del estudiante.
+                        Un estudiante recién registrado puede
+                        no tener una carrera asignada.
+
+                    </p>
+
+                </div>
+
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer">
+
+                    <span>
+
+                        Gestión de estudiantes · AcademIA
+
+                    </span>
+
+                    <span>
+
+                        Backend C++ y PostgreSQL local
+
+                    </span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT DEL MÓDULO
+    =========================================== -->
+
+    <script
+        type="module"
+        src="/js/estudiantes.js"
+    ></script>
+
+</body>
+
+</html>
