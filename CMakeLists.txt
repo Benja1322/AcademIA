@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.20)
 
 project(AcademIA LANGUAGES CXX)
@@ -62,6 +61,7 @@ add_executable(servidor_estudiantes
     backend/controladores/ControladorAcademicoOperativo.cpp
     backend/controladores/ControladorPredictivo.cpp
     backend/controladores/ControladorReportes.cpp
+    backend/controladores/ControladorSimulacionEstudiante.cpp
 
     # Base de datos
 
@@ -100,6 +100,10 @@ add_executable(servidor_estudiantes
     backend/academico/RepositorioEvaluaciones.cpp
     backend/academico/GestorEvaluaciones.cpp
 
+    # Simulacion de duracion academica y alertas estudiantiles
+
+    backend/academico/SimuladorDuracion.cpp
+
     # Inteligencia artificial predictiva
 
     backend/predictivo/ClientePredictivo.cpp
@@ -107,6 +111,7 @@ add_executable(servidor_estudiantes
     backend/predictivo/GestorPredictivo.cpp
 
     # Reportes academicos
+
     backend/reportes/RepositorioReportes.cpp
 
     # Funcionarios y seguridad

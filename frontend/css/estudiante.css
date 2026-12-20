@@ -1,0 +1,194 @@
+/* Estilos aditivos para el Módulo de Estudiante (hereda variables de styles.css) */
+.est-section-gap { margin-top: 22px; }
+.est-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.est-progress-wrap {
+    margin: 14px 0 8px;
+}
+.est-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--navy2, #172b4f);
+    margin-bottom: 6px;
+}
+.est-progress-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 99px;
+    background: #e8eef7;
+    overflow: hidden;
+}
+.est-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--blue, #315cf0), var(--cyan, #04a6b5));
+    transition: width .35s ease;
+}
+.est-progress-fill.is-warn {
+    background: linear-gradient(90deg, #e07b24, #d9383a);
+}
+.badge-aprobado {
+    background: #e7f8ef;
+    color: #127347;
+    border: 1px solid #bdebd3;
+}
+.badge-encurso {
+    background: #eaf0ff;
+    color: #214ad6;
+    border: 1px solid #c6d7fe;
+}
+.badge-disponible {
+    background: #e4f9fb;
+    color: #0b7a88;
+    border: 1px solid #b5ecf1;
+}
+.badge-bloqueado {
+    background: #f1f5f9;
+    color: #52627a;
+    border: 1px solid #d7e0ea;
+}
+.badge-alerta {
+    background: #fff4e5;
+    color: #b45309;
+    border: 1px solid #fcd9a8;
+}
+.badge-riesgo {
+    background: #fdeeee;
+    color: #b4232c;
+    border: 1px solid #f7c7ca;
+}
+.est-alert-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+.est-alert-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8faff;
+    border: 1px solid #dce6f5;
+}
+.est-alert-item.is-high {
+    background: #fff7f7;
+    border-color: #f5c2c7;
+}
+.est-alert-item.is-medium {
+    background: #fffaf2;
+    border-color: #f8d8a8;
+}
+.est-alert-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy, #101f3b);
+}
+.est-alert-item p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--muted, #68778c);
+}
+.est-malla-card {
+    background: #fff;
+    border: 1px solid #e2eaf6;
+    border-left: 4px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin: 9px 0;
+    font-size: 12.5px;
+}
+.est-malla-card.st-aprobado { border-left-color: #16a34a; background: #f8fdf9; }
+.est-malla-card.st-encurso { border-left-color: #315cf0; background: #f7f9ff; }
+.est-malla-card.st-disponible { border-left-color: #04a6b5; }
+.est-malla-card.st-bloqueado { border-left-color: #94a3b8; opacity: .88; }
+.est-malla-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.est-malla-card strong {
+    display: block;
+    color: var(--navy, #101f3b);
+    font-size: 12.8px;
+}
+.est-malla-card small {
+    display: block;
+    color: var(--muted, #68778c);
+    font-size: 11.5px;
+}
+.est-sim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+    margin-top: 18px;
+}
+.est-sim-card {
+    background: var(--surface, #fff);
+    border: 1px solid var(--line, #e5ebf2);
+    border-radius: var(--radius, 16px);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+}
+.est-sim-card.is-best { border-top: 4px solid #16a34a; }
+.est-sim-card.is-worst { border-top: 4px solid #d97706; }
+.est-sim-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 18px;
+}
+.est-sim-metric {
+    background: #f6f9fe;
+    border: 1px solid #e3ebf6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+}
+.est-sim-metric small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted, #68778c);
+    margin-bottom: 4px;
+}
+.est-sim-metric strong {
+    font-size: 20px;
+    color: var(--navy, #101f3b);
+}
+.est-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+.est-filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 14px;
+}
+.est-filters-row .field {
+    min-width: 190px;
+    flex: 1 1 190px;
+}
+.est-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted, #68778c);
+    background: #f8fafd;
+    border: 1px dashed #d6e0ee;
+    border-radius: 12px;
+    margin-top: 12px;
+}

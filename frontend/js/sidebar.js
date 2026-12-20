@@ -1,4 +1,3 @@
-
 'use strict';
 
 import {
@@ -28,35 +27,82 @@ const GRUPOS_MENU = [
                 icono: '⊞'
             },
             {
-                id: 'ficha',
-                nombre: 'Mi ficha académica',
-                ruta: '/ficha.html',
-                icono: '▧',
-                permiso: 'trayectoria:ver',
-                roles: ['Estudiante']
+                id: 'perfil',
+                nombre: 'Mi perfil',
+                ruta: '/roles.html',
+                icono: '◎',
+                permiso: 'perfil:ver'
+            }
+        ]
+    },
+
+    {
+        titulo: 'MI PORTAL ESTUDIANTIL',
+        roles: ['Estudiante'],
+
+        elementos: [
+            {
+                id: 'progreso',
+                nombre: 'Progreso curricular',
+                ruta: '/pages/progreso.html',
+                icono: '◔',
+                permiso: 'mallas:ver'
+            },
+            {
+                id: 'mis-cursos',
+                nombre: 'Cursos inscritos',
+                ruta: '/pages/mis-cursos.html',
+                icono: '◫',
+                permiso: 'cursos:ver'
+            },
+            {
+                id: 'mis-evaluaciones',
+                nombre: 'Mis evaluaciones',
+                ruta: '/pages/mis-evaluaciones.html',
+                icono: '✎',
+                permiso: 'evaluaciones:ver'
+            },
+            {
+                id: 'mis-calificaciones',
+                nombre: 'Mis calificaciones',
+                ruta: '/pages/mis-calificaciones.html',
+                icono: '★',
+                permiso: 'calificaciones:ver'
+            },
+            {
+                id: 'historial-academico',
+                nombre: 'Historial académico',
+                ruta: '/pages/historial.html',
+                icono: '◷',
+                permiso: 'inscripciones:ver'
+            },
+            {
+                id: 'simulacion-duracion',
+                nombre: 'Simulación de duración',
+                ruta: '/pages/simulacion-duracion.html',
+                icono: '⟐',
+                permiso: 'trayectoria:ver'
             },
             {
                 id: 'recomendaciones',
-                nombre: 'Mis recomendaciones',
+                nombre: 'Alertas y recomendaciones',
                 ruta: '/pages/recomendaciones.html',
                 icono: '✦',
-                permiso: 'recomendaciones:generar',
-                roles: ['Estudiante']
+                permiso: 'recomendaciones:generar'
             },
             {
                 id: 'reportes',
                 nombre: 'Mi reporte académico',
                 ruta: '/pages/reportes.html',
                 icono: '▤',
-                permiso: 'reportes:ver',
-                roles: ['Estudiante']
+                permiso: 'reportes:ver'
             },
             {
-                id: 'perfil',
-                nombre: 'Mi perfil',
-                ruta: '/roles.html',
-                icono: '◎',
-                permiso: 'perfil:ver'
+                id: 'ficha',
+                nombre: 'Mi ficha académica',
+                ruta: '/ficha.html',
+                icono: '▧',
+                permiso: 'trayectoria:ver'
             }
         ]
     },
@@ -183,6 +229,13 @@ const GRUPOS_MENU = [
                 nombre: 'Trayectoria académica',
                 ruta: '/asociar-plan.html',
                 permiso: 'trayectoria:gestionar'
+            },
+            {
+                id: 'simulacion-duracion',
+                nombre: 'Simulación de duración',
+                ruta: '/pages/simulacion-duracion.html',
+                permiso: 'trayectoria:ver',
+                roles: ['Jefe de Carrera']
             }
         ]
     },
@@ -262,29 +315,19 @@ const GRUPOS_MENU = [
 // ==========================================
 
 function cumpleRoles(roles = []) {
-
     if (roles.length === 0) {
         return true;
     }
-
-    return roles.some(
-        rol => tieneRol(rol)
-    );
+    return roles.some(rol => tieneRol(rol));
 }
 
 function elementoAutorizado(elemento) {
-
-    if (
-        elemento.permiso &&
-        !tienePermiso(elemento.permiso)
-    ) {
+    if (elemento.permiso && !tienePermiso(elemento.permiso)) {
         return false;
     }
-
     if (!cumpleRoles(elemento.roles)) {
         return false;
     }
-
     return true;
 }
 
@@ -294,21 +337,13 @@ function elementoAutorizado(elemento) {
 // ==========================================
 
 function esPaginaActiva(elemento, paginaActiva) {
-
-    const rutaActual =
-        window.location.pathname;
-
+    const rutaActual = window.location.pathname;
     if (rutaActual === elemento.ruta) {
         return true;
     }
-
-    if (
-        elemento.id === 'index' &&
-        rutaActual === '/'
-    ) {
+    if (elemento.id === 'index' && rutaActual === '/') {
         return true;
     }
-
     return elemento.id === paginaActiva;
 }
 
@@ -318,41 +353,25 @@ function esPaginaActiva(elemento, paginaActiva) {
 // ==========================================
 
 function crearEnlace(elemento, paginaActiva) {
-
     const enlace = document.createElement('a');
-
     enlace.className = 'nav-link';
     enlace.href = elemento.ruta;
 
     if (esPaginaActiva(elemento, paginaActiva)) {
-
         enlace.classList.add('is-active');
-
-        enlace.setAttribute(
-            'aria-current',
-            'page'
-        );
+        enlace.setAttribute('aria-current', 'page');
     }
 
     if (elemento.icono) {
-
         const icono = document.createElement('span');
-
         icono.className = 'nav-emoji';
         icono.textContent = elemento.icono;
-
-        icono.setAttribute(
-            'aria-hidden',
-            'true'
-        );
-
+        icono.setAttribute('aria-hidden', 'true');
         enlace.append(icono);
     }
 
     const texto = document.createElement('span');
-
     texto.textContent = elemento.nombre;
-
     enlace.append(texto);
 
     return enlace;
@@ -364,50 +383,31 @@ function crearEnlace(elemento, paginaActiva) {
 // ==========================================
 
 function crearGrupo(grupo, paginaActiva, primero) {
-
     if (!cumpleRoles(grupo.roles)) {
         return null;
     }
 
-    const elementosPermitidos =
-        grupo.elementos.filter(
-            elementoAutorizado
-        );
-
+    const elementosPermitidos = grupo.elementos.filter(elementoAutorizado);
     if (elementosPermitidos.length === 0) {
         return null;
     }
 
-    const fragmento =
-        document.createDocumentFragment();
-
+    const fragmento = document.createDocumentFragment();
     const titulo = document.createElement('div');
-
     titulo.className = primero
         ? 'nav-group-label'
         : 'nav-group-label nav-group-sep';
-
     titulo.textContent = grupo.titulo;
 
     const navegacion = document.createElement('nav');
-
     navegacion.className = 'side-nav';
-
-    navegacion.setAttribute(
-        'aria-label',
-        grupo.titulo
-    );
+    navegacion.setAttribute('aria-label', grupo.titulo);
 
     elementosPermitidos.forEach(elemento => {
-
-        navegacion.append(
-            crearEnlace(elemento, paginaActiva)
-        );
-
+        navegacion.append(crearEnlace(elemento, paginaActiva));
     });
 
     fragmento.append(titulo, navegacion);
-
     return fragmento;
 }
 
@@ -417,10 +417,8 @@ function crearGrupo(grupo, paginaActiva, primero) {
 // ==========================================
 
 function renderMenuRestringido(contenedor) {
-
     const grupo = {
         titulo: 'SEGURIDAD',
-
         elementos: [
             {
                 id: 'perfil',
@@ -430,13 +428,7 @@ function renderMenuRestringido(contenedor) {
             }
         ]
     };
-
-    const menu = crearGrupo(
-        grupo,
-        'perfil',
-        true
-    );
-
+    const menu = crearGrupo(grupo, 'perfil', true);
     if (menu) {
         contenedor.append(menu);
     }
@@ -448,66 +440,39 @@ function renderMenuRestringido(contenedor) {
 // ==========================================
 
 export function renderSidebar(paginaActiva = '') {
-
     if (!sesionActiva()) {
-
         redirigirLogin(Boolean(getToken()));
-
         return false;
     }
 
     const usuario = getUser();
+    const rutaActual = window.location.pathname;
 
-    const rutaActual =
-        window.location.pathname;
-
-    if (
-        usuario.debe_cambiar_contrasena &&
-        rutaActual !== '/roles.html'
-    ) {
+    if (usuario.debe_cambiar_contrasena && rutaActual !== '/roles.html') {
         window.location.replace('/roles.html');
-
         return false;
     }
 
-    const contenedor =
-        document.getElementById('sidebar');
-
+    const contenedor = document.getElementById('sidebar');
     if (!contenedor) {
-
-        console.warn(
-            'No se encontró el contenedor del menú lateral.'
-        );
-
+        console.warn('No se encontró el contenedor del menú lateral.');
         return false;
     }
 
     contenedor.replaceChildren();
 
     if (usuario.debe_cambiar_contrasena) {
-
         renderMenuRestringido(contenedor);
-
         return true;
     }
 
     let primero = true;
-
     GRUPOS_MENU.forEach(grupo => {
-
-        const elemento = crearGrupo(
-            grupo,
-            paginaActiva,
-            primero
-        );
-
+        const elemento = crearGrupo(grupo, paginaActiva, primero);
         if (elemento) {
-
             contenedor.append(elemento);
-
             primero = false;
         }
-
     });
 
     return true;

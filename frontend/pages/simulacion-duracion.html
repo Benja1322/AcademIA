@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador de duración de carrera desde duración real hasta escenarios de reprobación.">
+    <title>Simulación de duración | AcademIA</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/estudiante.css">
+</head>
+<body hidden>
+    <div class="layout">
+        <aside class="sidebar" aria-label="Menú lateral">
+            <a class="brand" href="/index.html">
+                <span class="brand-icon">
+                    <svg class="icon" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </span>
+            </a>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+                <div class="environment-note">
+                    <div>
+                        <strong>PostgreSQL</strong>
+                        <small id="estado-bd-sidebar">Verificando conexión...</small>
+                    </div>
+                </div>
+                <p>AcademIA<br>C++ y PostgreSQL</p>
+            </div>
+        </aside>
+
+        <div class="content-shell">
+            <header class="topbar">
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span> / Simulación de duración</span>
+                </div>
+                <div class="topbar-right">
+                    <span class="prototype-pill" id="sesion-pill"></span>
+                    <button class="btn btn-outline btn-sm" id="btn-cerrar-sesion" type="button">Cerrar sesión</button>
+                    <span class="user-avatar" id="user-avatar">AC</span>
+                </div>
+            </header>
+
+            <main class="main-content" id="contenido">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">SIMULACIÓN EN BACKEND C++ · PRERREQUISITOS REALES</p>
+                        <h1>Simulación de duración académica</h1>
+                        <p class="page-lead">Estima la duración de tu carrera desde su <strong>duración real (nominal)</strong> hasta cuánto puede alargarse si repruebas uno o más ramos según el grafo de prerrequisitos.</p>
+                    </div>
+                </div>
+
+                <!-- BUSCADOR EXCLUSIVO PARA JEFE DE CARRERA -->
+                <section class="surface-panel" id="sim-panel-buscar" hidden>
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">CONSULTA DE ESTUDIANTE · JEFATURA DE CARRERA</p>
+                            <h2>Seleccionar estudiante a simular</h2>
+                        </div>
+                    </div>
+                    <form class="est-filters-row" id="sim-form-buscar">
+                        <div class="field">
+                            <label for="sim-rut-input">RUT del estudiante *</label>
+                            <input id="sim-rut-input" type="text" required placeholder="Ej: 12345678-9">
+                        </div>
+                        <button class="btn btn-primary" type="submit">Simular estudiante</button>
+                    </form>
+                </section>
+
+                <!-- PARÁMETROS Y RESUMEN NOMINAL -->
+                <section class="surface-panel est-section-gap" id="sim-panel-config">
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">PARÁMETROS DE PROYECCIÓN</p>
+                            <h2 id="sim-titulo-estudiante">Cargando simulación desde el servidor...</h2>
+                            <p class="mini-note" id="sim-subtitulo">Calculado en C++ sobre los prerrequisitos y créditos registrados en PostgreSQL.</p>
+                        </div>
+                    </div>
+
+                    <form class="est-filters-row" id="sim-form-parametros">
+                        <div class="field">
+                            <label for="sim-max-cred">Máx. créditos / semestre</label>
+                            <input id="sim-max-cred" type="number" min="10" max="60" value="30" required>
+                        </div>
+                        <div class="field">
+                            <label for="sim-max-ramos">Máx. ramos / semestre</label>
+                            <input id="sim-max-ramos" type="number" min="1" max="12" value="6" required>
+                        </div>
+                        <div class="field">
+                            <label for="sim-reprob-peor">Reprobaciones / sem. (peor caso)</label>
+                            <select id="sim-reprob-peor">
+                                <option value="1" selected>1 ramo crítico por semestre</option>
+                                <option value="2">2 ramos críticos por semestre</option>
+                                <option value="3">3 ramos críticos por semestre</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="sim-en-curso-peor">Ramos actuales en peor caso</label>
+                            <select id="sim-en-curso-peor">
+                                <option value="riesgo" selected>Reprobar ramos en riesgo (&lt; 4,0 / repitencia)</option>
+                                <option value="uno">Reprobar el ramo más crítico en curso</option>
+                                <option value="todos">Reprobar todos los ramos en curso</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="sim-btn-ejecutar" type="submit">Ejecutar simulación</button>
+                    </form>
+
+                    <!-- SELECTOR INTERACTIVO: ¿QUÉ PASA SI REPRUEBO ESTOS RAMOS? -->
+                    <div id="sim-selector-reprobados" hidden style="margin-top:16px">
+                        <p class="eyebrow" style="margin-bottom:6px">SIMULAR REPROBACIÓN ESPECÍFICA (OPCIONAL)</p>
+                        <p class="mini-note" style="margin-bottom:10px">Marca uno o más ramos actuales para evaluar exactamente cuántos semestres extra añade reprobarlos y qué ramos futuros se retrasan:</p>
+                        <div class="acciones-inline" id="sim-checks-ramos"></div>
+                    </div>
+
+                    <div class="est-kpi-grid" style="margin-top:18px">
+                        <div class="kpi-card"><small>Duración real (nominal)</small><strong id="sim-kpi-nominal">—</strong></div>
+                        <div class="kpi-card"><small>Rango estimado</small><strong id="sim-kpi-rango">—</strong></div>
+                        <div class="kpi-card"><small>Avance actual</small><strong id="sim-kpi-avance">—</strong></div>
+                        <div class="kpi-card"><small>Ramos aprobados</small><strong id="sim-kpi-aprob">—</strong></div>
+                        <div class="kpi-card"><small>Por cursar</small><strong id="sim-kpi-pend">—</strong></div>
+                        <div class="kpi-card"><small>Atraso máximo estimado</small><strong id="sim-kpi-brecha">—</strong></div>
+                    </div>
+                </section>
+
+                <!-- RESULTADOS COMPARATIVOS (MEJOR · SIMULADO · PEOR) -->
+                <div class="est-sim-grid" id="sim-resultados" hidden>
+                    <article class="est-sim-card is-best">
+                        <p class="eyebrow" style="color:#15803d">ESCENARIO 1 · MEJOR CASO</p>
+                        <h2>Sin reprobaciones</h2>
+                        <p class="mini-note">Apruebas todos los ramos en curso y avanzas cada semestre priorizando los ramos de ruta crítica.</p>
+                        <div class="est-sim-metrics">
+                            <div class="est-sim-metric"><small>Duración est.</small><strong id="sim-best-total">—</strong></div>
+                            <div class="est-sim-metric"><small>Sem. restantes</small><strong id="sim-best-sem">—</strong></div>
+                            <div class="est-sim-metric"><small>Egreso est.</small><strong id="sim-best-egreso">—</strong></div>
+                        </div>
+                        <div id="sim-best-detalle"></div>
+                    </article>
+
+                    <article class="est-sim-card" style="border-top:4px solid #315cf0">
+                        <p class="eyebrow" style="color:#214ad6">ESCENARIO 2 · REPROBACIÓN ESPECÍFICA</p>
+                        <h2>Si repruebas ramos seleccionados</h2>
+                        <p class="mini-note" id="sim-mid-nota">Evalúa el impacto concreto de reprobar los ramos marcados (o los actualmente en riesgo).</p>
+                        <div class="est-sim-metrics">
+                            <div class="est-sim-metric"><small>Duración est.</small><strong id="sim-mid-total">—</strong></div>
+                            <div class="est-sim-metric"><small>Sem. extra</small><strong id="sim-mid-extra">—</strong></div>
+                            <div class="est-sim-metric"><small>Egreso est.</small><strong id="sim-mid-egreso">—</strong></div>
+                        </div>
+                        <div id="sim-mid-impactados" style="margin-bottom:12px"></div>
+                        <div id="sim-mid-detalle"></div>
+                    </article>
+
+                    <article class="est-sim-card is-worst">
+                        <p class="eyebrow" style="color:#b45309">ESCENARIO 3 · PEOR CASO</p>
+                        <h2>Reprobación en ruta crítica</h2>
+                        <p class="mini-note">Proyecta el atraso máximo si se reprueban asignaturas clave que bloquean cadenas de prerrequisitos.</p>
+                        <div class="est-sim-metrics">
+                            <div class="est-sim-metric"><small>Duración est.</small><strong id="sim-worst-total">—</strong></div>
+                            <div class="est-sim-metric"><small>Sem. restantes</small><strong id="sim-worst-sem">—</strong></div>
+                            <div class="est-sim-metric"><small>Egreso est.</small><strong id="sim-worst-egreso">—</strong></div>
+                        </div>
+                        <div id="sim-worst-detalle"></div>
+                    </article>
+                </div>
+
+                <footer class="page-footer">
+                    <span>AcademIA · Portal Estudiantil</span>
+                    <span>C++ · PostgreSQL</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="/js/simulacion_duracion.js"></script>
+</body>
+</html>

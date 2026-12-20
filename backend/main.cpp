@@ -1,4 +1,3 @@
-
 #include "core/ServidorHttp.hpp"
 
 #include "controladores/ControladorEstudiantesAcademico.hpp"
@@ -6,6 +5,7 @@
 #include "controladores/ControladorAcademicoOperativo.hpp"
 #include "controladores/ControladorPredictivo.hpp"
 #include "controladores/ControladorReportes.hpp"
+#include "controladores/ControladorSimulacionEstudiante.hpp"
 
 #include "config/Entorno.h"
 #include "db/BaseDatos.h"
@@ -17,8 +17,8 @@
 
 #include <iostream>
 #include <memory>
-#include <string>
 #include <stdexcept>
+#include <string>
 
 
 int main() {
@@ -216,6 +216,20 @@ int main() {
 
 
         // ==========================================
+        // CONTROLADOR DE SIMULACION Y PORTAL ESTUDIANTE
+        // ==========================================
+
+        servidor.registrarControlador(
+            std::make_unique<
+                ControladorSimulacionEstudiante
+            >()
+        );
+
+        std::cout
+            << "Controlador de simulacion estudiantil registrado.\n";
+
+
+        // ==========================================
         // INICIO DEL SERVIDOR
         // ==========================================
 
@@ -230,7 +244,7 @@ int main() {
             << "\n"
             << "Base de datos: academia_pruebas\n"
             << "Esquema: academia\n"
-            << "Controladores registrados: 5\n"
+            << "Controladores registrados: 6\n"
             << "==========================================\n"
             << std::endl;
 
