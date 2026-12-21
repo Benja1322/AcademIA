@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.20)
 
 project(AcademIA LANGUAGES CXX)
@@ -61,8 +62,15 @@ add_executable(servidor_estudiantes
     backend/controladores/ControladorAcademicoOperativo.cpp
     backend/controladores/ControladorPredictivo.cpp
     backend/controladores/ControladorReportes.cpp
+    backend/controladores/ControladorRoles.cpp
+    backend/controladores/ControladorSimulacion.cpp
+    backend/controladores/ControladorIndicadores.cpp
     backend/controladores/ControladorSimulacionEstudiante.cpp
     backend/controladores/ControladorPortalDocente.cpp
+
+    # Alcance por carrera del Jefe de Carrera
+    backend/seguridad_academica/AlcanceCarrera.cpp
+    backend/seguridad_academica/PoliticaAlcanceCarrera.cpp
 
     # Base de datos
 
@@ -101,8 +109,7 @@ add_executable(servidor_estudiantes
     backend/academico/RepositorioEvaluaciones.cpp
     backend/academico/GestorEvaluaciones.cpp
 
-    # Simulacion de duracion academica y alertas estudiantiles
-
+    # Simulacion de duracion academica y portal docente
     backend/academico/SimuladorDuracion.cpp
     backend/academico/GestorDashboardDocente.cpp
 
@@ -112,8 +119,23 @@ add_executable(servidor_estudiantes
     backend/predictivo/RepositorioPredictivo.cpp
     backend/predictivo/GestorPredictivo.cpp
 
-    # Reportes academicos
+    # IA generativa (opcional, con respaldo en reglas)
+    backend/generativo/ConfiguracionLLM.cpp
+    backend/generativo/ProveedorLLM.cpp
+    backend/generativo/ClienteLLM.cpp
+    backend/generativo/GeneradorRecomendaciones.cpp
 
+    # Simulacion curricular y de progresion
+    backend/simulacion/RepositorioSimulacion.cpp
+    backend/simulacion/MotorSimulacion.cpp
+    backend/simulacion/EstrategiaEscenario.cpp
+    backend/simulacion/GestorSimulacion.cpp
+
+    # Indicadores institucionales y por carrera
+    backend/indicadores/RepositorioIndicadores.cpp
+    backend/indicadores/GestorIndicadores.cpp
+
+    # Reportes academicos
     backend/reportes/RepositorioReportes.cpp
 
     # Funcionarios y seguridad

@@ -459,8 +459,12 @@ function mostrarResultado(datos) {
         })
     );
 
+    const origen = rec.generado_por_ia
+        ? "IA generativa"
+        : "motor de reglas";
+
     el("rec-meta").textContent = rec.modelo
-        ? `Generado por: ${rec.modelo}.`
+        ? `Generado por: ${origen} (${rec.modelo}).`
         : "";
 
     mostrar("rec-resultado");

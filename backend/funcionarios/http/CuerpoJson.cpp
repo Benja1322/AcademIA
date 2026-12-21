@@ -129,6 +129,24 @@ int CuerpoJson::entero(const std::string& campo, std::optional<int> porDefecto) 
     return 0;
 }
 
+std::vector<std::string> CuerpoJson::listaTextos(const std::string& campo) {
+    const json* v = valor(campo, true);
+    if (!v) return {};
+    if (!v->is_array()) {
+        error(campo, "Input should be a valid list");
+        return {};
+    }
+    std::vector<std::string> resultado;
+    for (const auto& elemento : *v) {
+        if (!elemento.is_string()) {
+            error(campo, "Input should be a valid list of strings");
+            return {};
+        }
+        resultado.push_back(elemento.get<std::string>());
+    }
+    return resultado;
+}
+
 std::string CuerpoJson::literal(const std::string& campo, const std::vector<std::string>& opciones) {
     const json* v = valor(campo, true);
     if (!v) return "";

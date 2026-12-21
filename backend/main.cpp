@@ -1,3 +1,4 @@
+
 #include "core/ServidorHttp.hpp"
 
 #include "controladores/ControladorEstudiantesAcademico.hpp"
@@ -5,6 +6,9 @@
 #include "controladores/ControladorAcademicoOperativo.hpp"
 #include "controladores/ControladorPredictivo.hpp"
 #include "controladores/ControladorReportes.hpp"
+#include "controladores/ControladorRoles.hpp"
+#include "controladores/ControladorSimulacion.hpp"
+#include "controladores/ControladorIndicadores.hpp"
 #include "controladores/ControladorSimulacionEstudiante.hpp"
 #include "controladores/ControladorPortalDocente.hpp"
 
@@ -14,12 +18,15 @@
 #include "seguridad/TokenService.h"
 #include "util/Registro.h"
 
+#include "generativo/ConfiguracionLLM.hpp"
+#include "seguridad_academica/PoliticaAlcanceCarrera.hpp"
+
 #include <curl/curl.h>
 
 #include <iostream>
 #include <memory>
-#include <stdexcept>
 #include <string>
+#include <stdexcept>
 
 
 int main() {
@@ -101,6 +108,54 @@ int main() {
 
         std::cout
             << "Migraciones automaticas deshabilitadas.\n";
+
+
+        // ==========================================
+        // ESTADO DE LAS FUNCIONES OPCIONALES
+        // ==========================================
+        //
+        // Solo informa: nada se crea ni se modifica aqui.
+
+        {
+            auto conexion = bd.conectar();
+
+            pqxx::read_transaction tx(conexion);
+
+            const auto estado = tx.exec(
+                "SELECT "
+                "EXISTS (SELECT 1 FROM academia.permiso "
+                "WHERE codigo = 'roles:gestionar') "
+                "AND to_regclass("
+                "'academia.auditoria_rol_permiso') IS NOT NULL, "
+                "EXISTS (SELECT 1 FROM academia.permiso "
+                "WHERE codigo = 'simulacion:ver')"
+            ).one_row();
+
+            tx.commit();
+
+            std::cout
+                << "academico_rbac.sql: "
+                << (estado[0].as<bool>()
+                        ? "aplicada"
+                        : "pendiente (edicion de permisos "
+                          "deshabilitada)")
+                << "\n";
+
+            std::cout
+                << "academico_simulacion.sql: "
+                << (estado[1].as<bool>()
+                        ? "aplicada"
+                        : "pendiente (simulacion deshabilitada)")
+                << "\n";
+        }
+
+        std::cout
+            << ConfiguracionLLM::desdeEntorno().resumen()
+            << "\n";
+
+        std::cout
+            << PoliticaAlcanceCarrera::vigente().resumen()
+            << "\n";
 
 
         // ==========================================
@@ -217,6 +272,47 @@ int main() {
 
 
         // ==========================================
+        // CONTROLADOR DE ROLES Y PERMISOS
+        // ==========================================
+
+        servidor.registrarControlador(
+            std::make_unique<
+                ControladorRoles
+            >()
+        );
+
+        std::cout
+            << "Controlador de roles registrado.\n";
+
+
+        // ==========================================
+        // CONTROLADOR DE SIMULACION CURRICULAR
+        // ==========================================
+
+        servidor.registrarControlador(
+            std::make_unique<
+                ControladorSimulacion
+            >()
+        );
+
+        std::cout
+            << "Controlador de simulacion registrado.\n";
+
+
+        // ==========================================
+        // CONTROLADOR DE INDICADORES
+        // ==========================================
+
+        servidor.registrarControlador(
+            std::make_unique<
+                ControladorIndicadores
+            >()
+        );
+
+        std::cout
+            << "Controlador de indicadores registrado.\n";
+
+        // ==========================================
         // CONTROLADOR DE SIMULACION Y PORTAL ESTUDIANTE
         // ==========================================
 
@@ -259,7 +355,7 @@ int main() {
             << "\n"
             << "Base de datos: academia_pruebas\n"
             << "Esquema: academia\n"
-            << "Controladores registrados: 7\n"
+            << "Controladores registrados: 10\n"
             << "==========================================\n"
             << std::endl;
 

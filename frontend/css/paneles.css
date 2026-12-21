@@ -1,0 +1,82 @@
+/* Paneles de indicadores y simulación curricular */
+
+.panel-filtros { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+.panel-filtros:empty { display: none; }
+.panel-filtros .field { min-width: min(280px, 100%); }
+
+.panel-kpi { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+.kpi-card p { margin: 7px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+.panel-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 22px; align-items: start; }
+.panel-rejilla > * { min-width: 0; }
+.panel-rejilla .academic-panel { margin: 0; }
+.panel-ancho { grid-column: 1 / -1; }
+
+.academic-panel > h2 { margin: 0 0 4px; font-size: 17px; }
+.academic-panel > .panel-nota { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.panel-vacio { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+.tabla-panel { min-width: 0; }
+.tabla-panel th, .tabla-panel td { padding: 10px; }
+.tabla-panel .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabla-panel td.num { color: var(--ink); }
+.tabla-panel .celda-barra { width: 30%; min-width: 80px; }
+
+/* Barra: el valor exacto siempre aparece escrito en la misma fila. */
+.barra { display: block; height: 12px; background: var(--blue); border-radius: 0 4px 4px 0; min-width: 2px; }
+
+/* Simulación */
+.sim-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+.sim-form .field { flex: 1; min-width: min(220px, 100%); max-width: 360px; }
+.sim-form .btn { height: 44px; }
+
+.sim-ramo { border-left: 4px solid #c3cfde; }
+.sim-ramo.aprobado { border-left-color: #208052; }
+.sim-ramo.en_curso { border-left-color: var(--blue); }
+.sim-ramo.disponible { border-left-color: var(--cyan); }
+.sim-ramo small { display: block; margin-top: 4px; }
+.sim-estado { display: inline-block; margin-top: 2px; font-size: 11.5px; font-weight: 750; color: #344760; }
+
+.sim-escenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
+.sim-escenario { min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 13px; }
+.sim-escenario h3 { margin: 0 0 4px; font-size: 15px; }
+.sim-escenario > p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+.sim-total { display: block; margin-bottom: 12px; font-size: 24px; line-height: 1.2; color: var(--navy); }
+.sim-escenario ol, .sim-escenario ul, .sim-notas { margin: 0; padding-left: 20px; font-size: 12.5px; line-height: 1.6; }
+.sim-escenario li { margin-bottom: 8px; overflow-wrap: anywhere; }
+.sim-escenario h4 { margin: 14px 0 6px; font-size: 13px; }
+.sim-notas + h3 { margin-top: 16px; }
+
+/* Datos insuficientes: texto en gris, nunca un 0 o NaN engañoso. */
+.kpi-sin-datos strong { color: var(--muted); font-size: 20px; }
+.tabla-panel td.celda-sin-dato { color: var(--muted); font-style: italic; cursor: help; }
+
+/* Advertencias de la simulación (texto + símbolo, no solo color). */
+.sim-avisos, .sim-alerta { border: 1px solid #f0d9a6; background: #fff8eb; color: #6b5220; }
+.sim-avisos h2 { color: #6b5220; }
+.sim-alerta { margin-top: 18px; padding: 14px 18px; border-radius: 12px; font-size: 13px; }
+.sim-alerta strong { display: block; margin-bottom: 6px; }
+.sim-alerta-fuerte { border-width: 2px; border-color: #e2b552; }
+.sim-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.sim-etiqueta { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 750; background: #f0f4f9; color: #4d5f78; }
+.sim-etiqueta.alerta { background: #fff1d6; color: #7a5a14; }
+.sim-semestre-vacio { color: #7a5a14; font-style: italic; }
+
+/* Historial de cambios de permisos */
+.hist-panel { margin-top: 22px; }
+.hist-filtros { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(165px, 100%), 1fr)); align-items: end; margin-bottom: 8px; }
+.hist-filtros .field { min-width: 0; }
+.hist-botones { display: flex; gap: 10px; }
+.hist-botones .btn, .hist-paginacion .btn { min-height: 40px; }
+.hist-tabla td { vertical-align: top; }
+.hist-fecha { white-space: nowrap; }
+.hist-accion { white-space: nowrap; font-weight: 750; }
+.hist-accion.agregado { color: #1b6e45; }
+.hist-accion.quitado { color: #a2382f; }
+.hist-paginacion { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.hist-paginacion[hidden], .sim-alerta[hidden], .hist-panel[hidden] { display: none; }
+
+@media (max-width: 620px) {
+    .tabla-panel th, .tabla-panel td { padding: 9px 6px; }
+    .tabla-panel .celda-barra { min-width: 50px; }
+}

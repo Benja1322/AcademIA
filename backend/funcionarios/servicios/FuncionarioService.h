@@ -25,7 +25,10 @@ struct DatosFuncionarioNuevo {
 
 class FuncionarioService {
 public:
-    nlohmann::json listar() const;
+    // "carreras" limita el listado (ver AlcanceCarrera).
+    nlohmann::json listar(
+        const std::optional<std::string>& carreras = std::nullopt
+    ) const;
     // Crea la cuenta con contraseña provisional y la ficha de funcionario.
     void registrar(const DatosFuncionarioNuevo& datos, const Usuario& actor) const;
 

@@ -25,6 +25,7 @@ public:
                                 const Validador& validador = nullptr);
     std::optional<std::string> textoOpcional(const std::string& campo, const ValidadorOpcional& validador = nullptr);
     int entero(const std::string& campo, std::optional<int> porDefecto = std::nullopt);
+    std::vector<std::string> listaTextos(const std::string& campo);
     std::string literal(const std::string& campo, const std::vector<std::string>& opciones);
     std::optional<std::string> fecha(const std::string& campo, const ValidadorOpcional& validador = nullptr);
 

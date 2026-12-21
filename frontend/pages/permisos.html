@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Roles y permisos</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/paneles.css">
+
+    <style>
+
+        .perm-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .perm-toolbar .field {
+            min-width: 240px;
+        }
+
+        .perm-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .perm-modulos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .perm-modulo {
+            min-width: 0;
+            margin: 0;
+            padding: 14px 18px 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .perm-modulo legend {
+            padding: 0 6px;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .perm-opcion {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .perm-opcion input {
+            flex: none;
+            width: 16px;
+            height: 16px;
+            margin: 2px 0 0;
+        }
+
+        .perm-opcion small {
+            display: block;
+            color: var(--muted);
+            font-size: 11.5px;
+            overflow-wrap: anywhere;
+        }
+
+        .perm-opcion.bloqueado {
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .perm-opcion.modificado {
+            font-weight: 750;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar" aria-label="Menú lateral">
+
+            <a class="brand" href="/index.html">
+
+                <span class="brand-icon" aria-hidden="true">A</span>
+
+                <span class="brand-copy">
+                    <strong>AcademIA</strong>
+                    <small>Gestión institucional</small>
+                </span>
+
+            </a>
+
+            <div id="sidebar"></div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span> / Roles y permisos</span>
+                </div>
+
+                <div class="topbar-right"></div>
+
+            </header>
+
+
+            <main
+                class="main-content"
+                data-permiso="roles:gestionar"
+                hidden
+            >
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">CONTROL DE ACCESO</p>
+
+                        <h1>Roles y permisos</h1>
+
+                        <p class="page-lead">
+                            Define las operaciones disponibles para
+                            cada rol. Los cambios se aplican de
+                            inmediato a todas sus cuentas.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div
+                    id="perm-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <form id="perm-form" class="surface-panel academic-panel">
+
+                    <div class="perm-toolbar">
+
+                        <div class="field">
+                            <label for="perm-rol">Rol</label>
+                            <select id="perm-rol" disabled></select>
+                        </div>
+
+                        <div class="perm-acciones">
+
+                            <span id="perm-cambios" class="section-note"></span>
+
+                            <button
+                                type="button"
+                                id="perm-descartar"
+                                class="btn btn-outline"
+                                disabled
+                            >
+                                Descartar
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="perm-guardar"
+                                class="btn btn-primary"
+                                disabled
+                            >
+                                Guardar cambios
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="perm-modulos" class="perm-modulos">
+                        <p>Cargando permisos...</p>
+                    </div>
+
+                    <p class="academic-help">
+                        Quien tenga una sesión abierta verá el menú
+                        actualizado al iniciar sesión nuevamente. El
+                        servidor aplica los permisos nuevos desde ya.
+                    </p>
+
+                </form>
+
+                <!-- HISTORIAL DE CAMBIOS (historial-permisos.js) -->
+
+                <section
+                    id="hist-panel"
+                    class="surface-panel academic-panel hist-panel"
+                    aria-labelledby="hist-titulo"
+                    hidden
+                >
+
+                    <h2 id="hist-titulo">Historial de cambios</h2>
+
+                    <p class="panel-nota">
+                        Cada permiso agregado o quitado desde esta
+                        pantalla, con la fecha y la cuenta que hizo
+                        el cambio. Los más recientes primero.
+                    </p>
+
+                    <form id="hist-filtros" class="panel-filtros hist-filtros">
+
+                        <div class="field">
+                            <label for="hist-rol">Rol</label>
+                            <select id="hist-rol" name="id_rol"></select>
+                        </div>
+
+                        <div class="field">
+                            <label for="hist-accion">Cambio</label>
+                            <select id="hist-accion" name="accion">
+                                <option value="">Todos</option>
+                                <option value="Agregado">Agregado</option>
+                                <option value="Quitado">Quitado</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="hist-usuario">Realizado por</label>
+                            <input
+                                id="hist-usuario"
+                                name="usuario"
+                                type="search"
+                                maxlength="100"
+                                autocomplete="off"
+                                placeholder="Nombre de usuario"
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="hist-desde">Desde</label>
+                            <input id="hist-desde" name="desde" type="date">
+                        </div>
+
+                        <div class="field">
+                            <label for="hist-hasta">Hasta</label>
+                            <input id="hist-hasta" name="hasta" type="date">
+                        </div>
+
+                        <div class="hist-botones">
+                            <button type="submit" class="btn btn-primary">
+                                Filtrar
+                            </button>
+                            <button type="reset" class="btn btn-outline">
+                                Limpiar
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div
+                        id="hist-mensaje"
+                        class="mensaje-api"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <div id="hist-tabla"></div>
+
+                    <div id="hist-paginacion" class="hist-paginacion" hidden>
+
+                        <button type="button" id="hist-anterior" class="btn btn-outline">
+                            Anteriores
+                        </button>
+
+                        <span id="hist-rango" class="section-note"></span>
+
+                        <button type="button" id="hist-siguiente" class="btn btn-outline">
+                            Siguientes
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/permisos.js"></script>
+
+</body>
+</html>

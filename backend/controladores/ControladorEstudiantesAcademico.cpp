@@ -8,6 +8,7 @@
 #include "../academico/GestorCatalogos.hpp"
 #include "../database/ConexionPostgreSQL.hpp"
 #include "../util/ValidadorRut.hpp"
+#include "../seguridad_academica/AlcanceCarrera.hpp"
 
 #include <boost/beast.hpp>
 #include <boost/json.hpp>
@@ -23,6 +24,7 @@
 #include <charconv>
 #include <cstdint>
 #include <system_error>
+#include <utility>
 
 namespace http = boost::beast::http;
 namespace json = boost::json;
@@ -140,6 +142,11 @@ void exigirAccesoEstudiante(
     exigirPermiso(usuario, permiso);
 
     if (esPersonal(usuario)) {
+
+        // Solo restringe al Jefe de Carrera.
+        AlcanceCarrera(usuario)
+            .exigirEstudianteOSinMalla(rut);
+
         return;
     }
 
@@ -155,6 +162,30 @@ void exigirAccesoEstudiante(
 
     throw AccesoDenegado(
         "No tienes acceso a este registro academico."
+    );
+}
+
+
+// Limita las listas a las carreras del jefe. Para los
+// demas roles devuelve la lista sin cambios.
+
+template <typename T>
+std::vector<T> limitarLista(
+    const Usuario& usuario,
+    std::vector<T> lista,
+    std::string T::* idCarrera
+) {
+
+    const AlcanceCarrera alcance(usuario);
+
+    if (!alcance.limitado()) {
+        return lista;
+    }
+
+    return filtrarPorAlcance(
+        std::move(lista),
+        alcance.carreras(),
+        idCarrera
     );
 }
 
@@ -809,7 +840,13 @@ Respuesta manejarCarreras(
 
         return responder(
             http::status::ok,
-            serializarLista(gestor.carreras())
+            serializarLista(
+                limitarLista(
+                    usuario,
+                    gestor.carreras(),
+                    &CarreraAcademica::id
+                )
+            )
         );
     }
 
@@ -824,6 +861,13 @@ Respuesta manejarCarreras(
 
         c.nombre = texto(o, "nombre");
         c.idFacultad = texto(o, "id_facultad");
+
+        // Una carrera nueva no esta a cargo de ningun jefe.
+        if (AlcanceCarrera(usuario).limitado()) {
+            throw AccesoDenegado(
+                "Solo puedes gestionar tu propia carrera."
+            );
+        }
 
         return resultadoOperacion(
             gestor.crearCarrera(c),
@@ -842,6 +886,8 @@ Respuesta manejarCarreras(
         c.nombre = texto(o, "nombre");
         c.idFacultad = texto(o, "id_facultad");
 
+        AlcanceCarrera(usuario).exigirCarrera(c.id);
+
         return resultadoOperacion(
             gestor.editarCarrera(c),
             "Carrera actualizada"
@@ -854,6 +900,8 @@ Respuesta manejarCarreras(
         p[3] == "estado"
     ) {
         const auto o = cuerpo(req);
+
+        AlcanceCarrera(usuario).exigirCarrera(p[2]);
 
         return resultadoOperacion(
             gestor.cambiarEstadoCarrera(
@@ -1001,12 +1049,18 @@ Respuesta manejarMallas(
             return responder(
                 http::status::ok,
                 serializarLista(
-                    gestor.mallas(
-                        parametro(q, "carrera")
+                    limitarLista(
+                        usuario,
+                        gestor.mallas(
+                            parametro(q, "carrera")
+                        ),
+                        &MallaCurricular::idCarrera
                     )
                 )
             );
         }
+
+        AlcanceCarrera(usuario).exigirMalla(p[2]);
 
         if (p.size() == 3) {
 
@@ -1063,6 +1117,14 @@ Respuesta manejarMallas(
     exigirPermiso(usuario, "mallas:gestionar");
     exigirAdministrador(usuario);
 
+    const AlcanceCarrera alcance(usuario);
+
+    // Cubre la malla, sus ramos y sus prerrequisitos.
+    if (p.size() >= 3) {
+        alcance.exigirMalla(p[2]);
+    }
+
+
     if (metodo == http::verb::post && p.size() == 2) {
 
         const auto o = cuerpo(req);
@@ -1075,6 +1137,8 @@ Respuesta manejarMallas(
 
         m.cantidadSemestres =
             numero(o, "cantidad_semestres");
+
+        alcance.exigirCarrera(m.idCarrera);
 
         return resultadoOperacion(
             gestor.crearMalla(m),
@@ -1253,6 +1317,11 @@ Respuesta manejarEstudiantes(
             filtros.carrera =
                 parametro(q, "carrera");
 
+            // Limitar al jefe a los estudiantes de su carrera
+            // y a quienes aun no tienen una malla asignada.
+            filtros.alcanceCarreras =
+                AlcanceCarrera(usuario).parametroCarreras();
+
             const auto pagina = obtenerPagina(
                 parametro(q, "pagina")
             );
@@ -1311,6 +1380,9 @@ Respuesta manejarEstudiantes(
             exigirPermiso(usuario, "estudiantes:ver");
             exigirAdministrador(usuario);
 
+            AlcanceCarrera(usuario)
+                .exigirEstudianteOSinMalla(rut);
+
             const auto estudiante =
                 gestor.obtenerEstudiante(rut);
 
@@ -1335,6 +1407,8 @@ Respuesta manejarEstudiantes(
         ) {
             exigirPermiso(usuario, "estudiantes:editar");
             exigirAdministrador(usuario);
+
+            AlcanceCarrera(usuario).exigirEstudiante(rut);
 
             const auto d = extraerEstudiante(
                 cuerpo(req)
@@ -1389,6 +1463,9 @@ Respuesta manejarEstudiantes(
                 exigirPermiso(usuario, "estudiantes:ver");
                 exigirAdministrador(usuario);
 
+                AlcanceCarrera(usuario)
+                    .exigirEstudianteOSinMalla(rut);
+
                 return responder(
                     http::status::ok,
                     serializarLista(
@@ -1409,6 +1486,8 @@ Respuesta manejarEstudiantes(
 
                 exigirPermiso(usuario, "estudiantes:editar");
                 exigirAdministrador(usuario);
+
+                AlcanceCarrera(usuario).exigirEstudiante(rut);
 
                 const auto o = cuerpo(req);
 
@@ -1469,6 +1548,11 @@ Respuesta manejarEstudiantes(
                 exigirAdministrador(usuario);
 
                 const auto o = cuerpo(req);
+
+                const AlcanceCarrera alcance(usuario);
+
+                alcance.exigirEstudianteOSinMalla(rut);
+                alcance.exigirMalla(texto(o, "id_malla"));
 
                 return resultadoOperacion(
                     academico.asignarMalla(
@@ -1533,6 +1617,8 @@ Respuesta manejarTrayectorias(
         p[3] == "estado"
     ) {
         const auto o = cuerpo(req);
+
+        AlcanceCarrera(usuario).exigirTrayectoria(p[2]);
 
         return resultadoOperacion(
             gestor.cambiarEstadoTrayectoria(

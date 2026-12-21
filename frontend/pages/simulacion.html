@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AcademIA - Simulación curricular</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/paneles.css">
+
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar" aria-label="Menú lateral">
+
+            <a class="brand" href="/index.html">
+
+                <span class="brand-icon" aria-hidden="true">A</span>
+
+                <span class="brand-copy">
+                    <strong>AcademIA</strong>
+                    <small>Gestión institucional</small>
+                </span>
+
+            </a>
+
+            <div id="sidebar"></div>
+
+        </aside>
+
+
+        <div class="content-shell">
+
+            <header class="topbar">
+
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span> / Simulación curricular</span>
+                </div>
+
+                <div class="topbar-right"></div>
+
+            </header>
+
+
+            <main class="main-content" data-permiso="simulacion:ver" hidden>
+
+                <section class="page-heading">
+
+                    <div>
+
+                        <p class="eyebrow">TRAYECTORIA</p>
+
+                        <h1>Simulación curricular</h1>
+
+                        <p class="page-lead">
+                            <span id="sim-descripcion"></span>
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div
+                    id="sim-mensaje"
+                    class="mensaje-api"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <section id="sim-panel-buscar" class="surface-panel academic-panel" hidden>
+
+                    <form id="sim-buscar" class="sim-form">
+
+                        <div class="field">
+                            <label for="sim-rut">RUT del estudiante</label>
+                            <input
+                                id="sim-rut"
+                                maxlength="12"
+                                placeholder="12345678-9"
+                                autocomplete="off"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Consultar</button>
+
+                    </form>
+
+                </section>
+
+                <div id="sim-contenido" hidden>
+
+                    <div id="sim-kpi" class="kpi-grid-4 panel-kpi"></div>
+
+                    <section id="sim-avisos" class="surface-panel academic-panel sim-avisos" role="note" hidden>
+                        <h2>⚠ Ten en cuenta</h2>
+                        <ul id="sim-advertencias" class="sim-notas"></ul>
+                    </section>
+
+                    <section class="surface-panel academic-panel">
+                        <h2>Proyección hasta terminar la malla</h2>
+                        <p class="panel-nota">
+                            Distribuye las asignaturas pendientes según sus
+                            prerrequisitos y un máximo de créditos por semestre.
+                        </p>
+
+                        <form id="sim-proyectar" class="sim-form">
+
+                            <div class="field">
+                                <label for="sim-creditos">Máximo de créditos por semestre</label>
+                                <input
+                                    id="sim-creditos"
+                                    type="number"
+                                    min="1"
+                                    max="100"
+                                    step="1"
+                                    placeholder="Según la malla"
+                                >
+                            </div>
+
+                            <button type="submit" id="sim-simular" class="btn btn-primary">
+                                Simular
+                            </button>
+
+                        </form>
+
+                        <div id="sim-resultado" aria-live="polite" hidden>
+                            <div id="sim-alerta" class="sim-alerta" role="note" hidden>
+                                <strong id="sim-alerta-titulo"></strong>
+                                <ul id="sim-alerta-lista" class="sim-notas"></ul>
+                            </div>
+                            <div id="sim-escenarios" class="sim-escenarios"></div>
+                            <details id="sim-detalle-supuestos" class="academic-help">
+                                <summary>Supuestos de la simulación</summary>
+                                <ul id="sim-supuestos" class="sim-notas"></ul>
+                            </details>
+                        </div>
+
+                    </section>
+
+                    <section class="surface-panel academic-panel">
+                        <h2 id="sim-malla-titulo">Malla</h2>
+                        <p id="sim-malla-nota" class="panel-nota"></p>
+                        <div id="sim-malla" class="semester-grid"></div>
+                    </section>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/simulacion.js"></script>
+
+</body>
+</html>

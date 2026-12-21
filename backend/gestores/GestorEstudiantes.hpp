@@ -16,6 +16,10 @@ struct FiltrosEstudiante {
     std::string apellidoMaterno;
     std::string estado;
     std::string carrera;
+
+    // Carreras visibles como arreglo ("{1,2}"). Lo fija el
+    // controlador con AlcanceCarrera; nunca la peticion HTTP.
+    std::optional<std::string> alcanceCarreras = std::nullopt;
 };
 
 struct HistorialEstado {

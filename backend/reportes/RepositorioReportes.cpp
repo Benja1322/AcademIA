@@ -1,6 +1,7 @@
 #include "reportes/RepositorioReportes.hpp"
 
 #include "db/BaseDatos.h"
+#include "seguridad_academica/AlcanceCarrera.hpp"
 
 #include <pqxx/pqxx>
 
@@ -16,7 +17,7 @@ namespace {
     // SITUACION DE CADA INSCRIPCION
     // ==============================================
 
-    const std::string CTE_INSCRIPCIONES = R"SQL(
+    const std::string CTE_BASE = R"SQL(
         WITH notas AS (
             SELECT
                 re.id_inscripcion,
@@ -60,8 +61,37 @@ namespace {
             FROM academia.inscripcion_academica i
             LEFT JOIN notas n
                 ON n.id_inscripcion = i.id_inscripcion
-        )
     )SQL";
+
+    // Inscripciones "i" dentro del alcance recibido en los
+    // marcadores indicados. Sin carreras, no restringe.
+    std::string condicionInscripcion(
+        const std::string& carreras,
+        const std::string& docente
+    ) {
+        return
+            "(" + carreras + "::int[] IS NULL OR " +
+            AlcanceCarrera::sqlEstudiante(
+                "i.rut_estudiante",
+                carreras
+            ) +
+            " OR EXISTS (SELECT 1 FROM academia.curso ac "
+            "WHERE ac.id_curso = i.id_curso "
+            "AND ac.rut_funcionario = " + docente +
+            "::varchar))";
+    }
+
+    // Inscripciones sin restriccion por carrera.
+    const std::string CTE_INSCRIPCIONES =
+        CTE_BASE + ") ";
+
+    std::string cteInscripciones(
+        const std::string& carreras,
+        const std::string& docente
+    ) {
+        return CTE_BASE + " WHERE " +
+            condicionInscripcion(carreras, docente) + ") ";
+    }
 
 
     // ==============================================
@@ -147,6 +177,11 @@ namespace {
     )SQL";
 
 
+    // Cursos de la carrera ($3 carreras, $4 docente).
+    const std::string FILTRO_CARRERA =
+        " AND ($3::int[] IS NULL OR " +
+        AlcanceCarrera::sqlLecturaCurso("$3", "$4") + ") ";
+
     const std::string GROUP_CURSO = R"SQL(
         GROUP BY
             c.id_curso,
@@ -209,18 +244,22 @@ Json RepositorioReportes::periodos() const {
 
 Json RepositorioReportes::resumenCursos(
     const std::optional<int>& idPeriodo,
-    const std::optional<std::string>& rutDocente
+    const std::optional<std::string>& rutDocente,
+    const AlcanceReporte& alcance
 ) const {
 
     return consultar(
-        CTE_INSCRIPCIONES +
+        cteInscripciones("$3", "$4") +
         "SELECT " + COLUMNAS_CURSO + ", " + METRICAS +
         FROM_CURSOS +
         FILTROS +
+        FILTRO_CARRERA +
         GROUP_CURSO +
         " ORDER BY p.fecha_inicio DESC, a.nombre, c.paralelo",
         idPeriodo,
-        rutDocente
+        rutDocente,
+        alcance.carreras,
+        alcance.docente
     );
 }
 
@@ -231,18 +270,22 @@ Json RepositorioReportes::resumenCursos(
 
 Json RepositorioReportes::totales(
     const std::optional<int>& idPeriodo,
-    const std::optional<std::string>& rutDocente
+    const std::optional<std::string>& rutDocente,
+    const AlcanceReporte& alcance
 ) const {
 
     const Json filas = consultar(
-        CTE_INSCRIPCIONES +
+        cteInscripciones("$3", "$4") +
         "SELECT COUNT(DISTINCT c.id_curso) AS cursos, " +
         METRICAS +
         " FROM academia.curso c"
         " LEFT JOIN insc x ON x.id_curso = c.id_curso " +
-        FILTROS,
+        FILTROS +
+        FILTRO_CARRERA,
         idPeriodo,
-        rutDocente
+        rutDocente,
+        alcance.carreras,
+        alcance.docente
     );
 
     return filas.empty() ? Json::object() : filas.at(0);
@@ -254,16 +297,19 @@ Json RepositorioReportes::totales(
 // ==================================================
 
 std::optional<Json> RepositorioReportes::curso(
-    int idCurso
+    int idCurso,
+    const AlcanceReporte& alcance
 ) const {
 
     const Json filas = consultar(
-        CTE_INSCRIPCIONES +
+        cteInscripciones("$2", "$3") +
         "SELECT " + COLUMNAS_CURSO + ", " + METRICAS +
         FROM_CURSOS +
         " WHERE c.id_curso = $1::int " +
         GROUP_CURSO,
-        idCurso
+        idCurso,
+        alcance.carreras,
+        alcance.docente
     );
 
     if (filas.empty()) {
@@ -279,11 +325,12 @@ std::optional<Json> RepositorioReportes::curso(
 // ==================================================
 
 Json RepositorioReportes::estudiantesCurso(
-    int idCurso
+    int idCurso,
+    const AlcanceReporte& alcance
 ) const {
 
     return consultar(
-        CTE_INSCRIPCIONES + R"SQL(
+        cteInscripciones("$2", "$3") + R"SQL(
         SELECT
             x.id_inscripcion,
             e.rut AS rut_estudiante,
@@ -307,7 +354,9 @@ Json RepositorioReportes::estudiantesCurso(
             e.apellido_materno,
             e.nombres
         )SQL",
-        idCurso
+        idCurso,
+        alcance.carreras,
+        alcance.docente
     );
 }
 
@@ -317,10 +366,11 @@ Json RepositorioReportes::estudiantesCurso(
 // ==================================================
 
 Json RepositorioReportes::evaluacionesCurso(
-    int idCurso
+    int idCurso,
+    const AlcanceReporte& alcance
 ) const {
 
-    return consultar(R"SQL(
+    return consultar(std::string(R"SQL(
         SELECT
             ev.id_evaluacion,
             ev.nombre,
@@ -337,11 +387,20 @@ Json RepositorioReportes::evaluacionesCurso(
         FROM academia.evaluacion ev
         LEFT JOIN academia.resultado_evaluacion re
             ON re.id_evaluacion = ev.id_evaluacion
+           AND EXISTS (
+                SELECT 1
+                FROM academia.inscripcion_academica i
+                WHERE i.id_inscripcion = re.id_inscripcion
+                  AND )SQL") +
+        condicionInscripcion("$2", "$3") + R"SQL(
+           )
         WHERE ev.id_curso = $1::int
         GROUP BY ev.id_evaluacion
         ORDER BY ev.fecha_fin, ev.id_evaluacion
         )SQL",
-        idCurso
+        idCurso,
+        alcance.carreras,
+        alcance.docente
     );
 }
 

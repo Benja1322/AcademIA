@@ -9,6 +9,11 @@ import {
 import { inicializarSesion } from "./sesion.js";
 import { renderSidebar } from "./sidebar.js";
 
+import {
+    conCarrera,
+    montarFiltroCarrera
+} from "./filtro-carrera.js";
+
 
 // ==================================================
 // ESTADO
@@ -352,7 +357,9 @@ async function cargarResumen() {
             ? `?id_periodo=${encodeURIComponent(idPeriodo)}`
             : "";
 
-        const datos = await apiRequest(`/reportes/resumen${consulta}`);
+        const datos = await apiRequest(
+            conCarrera(`/reportes/resumen${consulta}`)
+        );
 
         if (solicitud !== estado.solicitudResumen) {
             return;
@@ -763,6 +770,12 @@ async function iniciarModulo() {
     verificarConexion();
 
     if (estado.personal) {
+
+        montarFiltroCarrera(
+            el("rep-periodo").closest(".rep-toolbar"),
+            cargarResumen
+        );
+
         await cargarResumen();
     } else {
         await cargarMiReporte();

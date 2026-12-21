@@ -7,6 +7,7 @@
 #include "../academico/GestorEvaluaciones.hpp"
 #include "../database/ConexionPostgreSQL.hpp"
 #include "../util/ValidadorRut.hpp"
+#include "../seguridad_academica/AlcanceCarrera.hpp"
 
 #include <boost/beast.hpp>
 #include <boost/json.hpp>
@@ -18,6 +19,7 @@
 #include <sstream>
 #include <iostream>
 #include <stdexcept>
+#include <utility>
 #include <limits>
 #include <cstdint>
 
@@ -210,12 +212,25 @@ std::string limitarEstudiante(
 
 void exigirAccesoCurso(
     const Usuario& usuario,
-    const std::string& idCurso
+    const std::string& idCurso,
+    bool soloLectura = false
 ) {
-    if (
-        usuario.esAdministrador() ||
-        usuario.tieneRol("Jefe de Carrera")
-    ) {
+
+    if (usuario.esAdministrador()) {
+        return;
+    }
+
+    // Un jefe solo accede a los cursos de su carrera.
+    if (usuario.tieneRol("Jefe de Carrera")) {
+
+        const AlcanceCarrera alcance(usuario);
+
+        if (soloLectura) {
+            alcance.exigirLecturaCurso(idCurso);
+        } else {
+            alcance.exigirCurso(idCurso);
+        }
+
         return;
     }
 
@@ -266,10 +281,15 @@ void exigirAccesoEvaluacion(
     const Usuario& usuario,
     const std::string& idEvaluacion
 ) {
-    if (
-        usuario.esAdministrador() ||
-        usuario.tieneRol("Jefe de Carrera")
-    ) {
+
+    if (usuario.esAdministrador()) {
+        return;
+    }
+
+    if (usuario.tieneRol("Jefe de Carrera")) {
+
+        AlcanceCarrera(usuario).exigirEvaluacion(idEvaluacion);
+
         return;
     }
 
@@ -285,6 +305,40 @@ void exigirAccesoEvaluacion(
     }
 
     exigirAccesoCurso(usuario, evaluacion->idCurso);
+}
+
+
+// Limita las listas a la carrera del jefe. Para los demas
+// roles devuelve la lista sin cambios. Con id_carrera, el
+// jefe y el Administrador ven solamente esa carrera.
+
+
+template <typename T, typename Campo, typename Visibles>
+std::vector<T> limitarLista(
+    const Usuario& usuario,
+    const std::map<std::string, std::string>& consulta,
+    std::vector<T> lista,
+    Campo campo,
+    Visibles visibles
+) {
+
+    AlcanceCarrera alcance(usuario);
+
+    const auto idCarrera = consulta.find("id_carrera");
+
+    if (idCarrera != consulta.end()) {
+        alcance.restringir(idCarrera->second);
+    }
+
+    if (!alcance.limitado()) {
+        return lista;
+    }
+
+    return filtrarPorAlcance(
+        std::move(lista),
+        (alcance.*visibles)(),
+        campo
+    );
 }
 
 
@@ -1177,22 +1231,28 @@ Respuesta manejarCursos(
             http::status::ok,
 
             serializarLista(
-                gestor.cursos(
+                limitarLista(
+                    usuario,
+                    consulta,
+                    gestor.cursos(
 
-                    parametro(
-                        consulta,
-                        "id_periodo"
+                        parametro(
+                            consulta,
+                            "id_periodo"
+                        ),
+
+                        parametro(
+                            consulta,
+                            "id_asignatura"
+                        ),
+
+                        parametro(
+                            consulta,
+                            "rut_funcionario"
+                        )
                     ),
-
-                    parametro(
-                        consulta,
-                        "id_asignatura"
-                    ),
-
-                    parametro(
-                        consulta,
-                        "rut_funcionario"
-                    )
+                    &CursoAcademico::idCurso,
+                    &AlcanceCarrera::cursosVisibles
                 )
             )
         );
@@ -1210,6 +1270,8 @@ Respuesta manejarCursos(
             usuario,
             "cursos:ver"
         );
+
+        AlcanceCarrera(usuario).exigirLecturaCurso(partes[2]);
 
         return responderRegistro(
             gestor.obtenerCurso(partes[2])
@@ -1233,6 +1295,10 @@ Respuesta manejarCursos(
             extraerCurso(
                 leerCuerpo(req)
             );
+
+        AlcanceCarrera(usuario).exigirAsignatura(
+            datos.idAsignatura
+        );
 
         return resultadoOperacion(
             gestor.crearCurso(datos),
@@ -1260,6 +1326,11 @@ Respuesta manejarCursos(
             );
 
         datos.idCurso = partes[2];
+
+        const AlcanceCarrera alcance(usuario);
+
+        alcance.exigirCurso(datos.idCurso);
+        alcance.exigirAsignatura(datos.idAsignatura);
 
         return resultadoOperacion(
             gestor.editarCurso(datos),
@@ -1342,14 +1413,20 @@ Respuesta manejarInscripciones(
             http::status::ok,
 
             serializarLista(
-                gestor.inscripciones(
+                limitarLista(
+                    usuario,
+                    consulta,
+                    gestor.inscripciones(
 
-                    parametro(
-                        consulta,
-                        "id_curso"
+                        parametro(
+                            consulta,
+                            "id_curso"
+                        ),
+
+                        rut
                     ),
-
-                    rut
+                    &InscripcionAcademica::idInscripcion,
+                    &AlcanceCarrera::inscripcionesVisibles
                 )
             )
         );
@@ -1390,6 +1467,10 @@ Respuesta manejarInscripciones(
             registro->rutEstudiante
         );
 
+        AlcanceCarrera(usuario).exigirInscripcion(
+            registro->idInscripcion
+        );
+
         return responderRegistro(registro);
     }
 
@@ -1410,6 +1491,11 @@ Respuesta manejarInscripciones(
             extraerInscripcion(
                 leerCuerpo(req)
             );
+
+        const AlcanceCarrera alcance(usuario);
+
+        alcance.exigirEstudiante(datos.rutEstudiante);
+        alcance.exigirCurso(datos.idCurso);
 
         return resultadoOperacion(
             gestor.crearInscripcion(datos),
@@ -1434,6 +1520,8 @@ Respuesta manejarInscripciones(
 
         const auto datos =
             leerCuerpo(req);
+
+        AlcanceCarrera(usuario).exigirInscripcion(partes[2]);
 
         return resultadoOperacion(
 
@@ -1504,7 +1592,8 @@ Respuesta manejarEvaluaciones(
 
         exigirAccesoCurso(
             usuario,
-            idCurso
+            idCurso,
+            true
         );
 
         return responder(
@@ -1548,7 +1637,8 @@ Respuesta manejarEvaluaciones(
 
         exigirAccesoCurso(
             usuario,
-            registro->idCurso
+            registro->idCurso,
+            true
         );
 
         return responderRegistro(registro);
@@ -1687,24 +1777,30 @@ Respuesta manejarCalificaciones(
             http::status::ok,
 
             serializarLista(
-                gestor.resultados(
+                limitarLista(
+                    usuario,
+                    consulta,
+                    gestor.resultados(
 
-                    parametro(
-                        consulta,
-                        "id_curso"
+                        parametro(
+                            consulta,
+                            "id_curso"
+                        ),
+
+                        parametro(
+                            consulta,
+                            "id_evaluacion"
+                        ),
+
+                        parametro(
+                            consulta,
+                            "id_inscripcion"
+                        ),
+
+                        rut
                     ),
-
-                    parametro(
-                        consulta,
-                        "id_evaluacion"
-                    ),
-
-                    parametro(
-                        consulta,
-                        "id_inscripcion"
-                    ),
-
-                    rut
+                    &ResultadoEvaluacion::idInscripcion,
+                    &AlcanceCarrera::inscripcionesVisibles
                 )
             )
         );
@@ -1746,6 +1842,10 @@ Respuesta manejarCalificaciones(
             registro->rutEstudiante
         );
 
+        AlcanceCarrera(usuario).exigirInscripcion(
+            registro->idInscripcion
+        );
+
         return responderRegistro(registro);
     }
 
@@ -1782,6 +1882,10 @@ Respuesta manejarCalificaciones(
 
         exigirAccesoEvaluacion(usuario, datos.idEvaluacion);
 
+        AlcanceCarrera(usuario).exigirInscripcion(
+            datos.idInscripcion
+        );
+
         return resultadoOperacion(
             gestor.registrarResultado(datos),
             "Calificacion registrada.",
@@ -1813,6 +1917,8 @@ Respuesta manejarCalificaciones(
 
         exigirAccesoEvaluacion(usuario, partes[3]);
 
+        AlcanceCarrera(usuario).exigirInscripcion(partes[2]);
+
         return resultadoOperacion(
             gestor.editarResultado(datos),
             "Calificacion actualizada."
@@ -1833,6 +1939,8 @@ Respuesta manejarCalificaciones(
         );
 
         exigirAccesoEvaluacion(usuario, partes[3]);
+
+        AlcanceCarrera(usuario).exigirInscripcion(partes[2]);
 
         return resultadoOperacion(
 

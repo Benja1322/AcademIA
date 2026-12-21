@@ -13,6 +13,7 @@
 #include "servicios/UsuarioService.h"
 #include "util/Registro.h"
 #include "util/Texto.h"
+#include "seguridad_academica/AlcanceCarrera.hpp"
 
 using nlohmann::json;
 
@@ -534,11 +535,17 @@ ControladorFuncionarios::manejar(
 
             PeticionBeast peticion(req);
 
-            permVerFuncionarios(peticion);
+            Usuario usuario =
+                permVerFuncionarios(peticion);
 
             return responderJson(
                 http::status::ok,
-                FuncionarioService().listar(),
+
+                FuncionarioService().listar(
+                    AlcanceCarrera(usuario)
+                        .parametroCarreras()
+                ),
+
                 version
             );
         }

@@ -1,5 +1,6 @@
 #include "RepositorioEstudiantes.hpp"
 #include "../database/ConexionPostgreSQL.hpp"
+#include "../seguridad_academica/AlcanceCarrera.hpp"
 
 #include <optional>
 #include <stdexcept>
@@ -401,6 +402,13 @@ RepositorioEstudiantes::buscarAvanzada(
         " OR c.nombre ILIKE '%' || $6 || '%' "
         ") "
 
+        // Alcance por carrera (solo Jefe de Carrera).
+        "AND ("
+        " $8::int[] IS NULL "
+        " OR " + AlcanceCarrera::sqlEstudiante("e.rut", "$8") +
+        " OR " + AlcanceCarrera::sqlExcepcionSinMalla("e.rut") +
+        ") "
+
         // Ordenamiento de resultados.
 
         "ORDER BY "
@@ -420,7 +428,8 @@ RepositorioEstudiantes::buscarAvanzada(
             filtros.apellidoMaterno,
             estado,
             filtros.carrera,
-            std::to_string((pagina - 1) * 50)
+            std::to_string((pagina - 1) * 50),
+            filtros.alcanceCarreras
         }
     );
 

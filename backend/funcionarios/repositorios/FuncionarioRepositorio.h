@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 #include <utility>
 #include <nlohmann/json.hpp>
@@ -28,7 +29,11 @@ public:
     // GESTION DE FUNCIONARIOS
     // ==========================================
 
-    nlohmann::json listar() const;
+    // "carreras" ("{1,2}") limita el listado a quienes tienen
+    // un cargo en ellas. Sin valor, lista a todos.
+    nlohmann::json listar(
+        const std::optional<std::string>& carreras = std::nullopt
+    ) const;
 
     nlohmann::json obtener(
         const std::string& rut

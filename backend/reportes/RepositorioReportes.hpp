@@ -21,6 +21,17 @@
 // - Tasa de aprobacion: aprobados / (aprobados + reprobados).
 // - En riesgo: inscripciones en curso con promedio < 4,0.
 
+// Limite por carrera (ver AlcanceCarrera). Sin valores,
+// las consultas no se restringen.
+struct AlcanceReporte {
+
+    std::optional<std::string> carreras = std::nullopt;
+
+    // Cursos propios de un jefe que ademas es docente.
+    std::optional<std::string> docente = std::nullopt;
+};
+
+
 class RepositorioReportes {
 
 public:
@@ -31,28 +42,33 @@ public:
     // Indicadores por curso. Filtros opcionales.
     nlohmann::json resumenCursos(
         const std::optional<int>& idPeriodo,
-        const std::optional<std::string>& rutDocente
+        const std::optional<std::string>& rutDocente,
+        const AlcanceReporte& alcance = {}
     ) const;
 
     // Indicadores agregados con los mismos filtros.
     nlohmann::json totales(
         const std::optional<int>& idPeriodo,
-        const std::optional<std::string>& rutDocente
+        const std::optional<std::string>& rutDocente,
+        const AlcanceReporte& alcance = {}
     ) const;
 
     // Encabezado e indicadores de un curso.
     std::optional<nlohmann::json> curso(
-        int idCurso
+        int idCurso,
+        const AlcanceReporte& alcance = {}
     ) const;
 
     // Estudiantes de un curso con su situacion.
     nlohmann::json estudiantesCurso(
-        int idCurso
+        int idCurso,
+        const AlcanceReporte& alcance = {}
     ) const;
 
     // Evaluaciones de un curso con sus estadisticas.
     nlohmann::json evaluacionesCurso(
-        int idCurso
+        int idCurso,
+        const AlcanceReporte& alcance = {}
     ) const;
 
     // Asignaturas de un estudiante con su situacion.

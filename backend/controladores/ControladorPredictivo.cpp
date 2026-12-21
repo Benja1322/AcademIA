@@ -6,6 +6,7 @@
 
 #include "../predictivo/GestorPredictivo.hpp"
 #include "../util/ValidadorRut.hpp"
+#include "../seguridad_academica/AlcanceCarrera.hpp"
 
 #include <boost/beast.hpp>
 #include <nlohmann/json.hpp>
@@ -417,7 +418,8 @@ std::string rutTitular(
 }
 
 
-// Administrador y jefatura: cualquier inscripcion.
+// Administrador: cualquier inscripcion.
+// Jefatura: estudiantes de su carrera.
 // Docente: solo cursos que dicta.
 // Estudiante: solo sus propias inscripciones.
 
@@ -426,10 +428,15 @@ void autorizarInscripcion(
     const DatosPredictivos& datos
 ) {
 
-    if (
-        usuario.esAdministrador() ||
-        usuario.tieneRol("Jefe de Carrera")
-    ) {
+    if (usuario.esAdministrador()) {
+        return;
+    }
+
+    if (usuario.tieneRol("Jefe de Carrera")) {
+
+        AlcanceCarrera(usuario).exigirInscripcion(
+            datos.idInscripcion
+        );
 
         return;
     }
@@ -739,6 +746,11 @@ Respuesta distribuir(
 
         const std::string idInscripcion =
             extraerIdInscripcion(destino);
+
+        // Solo restringe al Jefe de Carrera.
+        AlcanceCarrera(usuario).exigirInscripcion(
+            idInscripcion
+        );
 
         const Json resultado =
             gestor.obtenerPrediccion(

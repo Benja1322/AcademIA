@@ -1,5 +1,7 @@
 #include "predictivo/GestorPredictivo.hpp"
 
+#include "generativo/GeneradorRecomendaciones.hpp"
+
 #include <cmath>
 #include <string>
 #include <vector>
@@ -559,6 +561,20 @@ nlohmann::json GestorPredictivo::obtenerRecomendaciones(
     validarRespuestaRecomendacion(
         recomendaciones
     );
+
+
+    // ------------------------------------------
+    // REDACCION CON IA GENERATIVA (OPCIONAL)
+    // ------------------------------------------
+    //
+    // Si esta deshabilitada o falla, devuelve
+    // las mismas recomendaciones de las reglas.
+
+    recomendaciones =
+        GeneradorRecomendaciones().generar(
+            solicitud,
+            recomendaciones
+        );
 
 
     // ------------------------------------------

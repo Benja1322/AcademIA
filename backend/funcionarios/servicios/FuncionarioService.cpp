@@ -8,10 +8,12 @@
 
 using nlohmann::json;
 
-json FuncionarioService::listar() const {
+json FuncionarioService::listar(
+    const std::optional<std::string>& carreras
+) const {
     return ErrorDeNegocio::traducir(ErrorInterno("Error interno al cargar la base de datos de funcionarios"),
                                     "Error al obtener funcionarios desde la base de datos:",
-                                    [&] { return funcionarios_.listar(); });
+                                    [&] { return funcionarios_.listar(carreras); });
 }
 
 void FuncionarioService::registrar(const DatosFuncionarioNuevo& datos, const Usuario& actor) const {

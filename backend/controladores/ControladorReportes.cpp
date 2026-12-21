@@ -5,11 +5,13 @@
 
 #include "../reportes/RepositorioReportes.hpp"
 #include "../util/ValidadorRut.hpp"
+#include "../seguridad_academica/AlcanceCarrera.hpp"
 
 #include <boost/beast.hpp>
 #include <nlohmann/json.hpp>
 #include <pqxx/pqxx>
 
+#include <algorithm>
 #include <charconv>
 #include <cmath>
 #include <iostream>
@@ -88,7 +90,8 @@ bool esPersonal(const Usuario& usuario) {
 }
 
 
-// Administrador y jefatura ven todos los cursos.
+// El administrador ve todos los cursos y la jefatura,
+// los de su carrera (ver AlcanceCarrera).
 bool veTodosLosCursos(const Usuario& usuario) {
 
     return usuario.esAdministrador() ||
@@ -153,6 +156,47 @@ int convertirId(
     }
 
     return valor;
+}
+
+
+// Separa "id_carrera=N" (opcional) del resto de la consulta.
+std::string extraerCarrera(std::string& consulta) {
+
+    const std::string prefijo = "id_carrera=";
+
+    std::string resto;
+    std::string carrera;
+
+    std::size_t inicio = 0;
+
+    while (inicio < consulta.size()) {
+
+        const auto fin = std::min(
+            consulta.find('&', inicio),
+            consulta.size()
+        );
+
+        const std::string par =
+            consulta.substr(inicio, fin - inicio);
+
+        if (carrera.empty() && par.rfind(prefijo, 0) == 0) {
+
+            carrera = par.substr(prefijo.size());
+
+        } else {
+
+            resto += (resto.empty() ? "" : "&") + par;
+        }
+
+        inicio = fin + 1;
+    }
+
+    // Sin id_carrera, la consulta se valida igual que antes.
+    if (!carrera.empty()) {
+        consulta = resto;
+    }
+
+    return carrera;
 }
 
 
@@ -297,7 +341,7 @@ Respuesta distribuir(const Solicitud& req) {
     const std::string ruta =
         destino.substr(0, posicion);
 
-    const std::string consulta =
+    std::string consulta =
         posicion == std::string::npos
             ? ""
             : destino.substr(posicion + 1);
@@ -373,6 +417,20 @@ Respuesta distribuir(const Solicitud& req) {
               );
 
 
+    // Un jefe solo ve su carrera y a sus estudiantes.
+    AlcanceCarrera alcanceCarrera(usuario);
+
+    // Filtro opcional del jefe y del Administrador.
+    if (ruta == PREFIJO + "/resumen") {
+        alcanceCarrera.restringir(extraerCarrera(consulta));
+    }
+
+    const AlcanceReporte alcance{
+        alcanceCarrera.parametroCarreras(),
+        alcanceCarrera.parametroDocente()
+    };
+
+
     // ==============================================
     // GET /api/reportes/resumen[?id_periodo=N]
     // ==============================================
@@ -385,7 +443,8 @@ Respuesta distribuir(const Solicitud& req) {
         Json cursos =
             repositorio.resumenCursos(
                 idPeriodo,
-                rutDocente
+                rutDocente,
+                alcance
             );
 
         for (auto& curso : cursos) {
@@ -404,13 +463,18 @@ Respuesta distribuir(const Solicitud& req) {
                 },
                 {
                     "alcance",
-                    rutDocente ? "docente" : "institucional"
+                    rutDocente
+                        ? "docente"
+                        : alcanceCarrera.limitado()
+                            ? "carrera"
+                            : "institucional"
                 },
                 {
                     "totales",
                     repositorio.totales(
                         idPeriodo,
-                        rutDocente
+                        rutDocente,
+                        alcance
                     )
                 },
                 {"cursos", cursos}
@@ -440,7 +504,11 @@ Respuesta distribuir(const Solicitud& req) {
             "id_curso"
         );
 
-        auto curso = repositorio.curso(idCurso);
+        alcanceCarrera.exigirLecturaCurso(
+            std::to_string(idCurso)
+        );
+
+        auto curso = repositorio.curso(idCurso, alcance);
 
         if (!curso.has_value()) {
 
@@ -471,11 +539,17 @@ Respuesta distribuir(const Solicitud& req) {
                 {"curso", *curso},
                 {
                     "evaluaciones",
-                    repositorio.evaluacionesCurso(idCurso)
+                    repositorio.evaluacionesCurso(
+                        idCurso,
+                        alcance
+                    )
                 },
                 {
                     "estudiantes",
-                    repositorio.estudiantesCurso(idCurso)
+                    repositorio.estudiantesCurso(
+                        idCurso,
+                        alcance
+                    )
                 }
             }
         );

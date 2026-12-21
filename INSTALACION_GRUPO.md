@@ -55,6 +55,22 @@ Comprobación (Query Tool sobre `academia_pruebas`):
 SELECT count(*) FROM academia.usuario;   -- debe devolver 4
 ```
 
+**Migración de roles y permisos.** En el mismo Query Tool abre
+`sql/academico_rbac.sql` (Open File) y ejecútalo con **F5**. Habilita la
+pantalla *Roles y permisos* del Administrador. Puede ejecutarse más de una vez
+y no cambia las asignaciones existentes. Debes repetirla si vuelves a restaurar
+el respaldo. Después, el Administrador debe iniciar sesión nuevamente.
+
+**Migración de la simulación curricular.** Ejecuta del mismo modo
+`sql/academico_simulacion.sql`. Agrega el permiso `simulacion:ver` a Estudiante,
+Jefe de Carrera y Administrador. También puede repetirse, y hace falta tras
+restaurar el respaldo. Cada usuario ve la opción al volver a iniciar sesión.
+
+Para deshacer ambas migraciones existe `sql/revertir_rbac_simulacion.sql`.
+Para revisar su estado sin modificar nada, ejecuta
+`sql/verificacion_migraciones.sql`. El orden de ejecución, la reversión y
+las pruebas están detallados en `docs/MIGRACIONES_Y_PRUEBAS.md`.
+
 ---
 
 ## 3. Configurar el archivo `.env`
@@ -69,6 +85,22 @@ JWT_SECRET_KEY=              # inventa un texto largo y aleatorio (40+ caractere
 ```
 
 El `.env` es personal: **no lo compartas ni lo subas a GitHub**.
+
+**IA generativa (opcional).** Sin configurarla, las recomendaciones salen del
+motor de reglas, igual que siempre. Para activarla agrega a tu `.env`:
+
+```
+LLM_HABILITADO=true
+LLM_PROVEEDOR=anthropic      # openai (o compatible), anthropic o gemini
+LLM_API_KEY=tu_clave
+LLM_MODELO=                  # obligatorio con openai y gemini
+```
+
+Las demás opciones están explicadas en `.env.example`. Al proveedor solo se
+envían datos anónimos (asignatura, promedio, entregas y resultado predictivo),
+nunca RUT ni nombres. Si el proveedor falla, se muestran las reglas. Cada
+recomendación nueva puede tener costo en tu cuenta del proveedor. Reinicia
+AcademIA después de cambiar el `.env`.
 
 ---
 
@@ -104,7 +136,7 @@ Debe terminar con `Linking CXX executable servidor_estudiantes.exe`.
 ```
 
 Se abre una ventana extra con el servicio de IA (no la cierres) y la
-terminal muestra `Controladores registrados: 5`. Abre
+terminal muestra `Controladores registrados: 8`. Abre
 **http://127.0.0.1:8080/** e inicia sesión con una cuenta de prueba.
 
 ---
@@ -118,4 +150,6 @@ terminal muestra `Controladores registrados: 5`. Abre
 | `La versión de scikit-learn no coincide` | Reinstala con `IA\requirements.txt` (debe ser scikit-learn 1.9.1). |
 | `No se encontró el entorno de Python de la IA` | Falta el paso 4: debe existir `IA\venv_local`. |
 | `cannot open output file servidor_estudiantes.exe` al compilar | AcademIA está corriendo: ciérralo y vuelve a compilar. |
+| Falta *Roles y permisos* o *Simulación* en el menú | Ejecuta las migraciones del paso 2 e inicia sesión nuevamente. |
+| Las recomendaciones no usan la IA generativa | Mira la terminal: el mensaje `IA generativa no utilizada` indica el motivo. |
 | Predicciones "servicio no disponible" | Cierra todas las ventanas de AcademIA y vuelve a ejecutar `iniciar_windows.cmd` (genera una clave interna nueva en cada inicio). |

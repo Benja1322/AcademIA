@@ -8,6 +8,11 @@ import {
 import { inicializarSesion } from "./sesion.js";
 import { renderSidebar } from "./sidebar.js";
 
+import {
+    conCarrera,
+    montarFiltroCarrera
+} from "./filtro-carrera.js";
+
 
 // ==================================================
 // CONFIGURACIÓN
@@ -1257,7 +1262,7 @@ async function cargarDatos() {
             docentes
         ] = await Promise.all([
 
-            apiRequest("/cursos"),
+            apiRequest(conCarrera("/cursos")),
 
             apiRequest("/periodos"),
 
@@ -1690,6 +1695,11 @@ async function iniciarModulo() {
     actualizarControles();
 
     verificarConexion();
+
+    montarFiltroCarrera(
+        el("cur-filtro").closest(".form-grid"),
+        cargarDatos
+    );
 
     const cargado = await cargarDatos();
 

@@ -66,15 +66,26 @@ namespace {
 // LISTAR FUNCIONARIOS
 // ==========================================
 
-json FuncionarioRepositorio::listar() const {
+json FuncionarioRepositorio::listar(
+    const std::optional<std::string>& carreras
+) const {
 
     auto conexion = db_.conectar();
 
     pqxx::work transaccion(conexion);
 
-    const auto resultado = transaccion.exec(
-        CONSULTA_FUNCIONARIOS +
-        AGRUPACION_FUNCIONARIOS
+    const auto resultado = transaccion.exec_params(
+        CONSULTA_FUNCIONARIOS + R"SQL(
+            WHERE $1::int[] IS NULL
+               OR EXISTS (
+                    SELECT 1
+                    FROM academia.carrera_funcionario cf
+                    WHERE cf.rut_funcionario = f.rut
+                      AND cf.id_carrera = ANY($1::int[])
+               )
+        )SQL" +
+        AGRUPACION_FUNCIONARIOS,
+        carreras
     );
 
     return BaseDatos::resultadoAJson(resultado);
