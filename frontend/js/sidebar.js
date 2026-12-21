@@ -284,11 +284,18 @@ const GRUPOS_MENU = [
                 permiso: 'calificaciones:ver'
             },
             {
+                id: 'indicadores',
+                nombre: 'Indicadores y riesgo',
+                ruta: '/pages/indicadores.html',
+                permiso: 'reportes:ver',
+                roles: ['Personal']
+            },
+            {
                 id: 'predicciones',
-                nombre: 'Predicciones académicas',
+                nombre: 'Predicciones IA',
                 ruta: '/pages/predicciones.html',
                 permiso: 'predicciones:ver',
-                roles: ['Personal']
+                roles: ['Administrador']
             },
             {
                 id: 'recomendaciones',

@@ -82,6 +82,9 @@
                 <!-- DASHBOARD DINÁMICO PARA ESTUDIANTES -->
                 <div id="dashboard-estudiante" hidden></div>
 
+                <!-- DASHBOARD DINÁMICO PARA DOCENTES -->
+                <div id="dashboard-docente" hidden></div>
+
                 <section class="section-heading">
                     <div>
                         <p class="eyebrow">FUNCIONALIDADES</p>
@@ -184,10 +187,17 @@
                         <div class="feature-card-footer"><span class="feature-tag">Seguimiento académico</span><span class="card-arrow">→</span></div>
                     </a>
 
-                    <a class="feature-card feature-violet" href="/pages/predicciones.html" data-rol="Personal" data-permiso="predicciones:ver">
+                    <a class="feature-card feature-violet" href="/pages/indicadores.html" data-rol="Personal" data-permiso="reportes:ver">
+                        <div class="feature-card-head"><span class="feature-icon">IR</span></div>
+                        <h2>Indicadores y riesgo</h2>
+                        <p>Tasas de aprobación, distribución de calificaciones y alertas tempranas por curso.</p>
+                        <div class="feature-card-footer"><span class="feature-tag">Ver indicadores</span><span class="card-arrow">→</span></div>
+                    </a>
+
+                    <a class="feature-card feature-violet" href="/pages/predicciones.html" data-rol="Administrador" data-permiso="predicciones:ver">
                         <div class="feature-card-head"><span class="feature-icon">IA</span></div>
                         <h2>IA predictiva</h2>
-                        <p>Identificación temprana del riesgo de reprobación.</p>
+                        <p>Ejecución directa del modelo predictivo de reprobación.</p>
                         <div class="feature-card-footer"><span class="feature-tag">Predecir riesgo</span><span class="card-arrow">→</span></div>
                     </a>
 
@@ -226,6 +236,7 @@
         import { inicializarSesion, obtenerNombreUsuario } from '/js/sesion.js';
         import { renderSidebar } from '/js/sidebar.js';
         import { cargarDashboardEstudiante } from '/js/dashboard_estudiante.js';
+        import { cargarDashboardDocente } from '/js/dashboard_docente.js';
 
         async function iniciarPanel() {
             const autorizado = inicializarSesion();
@@ -250,6 +261,8 @@
 
             if (tieneRol('Estudiante')) {
                 cargarDashboardEstudiante(document.getElementById('dashboard-estudiante'));
+            } else if (tieneRol('Docente')) {
+                cargarDashboardDocente(document.getElementById('dashboard-docente'));
             }
 
             const estado = document.getElementById('estado-bd-sidebar');

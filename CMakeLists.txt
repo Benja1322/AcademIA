@@ -62,6 +62,7 @@ add_executable(servidor_estudiantes
     backend/controladores/ControladorPredictivo.cpp
     backend/controladores/ControladorReportes.cpp
     backend/controladores/ControladorSimulacionEstudiante.cpp
+    backend/controladores/ControladorPortalDocente.cpp
 
     # Base de datos
 
@@ -103,6 +104,7 @@ add_executable(servidor_estudiantes
     # Simulacion de duracion academica y alertas estudiantiles
 
     backend/academico/SimuladorDuracion.cpp
+    backend/academico/GestorDashboardDocente.cpp
 
     # Inteligencia artificial predictiva
 

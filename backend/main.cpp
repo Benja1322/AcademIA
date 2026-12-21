@@ -6,6 +6,7 @@
 #include "controladores/ControladorPredictivo.hpp"
 #include "controladores/ControladorReportes.hpp"
 #include "controladores/ControladorSimulacionEstudiante.hpp"
+#include "controladores/ControladorPortalDocente.hpp"
 
 #include "config/Entorno.h"
 #include "db/BaseDatos.h"
@@ -230,6 +231,20 @@ int main() {
 
 
         // ==========================================
+        // CONTROLADOR DE PORTAL DOCENTE E INDICADORES
+        // ==========================================
+
+        servidor.registrarControlador(
+            std::make_unique<
+                ControladorPortalDocente
+            >()
+        );
+
+        std::cout
+            << "Controlador de portal docente registrado.\n";
+
+
+        // ==========================================
         // INICIO DEL SERVIDOR
         // ==========================================
 
@@ -244,7 +259,7 @@ int main() {
             << "\n"
             << "Base de datos: academia_pruebas\n"
             << "Esquema: academia\n"
-            << "Controladores registrados: 6\n"
+            << "Controladores registrados: 7\n"
             << "==========================================\n"
             << std::endl;
 

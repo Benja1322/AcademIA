@@ -3,39 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AcademIA - Indicadores Académicos</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <meta name="description" content="Indicadores de rendimiento académico e identificación temprana de riesgo por curso.">
+    <title>Indicadores y riesgo | AcademIA</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/estudiante.css">
 </head>
-<body>
-    <div class="app-layout">
-        <aside id="sidebar" class="sidebar"></aside>
-        <main class="main-content">
-            <header class="page-header">
-                <h1>Indicadores Académicos</h1>
+<body hidden>
+    <div class="layout">
+        <aside class="sidebar" aria-label="Menú lateral">
+            <a class="brand" href="/index.html">
+                <span class="brand-icon">
+                    <svg class="icon" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m2 10 10-6 10 6-10 6-10-6Z"/>
+                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+                        <path d="M22 10v7"/>
+                    </svg>
+                </span>
+                <span class="brand-copy">
+                    <strong>AcademIA</strong>
+                    <small>Gestión académica</small>
+                </span>
+            </a>
+
+            <div id="sidebar"></div>
+
+            <div class="sidebar-footer">
+                <div class="environment-note">
+                    <div>
+                        <strong>PostgreSQL</strong>
+                        <small id="estado-bd-sidebar">Verificando conexión...</small>
+                    </div>
+                </div>
+                <p>AcademIA<br>C++ y PostgreSQL</p>
+            </div>
+        </aside>
+
+        <div class="content-shell">
+            <header class="topbar">
+                <div class="topbar-crumb">
+                    <a href="/index.html">AcademIA</a>
+                    <span> / Indicadores de rendimiento y riesgo</span>
+                </div>
+                <div class="topbar-right">
+                    <span class="prototype-pill" id="sesion-pill"></span>
+                    <button class="btn btn-outline btn-sm" id="btn-cerrar-sesion" type="button">Cerrar sesión</button>
+                    <span class="user-avatar" id="user-avatar">AC</span>
+                </div>
             </header>
-            <section id="contenido-modulo" class="card">
-                <p>Cargando datos de indicadores académicos...</p>
-            </section>
-        </main>
+
+            <main class="main-content" id="contenido">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">SEGUIMIENTO ACADÉMICO · BACKEND C++</p>
+                        <h1>Indicadores de rendimiento y riesgo</h1>
+                        <p class="page-lead" id="ind-subtitulo">Analiza tasas de aprobación, distribución de calificaciones y estudiantes en alerta temprana en tus cursos.</p>
+                    </div>
+                </div>
+
+                <!-- FILTROS Y KPIS -->
+                <section class="surface-panel" id="ind-panel-filtros">
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">FILTROS DE ANÁLISIS</p>
+                            <h2 id="ind-alcance-titulo">Resumen general</h2>
+                        </div>
+                        <div class="acciones-inline">
+                            <button class="btn btn-outline btn-sm" id="ind-actualizar" type="button">Actualizar</button>
+                            <button class="btn btn-primary btn-sm" id="ind-exportar-csv" type="button">Exportar alertas (CSV)</button>
+                        </div>
+                    </div>
+
+                    <div class="est-filters-row">
+                        <div class="field">
+                            <label for="ind-periodo">Período académico</label>
+                            <select id="ind-periodo">
+                                <option value="">Todos los períodos</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ind-curso">Curso académico</label>
+                            <select id="ind-curso">
+                                <option value="">Todos los cursos</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ind-severidad">Severidad de alerta</label>
+                            <select id="ind-severidad">
+                                <option value="">Todas las alertas</option>
+                                <option value="alta">Solo riesgo alto</option>
+                                <option value="media">Solo atención preventiva</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ind-buscar-est">Buscar estudiante</label>
+                            <input id="ind-buscar-est" type="search" placeholder="RUT, nombre o asignatura...">
+                        </div>
+                    </div>
+
+                    <div class="est-kpi-grid" style="margin-top:16px">
+                        <div class="kpi-card"><small>Cursos analizados</small><strong id="ind-kpi-cursos">—</strong></div>
+                        <div class="kpi-card"><small>Promedio general</small><strong id="ind-kpi-promedio">—</strong></div>
+                        <div class="kpi-card"><small>Tasa de aprobación</small><strong id="ind-kpi-aprob">—</strong></div>
+                        <div class="kpi-card"><small>Estudiantes en curso</small><strong id="ind-kpi-encurso">—</strong></div>
+                        <div class="kpi-card"><small>Riesgo alto (&lt; 4,0)</small><strong id="ind-kpi-ralto">—</strong></div>
+                        <div class="kpi-card"><small>Atención preventiva</small><strong id="ind-kpi-rprev">—</strong></div>
+                    </div>
+                </section>
+
+                <!-- DISTRIBUCIÓN DE CALIFICACIONES -->
+                <section class="surface-panel est-section-gap">
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">RENDIMIENTO DEL GRUPO</p>
+                            <h2>Distribución de promedios (escala 1,0 a 7,0)</h2>
+                            <p class="mini-note" id="ind-dist-resumen">Considera inscripciones no retiradas dentro del filtro seleccionado.</p>
+                        </div>
+                    </div>
+                    <div id="ind-distribucion"></div>
+                </section>
+
+                <!-- INDICADORES POR CURSO -->
+                <section class="surface-panel est-section-gap">
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">COMPARATIVA POR CURSO</p>
+                            <h2>Indicadores por asignatura</h2>
+                        </div>
+                        <a class="btn btn-outline btn-sm" href="/pages/reportes.html">Ir a reportes académicos →</a>
+                    </div>
+                    <div class="est-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Asignatura</th>
+                                    <th>Paralelo</th>
+                                    <th>Período</th>
+                                    <th>Estado</th>
+                                    <th>Inscritos</th>
+                                    <th>En curso</th>
+                                    <th>Tasa aprob.</th>
+                                    <th>Promedio</th>
+                                    <th>Riesgo alto</th>
+                                    <th>Atención</th>
+                                    <th>Ponderación def.</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ind-tabla-cursos"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ESTUDIANTES EN RIESGO -->
+                <section class="surface-panel est-section-gap">
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">ALERTAS TEMPRANAS</p>
+                            <h2>Estudiantes en riesgo detectados</h2>
+                            <p class="mini-note" id="ind-alertas-resumen">Listado priorizado por severidad y promedio parcial.</p>
+                        </div>
+                    </div>
+                    <div class="est-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>RUT</th>
+                                    <th>Curso</th>
+                                    <th>Período</th>
+                                    <th>Promedio</th>
+                                    <th>Evaluado</th>
+                                    <th>Intentos</th>
+                                    <th>Severidad</th>
+                                    <th>Motivos</th>
+                                    <th>Accesos</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ind-tabla-riesgo"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- NÓMINA COMPLETA DEL CURSO SELECCIONADO -->
+                <section class="surface-panel est-section-gap" id="ind-panel-nomina" hidden>
+                    <div class="panel-heading">
+                        <div class="panel-title-block">
+                            <p class="eyebrow">ESTUDIANTES DEL CURSO</p>
+                            <h2 id="ind-nomina-titulo">Nómina completa del curso seleccionado</h2>
+                        </div>
+                    </div>
+                    <div class="est-table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Estudiante</th>
+                                    <th>RUT</th>
+                                    <th>Estado inscripción</th>
+                                    <th>Promedio</th>
+                                    <th>Ponderación evaluada</th>
+                                    <th>Notas registradas</th>
+                                    <th>Intentos previos</th>
+                                    <th>Alerta</th>
+                                    <th>Ficha</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ind-tabla-nomina"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <footer class="page-footer">
+                    <span>AcademIA · Seguimiento Docente</span>
+                    <span>C++ · PostgreSQL</span>
+                </footer>
+            </main>
+        </div>
     </div>
 
-    <script type="module">
-        import { renderSidebar } from "../js/sidebar.js";
-        import { apiRequest } from "../js/api.js";
-
-        renderSidebar("indicadores");
-
-        async function cargarModulo() {
-            const contenedor = document.getElementById("contenido-modulo");
-            try {
-                const res = await apiRequest("/indicadores");
-                contenedor.innerHTML = `<pre>${JSON.stringify(res, null, 2)}</pre>`;
-            } catch (err) {
-                contenedor.innerHTML = `<p class="error">Error al conectar con el backend: ${err.message}</p>`;
-            }
-        }
-
-        cargarModulo();
-    </script>
+    <script type="module" src="/js/indicadores.js"></script>
 </body>
 </html>
